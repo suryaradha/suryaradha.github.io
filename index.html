@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surya Radhakrishnan | Securing AI and Autonomous Agents</title>
+<meta name="description" content="Surya Radhakrishnan is a cybersecurity and AI strategist with 23 years of global enterprise experience. Research, writing and executive briefings on governing and securing AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Surya Radhakrishnan | Securing AI and Autonomous Agents">
+<meta property="og:description" content="Executive-level perspective on governing and securing AI agents, from a practitioner with 23 years in enterprise cybersecurity.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#ffffff; --paper:#f5f7fa; --ink:#0f1b2d; --muted:#4a5a72; --line:#d9e0ea;
+  --navy:#12284a; --navy-2:#1c3a68; --accent:#8a6d2f; --accent-soft:#f3ede0;
+  --max:1080px; --radius:6px;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-auto-dark]{--bg:#0d1626;--paper:#121e33;--ink:#e8edf6;--muted:#a3b1c7;--line:#26354f;--navy:#0a1220;--navy-2:#1c3a68;--accent:#d6b36a;--accent-soft:#1a2438}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:var(--radius);z-index:100}
+.skip:focus{left:12px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--navy);margin:0;line-height:1.2}
+:root[data-auto-dark] h1,:root[data-auto-dark] h2,:root[data-auto-dark] h3{color:var(--ink)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0}
+.eyebrow{font:600 .76rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 1.05rem var(--serif);color:var(--navy);text-decoration:none;letter-spacing:.02em}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav a.link{font-size:.9rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a.link:hover,.nav a.link.on{color:var(--navy);border-color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:var(--radius);padding:8px 12px;font:600 .88rem var(--sans);cursor:pointer}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;display:none}
+  .nav ul.open{display:flex}
+  .nav ul li a{display:block;padding:12px 0}
+}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 72px}
+.hero h1{color:#fff;max-width:20ch}
+.hero .eyebrow{color:#d6b36a}
+.hero .role{margin-top:18px;font:400 1.05rem var(--sans);color:#c6d2e6}
+.hero .pos{margin-top:26px;font-size:1.2rem;color:#e6ecf6;max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;padding:13px 24px;border-radius:var(--radius);font:600 .94rem var(--sans);text-decoration:none;border:1px solid transparent}
+.btn.primary{background:#d6b36a;color:#1a1204}
+.btn.primary:hover{background:#e4c47f}
+.btn.outline{border-color:#6c82a6;color:#fff}
+.btn.outline:hover{background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy-2)}
+.btn.line{border-color:var(--line);color:var(--navy)}
+.btn.line:hover{background:var(--paper)}
+
+/* Credential strip */
+.creds{background:var(--paper);border-bottom:1px solid var(--line)}
+.creds .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.cred{padding:26px 22px;border-left:1px solid var(--line)}
+.cred:first-child{border-left:0;padding-left:0}
+.cred b{display:block;font:700 1.9rem var(--serif);color:var(--navy)}
+.cred span{font-size:.86rem;color:var(--muted)}
+@media (max-width:760px){.creds .wrap{grid-template-columns:repeat(2,1fr)}.cred:nth-child(3){border-left:0;padding-left:0}.cred{border-top:1px solid var(--line)}.cred:nth-child(-n+2){border-top:0}}
+
+/* Sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+section.first{border-top:0}
+section.alt{background:var(--paper)}
+.sec-head{max-width:68ch;margin-bottom:40px;display:grid;gap:12px}
+.sec-head p.lead{color:var(--muted);font-size:1.08rem}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:var(--radius);padding:26px}
+section.alt .card{background:var(--bg)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:.97rem}
+.status{display:inline-block;font:600 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:14px}
+
+/* Framework */
+.fw{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);overflow:hidden}
+.fw-row{display:grid;grid-template-columns:64px 260px 1fr;gap:0;border-top:1px solid var(--line)}
+.fw-row:first-child{border-top:0}
+.fw-row>div{padding:20px 22px}
+.fw-n{font:700 1.3rem var(--serif);color:var(--accent);background:var(--paper)}
+.fw-t{font-family:var(--serif);font-weight:700;color:var(--navy)}
+.fw-d{color:var(--muted);font-size:.97rem}
+@media (max-width:760px){.fw-row{grid-template-columns:48px 1fr}.fw-d{grid-column:2}.fw-row>div{padding:14px 16px}}
+
+/* Records */
+.records{list-style:none;margin:0;padding:0}
+.records li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.records li:last-child{border-bottom:1px solid var(--line)}
+.records .when{font:600 .82rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.records h3{margin-bottom:6px}
+.records p{color:var(--muted);font-size:.97rem}
+.sub{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:44px 0 12px}
+.sub:first-of-type{margin-top:0}
+@media (max-width:640px){.records li{grid-template-columns:1fr;gap:4px}}
+
+/* Book */
+.book{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:center}
+.cover{aspect-ratio:2/3;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;font:700 1.5rem/1.15 var(--serif);border-radius:3px;box-shadow:0 18px 40px -18px rgba(15,27,45,.55);border-left:6px solid #d6b36a}
+.cover small{display:block;margin-top:14px;font:600 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d6b36a}
+@media (max-width:680px){.book{grid-template-columns:1fr}.cover{max-width:180px}}
+
+/* About */
+.about{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+.portrait{width:100%;aspect-ratio:4/5;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);display:grid;place-items:center;font:700 3.4rem var(--serif);color:var(--navy);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.about .copy{display:grid;gap:18px;color:var(--muted)}
+.about .copy strong{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.fact{border-left:3px solid var(--accent);padding:2px 0 2px 16px}
+.fact b{display:block;font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.fact span{color:var(--muted);font-size:.96rem}
+@media (max-width:760px){.about{grid-template-columns:1fr}.portrait{max-width:220px}.facts{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact .eyebrow{color:#d6b36a}
+.contact p.lead{color:#c6d2e6;max-width:60ch;margin-top:14px;font-size:1.08rem}
+.contact .cta{margin-top:28px}
+footer{background:var(--navy);border-top:1px solid #26406a;color:#9fb0cc;font-size:.85rem;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Surya Radhakrishnan</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
+    <ul id="navlist">
+      <li><a class="link" href="#perspective">Perspective</a></li>
+      <li><a class="link" href="#framework">Framework</a></li>
+      <li><a class="link" href="#research">Research</a></li>
+      <li><a class="link" href="#speaking">Speaking</a></li>
+      <li><a class="link" href="#book">Book</a></li>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero first" style="border-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Cybersecurity and AI Strategy</p>
+    <h1 style="margin-top:16px">Governing and securing AI agents at enterprise scale.</h1>
+    <p class="role">Surya Radhakrishnan · Cybersecurity and AI Strategist · Dallas–Fort Worth, Texas</p>
+    <p class="pos">Organizations are giving AI systems the ability to act. Accountability for those actions must remain with people. My work translates that principle into controls, metrics and decisions that security and executive leaders can adopt.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Request a briefing</a>
+      <a class="btn outline" href="#framework">Review the framework</a>
+    </div>
+  </div>
+</section>
+
+<div class="creds" aria-label="Credentials">
+  <div class="wrap">
+    <div class="cred"><b>23 years</b><span>Enterprise cybersecurity, global</span></div>
+    <div class="cred"><b>7 pillars</b><span>Human-involved AI security framework</span></div>
+    <div class="cred"><b>ISACA</b><span>Professional member, North Texas Chapter</span></div>
+    <div class="cred"><b>3 papers</b><span>Research program on AI agent accountability</span></div>
+  </div>
+</div>
+
+<section id="perspective">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Executive perspective</p>
+      <h2>Five areas where AI risk is most often under-governed.</h2>
+      <p class="lead">Traditional security programs were designed for systems that follow fixed instructions. AI agents interpret, decide and act. The following areas are where I see enterprise exposure concentrate.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>Data integrity</h3><p>The reliability of every model depends on the provenance and integrity of what it learns from and what it reads at run time.</p></article>
+      <article class="card"><h3>Model and asset protection</h3><p>Models represent substantial investment. They require access controls and monitoring equivalent to the organization’s most sensitive systems.</p></article>
+      <article class="card"><h3>Input manipulation</h3><p>Prompt injection and indirect manipulation can redirect an agent that has access to enterprise data and tools.</p></article>
+      <article class="card"><h3>Integration security</h3><p>Agents connect to business systems through APIs and credentials. Each connection extends the attack surface and the potential impact.</p></article>
+      <article class="card"><h3>Decision oversight</h3><p>High-consequence outputs and actions require defined human review, with evidence that the review took place.</p></article>
+      <article class="card"><h3>Executive ownership</h3><p>AI risk spans technology, data and the business. Without a named executive owner and a reporting line, it is owned by no one.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="framework" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Framework</p>
+      <h2>Securing AI Today: Human Involved</h2>
+      <p class="lead">A seven-pillar framework for granting AI agents autonomy in proportion to the risk, with a named person accountable at every level.</p>
+    </div>
+    <div class="fw">
+      <div class="fw-row"><div class="fw-n">01</div><div class="fw-t">Human accountability</div><div class="fw-d">Each agent has a named owner who is answerable for its actions and outcomes.</div></div>
+      <div class="fw-row"><div class="fw-n">02</div><div class="fw-t">Autonomy and risk classification</div><div class="fw-d">Agents are classified by impact, and the degree of independence granted is matched to that classification.</div></div>
+      <div class="fw-row"><div class="fw-n">03</div><div class="fw-t">Identity and least privilege</div><div class="fw-d">Agents operate under distinct identities with only the access the task requires.</div></div>
+      <div class="fw-row"><div class="fw-n">04</div><div class="fw-t">Approval gates</div><div class="fw-d">Actions above a defined risk threshold require an authorized person’s decision before execution.</div></div>
+      <div class="fw-row"><div class="fw-n">05</div><div class="fw-t">Observability and auditability</div><div class="fw-d">Agent activity is recorded so that any action can be reconstructed, explained and defended.</div></div>
+      <div class="fw-row"><div class="fw-n">06</div><div class="fw-t">Intervention and containment</div><div class="fw-d">Mechanisms exist to halt an agent, limit its reach and recover from its actions.</div></div>
+      <div class="fw-row"><div class="fw-n">07</div><div class="fw-t">Continuous assurance</div><div class="fw-d">Controls are tested and re-evaluated on a regular cycle as models, tools and threats change.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Research and publications</p>
+      <h2>Evidence and practice for accountable AI agents.</h2>
+    </div>
+
+    <p class="sub">Research program</p>
+    <div class="grid g2">
+      <article class="card"><span class="status">In progress</span><h3>Trace the Agent</h3><p>An incident evidence model for investigating events involving AI agents: what to record, and how to link an agent’s actions to its instructions and its accountable owner.</p></article>
+      <article class="card"><span class="status">Under peer review</span><h3>Securing Agentic AI: A Human-in-the-Loop Playbook for the SOC</h3><p>Guidance for security operations teams on integrating AI agents into triage and response while preserving analyst authority over consequential decisions.</p></article>
+    </div>
+
+    <p class="sub">Selected writing</p>
+    <ul class="records">
+      <li>
+        <span class="when">2026 · Essay</span>
+        <div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>A briefing for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p>
+        <p style="margin-top:12px"><a class="btn line" href="#" data-todo="essay-link">Read the essay</a></p></div>
+      </li>
+      <li>
+        <span class="when">In preparation</span>
+        <div><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance. Platform- and vendor-neutral.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="speaking" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Speaking and briefings</p>
+      <h2>Practitioner-led sessions, independent of any vendor.</h2>
+      <p class="lead">I contribute to the security community as a volunteer speaker. Sessions are product-neutral and drawn from two decades of enterprise experience. Formats include conference sessions, webinars, podcasts and executive briefings.</p>
+    </div>
+
+    <p class="sub">Session topics</p>
+    <div class="grid g3">
+      <article class="card"><h3>Securing AI: From approved tools to governed autonomy</h3><p>Moving the enterprise question from which AI tools are permitted to what agents are permitted to do.</p></article>
+      <article class="card"><h3>Securing the machine</h3><p>The seven-pillar human-involved model applied in practice, with the failure each pillar is designed to prevent.</p></article>
+      <article class="card"><h3>Human in the loop for the SOC</h3><p>Where agents assist analysts, where they must await approval, and how to evidence each.</p></article>
+    </div>
+
+    <p class="sub">Engagements</p>
+    <ul class="records">
+      <li><span class="when">19 Feb 2027</span><div><h3>NCyTE monthly member meeting</h3><p>Virtual webinar on securing AI. Upcoming.</p></div></li>
+      <li><span class="when">25 Mar 2027</span><div><h3>Mind &amp; Machine DFW: “Securing the Machine”</h3><p>In person, Southern Methodist University, Dallas. Upcoming.</p></div></li>
+      <li><span class="when">29 Oct 2026</span><div><h3>Cybersecurity Summit Dallas, CyberRisk Alliance</h3><p>“Securing AI: From approved tools to governed autonomy.” Delivered.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <div class="cover" role="img" aria-label="Book cover placeholder for Now Is the Time!"><div>Now Is the Time!<small>Surya Radhakrishnan</small></div></div>
+    <div>
+      <p class="eyebrow">Book</p>
+      <h2 style="margin:12px 0 16px">Now Is the Time!</h2>
+      <p style="color:var(--muted);max-width:60ch;font-size:1.08rem">A book on why leaders can no longer defer security and technology decisions, and how to act while the opportunity remains.</p>
+      <div class="cta"><a class="btn dark" href="#" data-todo="book-link">View the book</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap about">
+    <div class="portrait" data-todo="headshot" role="img" aria-label="Portrait placeholder">SR</div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 style="margin:12px 0 22px">Twenty-three years of enterprise security leadership.</h2>
+      <div class="copy">
+        <p>I am a cybersecurity and AI strategist based in the Dallas–Fort Worth area. Over <strong>23 years</strong> I have worked with global enterprises across network security, security operations, identity, and governance, and more recently on how organizations can adopt AI without surrendering control of it.</p>
+        <p>My focus is the gap between policy and practice: converting sound principles into controls that operate reliably under pressure, with evidence that they do.</p>
+        <p>I serve the security community as a volunteer speaker and am developing a research program on accountability for AI agents.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Focus</b><span>AI agent governance, security operations, identity</span></div>
+        <div class="fact"><b>Prior experience</b><span>Dell, NTT Data, Capgemini, Wipro, HCL</span></div>
+        <div class="fact"><b>Professional body</b><span>ISACA, North Texas Chapter</span></div>
+        <div class="fact"><b>Community</b><span>Volunteer speaker, CyberRisk Alliance events</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 style="margin-top:12px">Discuss a briefing, session or collaboration.</h2>
+    <p class="lead">For speaking invitations, executive briefings, editorial or review requests, please reach out directly.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:your-email@example.com?subject=Briefing%20request" data-todo="email">Email</a>
+      <a class="btn outline" href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Surya Radhakrishnan</span>
+    <span>Views expressed are my own.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), list=document.getElementById('navlist');
+  btn.addEventListener('click',function(){var o=list.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  list.addEventListener('click',function(e){if(e.target.tagName==='A'){list.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  var links=[].slice.call(document.querySelectorAll('.nav a.link')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}
+    });},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
