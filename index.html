@@ -120,6 +120,13 @@ section.alt .card{background:var(--bg)}
 .records .when{font:600 .82rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .records h3{margin-bottom:6px}
 .records p{color:var(--muted);font-size:.97rem}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.badges li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center}
+.badges img{display:block;width:140px;height:140px;margin:0 auto 18px}
+.badges h3{margin-bottom:8px;font-size:1.08rem}
+.badges p{color:var(--muted);font-size:.94rem;margin:0}
+.badges a{display:inline-block;margin-top:10px;font-size:.92rem;font-weight:600}
+@media (max-width:760px){.badges{grid-template-columns:1fr;gap:14px}.badges li{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-items:center;text-align:left;padding:18px}.badges img{width:92px;height:92px;margin:0}}
 .sub{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:44px 0 12px}
 .sub:first-of-type{margin-top:0}
 @media (max-width:640px){.records li{grid-template-columns:1fr;gap:4px}}
@@ -446,6 +453,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <article class="card"><span class="status">Judge</span><h3>Globee Awards for Technology</h3><p>Judge for an international business and technology awards program, 2025.</p></article>
     </div>
 
+    <p class="sub">Digital badges</p>
+    <ul class="badges">
+      <li><img src="badge-globee-judge.png" width="400" height="400" loading="lazy" alt="Globee Awards for Technology 2025 judge badge"><div><h3>Globee Awards Judge</h3><p>Technology, April 2025</p><a href="https://credential.globeeawards.com/90733f96-5b91-4199-a69c-e831003d6b92" target="_blank" rel="noopener">Verify credential</a></div></li>
+      <li><img src="badge-isaca-volunteer.png" width="400" height="400" loading="lazy" alt="ISACA Global Volunteer badge"><div><h3>ISACA Global Volunteer</h3><p>Member of the global volunteer pool, July 2026</p></div></li>
+      <li><img src="badge-isaca-explorer.png" width="400" height="400" loading="lazy" alt="ISACA Explorer badge"><div><h3>ISACA Engage Explorer</h3><p>Online member community, December 2026</p></div></li>
+    </ul>
+
     <p class="sub">Executive and AI communities</p>
     <p style="color:var(--muted);max-width:68ch;margin-bottom:22px">I take part in these communities as a senior practitioner with 23 years in the field.</p>
     <div class="grid g3">
@@ -464,8 +478,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <ul class="records">
       <li><span class="when">Jan 2026</span><div><h3>Advanced Demonstration Skills: Security</h3><p>Professional credential in presenting security solutions.</p></div></li>
       <li><span class="when">Aug 2025</span><div><h3>Security Immersion</h3><p>Completion badge.</p></div></li>
-      <li><span class="when">Jan 2023</span><div><h3>Certified Security Administrator, Associate</h3><p>Industry certification, valid to January 2030.</p></div></li>
-      <li><span class="when">Feb 2022</span><div><h3>Certified Security Operations Analyst, Associate</h3><p>Industry certification.</p></div></li>
+      <li><span class="when">Jan 2023</span><div><h3>Certified Security Administrator, Associate</h3><p>Industry certification, held January 2023 to January 2024. Since retired by the issuer.</p></div></li>
+      <li><span class="when">Feb 2022</span><div><h3>Certified Security Operations Analyst, Associate</h3><p>Industry certification, held February 2022 to February 2023.</p></div></li>
       <li><span class="when">Aug 2021</span><div><h3>OpenHack: Security, Compliance and Identity</h3><p>Hands-on, team-based technical program.</p></div></li>
     </ul>
 
