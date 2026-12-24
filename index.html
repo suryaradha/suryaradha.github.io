@@ -46,7 +46,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:
 .nav a.link{font-size:.9rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a.link:hover,.nav a.link.on{color:var(--navy);border-color:var(--accent)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:var(--radius);padding:8px 12px;font:600 .88rem var(--sans);cursor:pointer}
-@media (max-width:960px){
+@media (max-width:1040px){
   .menu-btn{display:block}
   .nav ul{position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;display:none}
   .nav ul.open{display:flex}
@@ -121,12 +121,16 @@ section.alt .card{background:var(--bg)}
 .records h3{margin-bottom:6px}
 .records p{color:var(--muted);font-size:.97rem}
 .badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.judge{display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center}
+.judge img{display:block;width:170px;height:170px}
+@media (max-width:620px){.judge{grid-template-columns:1fr;gap:20px}.judge img{width:120px;height:120px}}
+.badges.two{grid-template-columns:repeat(2,1fr)}
 .badges li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center}
 .badges img{display:block;width:140px;height:140px;margin:0 auto 18px}
 .badges h3{margin-bottom:8px;font-size:1.08rem}
 .badges p{color:var(--muted);font-size:.94rem;margin:0}
 .badges a{display:inline-block;margin-top:10px;font-size:.92rem;font-weight:600}
-@media (max-width:760px){.badges{grid-template-columns:1fr;gap:14px}.badges li{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-items:center;text-align:left;padding:18px}.badges img{width:92px;height:92px;margin:0}}
+@media (max-width:760px){.badges,.badges.two{grid-template-columns:1fr;gap:14px}.badges li{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-items:center;text-align:left;padding:18px}.badges img{width:92px;height:92px;margin:0}}
 .sub{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:44px 0 12px}
 .sub:first-of-type{margin-top:0}
 @media (max-width:640px){.records li{grid-template-columns:1fr;gap:4px}}
@@ -220,13 +224,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <a class="brand" href="#top">Surya Radhakrishnan</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
     <ul id="navlist">
-      <li><a class="link" href="#perspective">Perspective</a></li>
       <li><a class="link" href="#framework">Framework</a></li>
-      <li><a class="link" href="#research">Research</a></li>
+      <li><a class="link" href="#scholarly">Articles</a></li>
+      <li><a class="link" href="#publications">Publications</a></li>
       <li><a class="link" href="#speaking">Speaking</a></li>
+      <li><a class="link" href="#judging">Judging</a></li>
+      <li><a class="link" href="#awards">Awards</a></li>
+      <li><a class="link" href="#memberships">Memberships</a></li>
       <li><a class="link" href="#about">About</a></li>
-      <li><a class="link" href="#career">Career</a></li>
-      <li><a class="link" href="#recognition">Recognition</a></li>
       <li><a class="link" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -298,34 +303,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
-<section id="research">
+<section id="scholarly">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Research and publications</p>
-      <h2>Evidence and practice for accountable AI agents.</h2>
+      <p class="eyebrow">Scholarly articles</p>
+      <h2>Research on accountable AI agents.</h2>
+      <p class="lead">Papers written for peer-reviewed venues. Titles, venues and links are added as each review concludes.</p>
     </div>
-
-    <p class="sub">Research program</p>
-    <div class="grid g2">
-      <article class="card"><span class="status">In progress</span><h3>Trace the Agent</h3><p>An incident evidence model for investigating events involving AI agents: what to record, and how to link an agent’s actions to its instructions and its accountable owner.</p></article>
-      <article class="card"><span class="status">Under peer review</span><h3>Human oversight of AI agents in security operations</h3><p>A paper submitted for peer review in December 2026. Title and venue will be listed once the review concludes.</p></article>
-    </div>
-
-    <p class="sub">Selected writing</p>
     <ul class="records">
-      <li>
-        <span class="when">2026 · Essay</span>
-        <div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>A briefing for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></div>
-      </li>
-      <li>
-        <span class="when">In preparation</span>
-        <div><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance. Platform- and vendor-neutral.</p></div>
-      </li>
+      <li><span class="when">Under review</span><div><h3>Human oversight of AI agents in security operations</h3><p>Submitted for peer review in December 2026. Title and venue will be listed once the review concludes.</p></div></li>
+      <li><span class="when">In progress</span><div><h3>Trace the Agent</h3><p>An incident evidence model for investigating events involving AI agents: what to record, and how to link an agent’s actions to its instructions and its accountable owner.</p></div></li>
     </ul>
   </div>
 </section>
 
-<section id="speaking" class="alt">
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Original publications</p>
+      <h2>Frameworks and writing for practitioners.</h2>
+      <p class="lead">Original work for security leaders and the teams that put AI agents into operation. Platform- and vendor-neutral.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><span class="status">Published · Dec 2026</span><h3>Securing AI Today: Human Involved</h3><p>A seven-pillar framework for granting AI agents autonomy in proportion to the risk. Version 1.0.</p><p style="margin-top:12px"><a href="framework.html">Read and cite the framework</a></p></article>
+      <article class="card"><span class="status">Essay · 2026</span><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>A briefing for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></article>
+      <article class="card"><span class="status">In preparation</span><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="speaking">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Speaking and briefings</p>
@@ -377,6 +384,85 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <ul class="records">
       <li><span class="when">Nov 2026</span><div><h3>Identiverse DC: selected speaker</h3><p>“The AI-Native CISO: Why Security Operating Models Are Breaking Faster Than Security Controls.” Session accepted for the program; withdrawn before the event owing to a scheduling conflict.</p></div></li>
       <li><span class="when">17 Sep 2026</span><div><h3>Defending at AI Speed</h3><p>Co-host of an employer-organized session on AI-assisted vulnerability discovery, investigation and response.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="judging" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Judging and peer review</p>
+      <h2>Evaluating the work of others.</h2>
+      <p class="lead">Judging completed to date, and the subjects I am available to review.</p>
+    </div>
+    <article class="card judge">
+      <img src="badge-globee-judge.png" width="400" height="400" loading="lazy" alt="Globee Awards for Technology 2025 judge badge">
+      <div><span class="status">Judge · 2025</span><h3>Globee Awards for Technology</h3><p>Volunteer judge, evaluating and scoring nominations in an international business and technology awards program. The program issues this credential to judges who complete at least 50 assigned evaluations.</p><p style="margin-top:12px"><a href="https://credential.globeeawards.com/90733f96-5b91-4199-a69c-e831003d6b92" target="_blank" rel="noopener">Verify credential</a></p></div>
+    </article>
+    <p class="sub" style="margin-top:44px">Review requests</p>
+    <p style="color:var(--muted);max-width:68ch;margin:0">I welcome review requests from journals, conferences and award programs on AI agent security, incident evidence and forensics, security operations, and AI governance. <a href="mailto:suryais@gmail.com?subject=Review%20request">Send a review request</a></p>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Awards</p>
+      <h2>Recognition for work in security and AI.</h2>
+      <p class="lead">Awards received for professional performance.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card"><span class="status">Nov 2026</span><h3>Becoming Frontier Award</h3><p>Employer award in a new category recognizing people who turn technological change into measurable business impact and help others adopt what works.</p></article>
+      <article class="card"><span class="status">Apr 2026</span><h3>Driving Excellence Award</h3><p>Employer award for performance in security.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="memberships" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Memberships and service</p>
+      <h2>Professional bodies, communities and credentials.</h2>
+      <p class="lead">The organizations I belong to and contribute to, and the training behind the work.</p>
+    </div>
+    <p class="sub">Professional affiliations</p>
+    <div class="grid g3">
+      <article class="card"><span class="status">Member</span><h3>ISACA</h3><p>Professional member, North Texas Chapter, and part of the ISACA global volunteer pool.</p></article>
+      <article class="card"><span class="status">Speaker</span><h3>CyberRisk Alliance</h3><p>Official Cybersecurity Summit, Dallas: featured speaker and panelist in 2026, returning in March 2027.</p></article>
+      <article class="card"><span class="status">Guest presenter</span><h3>NCyTE Center</h3><p>National Cybersecurity Training and Education Center, serving cybersecurity faculty and students. Presenting in February 2027.</p></article>
+    </div>
+
+    <p class="sub">Digital badges</p>
+    <ul class="badges two">
+      <li><img src="badge-isaca-volunteer.png" width="400" height="400" loading="lazy" alt="ISACA Global Volunteer badge"><div><h3>ISACA Global Volunteer</h3><p>Member of the global volunteer pool, July 2026</p></div></li>
+      <li><img src="badge-isaca-explorer.png" width="400" height="400" loading="lazy" alt="ISACA Explorer badge"><div><h3>ISACA Engage Explorer</h3><p>Online member community, December 2026</p></div></li>
+    </ul>
+
+    <p class="sub">Executive and AI communities</p>
+    <p style="color:var(--muted);max-width:68ch;margin-bottom:22px">I take part in these communities as a senior practitioner with 23 years in the field.</p>
+    <div class="grid g3">
+      <article class="card"><span class="status">Participant</span><h3>Dallas CISO Community</h3><p>Regional community of security executives. Attended the fourth-quarter gathering, December 2026.</p></article>
+      <article class="card"><span class="status">Participant</span><h3>Mind &amp; Machine DFW</h3><p>Nonprofit community for AI and technology leaders. Attended its year-end AI event, December 2026.</p></article>
+      <article class="card"><span class="status">Participant</span><h3>Suraksha Catalyst</h3><p>Attended the Dallas, Texas chapter meeting, July 2026.</p></article>
+    </div>
+
+    <p class="sub">Certifications and training</p>
+    <ul class="records">
+      <li><span class="when">Jan 2026</span><div><h3>Advanced Demonstration Skills: Security</h3><p>Professional credential in presenting security solutions.</p></div></li>
+      <li><span class="when">Aug 2025</span><div><h3>Security Immersion</h3><p>Completion badge.</p></div></li>
+      <li><span class="when">Jan 2023</span><div><h3>Certified Security Administrator, Associate</h3><p>Industry certification, held January 2023 to January 2024. Since retired by the issuer.</p></div></li>
+      <li><span class="when">Feb 2022</span><div><h3>Certified Security Operations Analyst, Associate</h3><p>Industry certification, held February 2022 to February 2023.</p></div></li>
+      <li><span class="when">Aug 2021</span><div><h3>OpenHack: Security, Compliance and Identity</h3><p>Hands-on, team-based technical program.</p></div></li>
+    </ul>
+
+    <p class="sub">Mentoring and community service</p>
+    <ul class="records">
+      <li><span class="when">2025, 2026</span><div><h3>Student internship mentor</h3><p>Coppell Independent School District, Texas. Hosted and mentored high-school interns in two summer programs, including five students in 2026.</p></div></li>
+      <li><span class="when">2024</span><div><h3>ICC Men’s T20 World Cup, Dallas</h3><p>Selected from more than 2,500 applicants as a volunteer match day assistant.</p></div></li>
+      <li><span class="when">Since 2019</span><div><h3>Board director</h3><p>Residential community association, North Texas.</p></div></li>
+      <li><span class="when">Since 2018</span><div><h3>School volunteer</h3><p>Public school district, North Texas.</p></div></li>
+      <li><span class="when">Since 2016</span><div><h3>Feed My Starving Children</h3><p>Volunteer, hunger relief.</p></div></li>
+      <li><span class="when">Since 2005</span><div><h3>The Art of Living</h3><p>Volunteer, health and wellbeing.</p></div></li>
     </ul>
   </div>
 </section>
@@ -438,69 +524,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
-<section id="recognition">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Recognition and affiliations</p>
-      <h2>Affiliations, awards and service.</h2>
-      <p class="lead">The professional bodies, programs and communities I contribute to, and the recognition and training behind the work.</p>
-    </div>
-
-    <p class="sub" id="judging">Judging and peer review</p>
-    <div class="grid g2">
-      <article class="card"><span class="status">Judge · 2025</span><h3>Globee Awards for Technology</h3><p>Volunteer judge, evaluating and scoring nominations in an international business and technology awards program. The program issues this credential to judges who complete at least 50 assigned evaluations.</p><p style="margin-top:12px"><a href="https://credential.globeeawards.com/90733f96-5b91-4199-a69c-e831003d6b92" target="_blank" rel="noopener">Verify credential</a></p></article>
-      <article class="card"><span class="status">Available</span><h3>Peer review</h3><p>I welcome review requests from journals, conferences and award programs on AI agent security, incident evidence and forensics, security operations, and AI governance.</p><p style="margin-top:12px"><a href="mailto:suryais@gmail.com?subject=Review%20request">Send a review request</a></p></article>
-    </div>
-
-    <p class="sub">Professional affiliations</p>
-    <div class="grid g3">
-      <article class="card"><span class="status">Member</span><h3>ISACA</h3><p>Professional member, North Texas Chapter, and part of the ISACA global volunteer pool.</p></article>
-      <article class="card"><span class="status">Speaker</span><h3>CyberRisk Alliance</h3><p>Official Cybersecurity Summit, Dallas: featured speaker and panelist in 2026, returning in March 2027.</p></article>
-      <article class="card"><span class="status">Guest presenter</span><h3>NCyTE Center</h3><p>National Cybersecurity Training and Education Center, serving cybersecurity faculty and students. Presenting in February 2027.</p></article>
-    </div>
-
-    <p class="sub">Digital badges</p>
-    <ul class="badges">
-      <li><img src="badge-globee-judge.png" width="400" height="400" loading="lazy" alt="Globee Awards for Technology 2025 judge badge"><div><h3>Globee Awards Judge</h3><p>Technology, April 2025</p><a href="https://credential.globeeawards.com/90733f96-5b91-4199-a69c-e831003d6b92" target="_blank" rel="noopener">Verify credential</a></div></li>
-      <li><img src="badge-isaca-volunteer.png" width="400" height="400" loading="lazy" alt="ISACA Global Volunteer badge"><div><h3>ISACA Global Volunteer</h3><p>Member of the global volunteer pool, July 2026</p></div></li>
-      <li><img src="badge-isaca-explorer.png" width="400" height="400" loading="lazy" alt="ISACA Explorer badge"><div><h3>ISACA Engage Explorer</h3><p>Online member community, December 2026</p></div></li>
-    </ul>
-
-    <p class="sub">Executive and AI communities</p>
-    <p style="color:var(--muted);max-width:68ch;margin-bottom:22px">I take part in these communities as a senior practitioner with 23 years in the field.</p>
-    <div class="grid g3">
-      <article class="card"><span class="status">Participant</span><h3>Dallas CISO Community</h3><p>Regional community of security executives. Attended the fourth-quarter gathering, December 2026.</p></article>
-      <article class="card"><span class="status">Participant</span><h3>Mind &amp; Machine DFW</h3><p>Nonprofit community for AI and technology leaders. Attended its year-end AI event, December 2026.</p></article>
-      <article class="card"><span class="status">Participant</span><h3>Suraksha Catalyst</h3><p>Attended the Dallas, Texas chapter meeting, July 2026.</p></article>
-    </div>
-
-    <p class="sub">Awards</p>
-    <div class="grid g2">
-      <article class="card"><span class="status">Nov 2026</span><h3>Becoming Frontier Award</h3><p>Employer award in a new category recognizing work that advances the organization in the AI era.</p></article>
-      <article class="card"><span class="status">Apr 2026</span><h3>Driving Excellence Award</h3><p>Employer award for performance in security.</p></article>
-    </div>
-
-    <p class="sub">Certifications and training</p>
-    <ul class="records">
-      <li><span class="when">Jan 2026</span><div><h3>Advanced Demonstration Skills: Security</h3><p>Professional credential in presenting security solutions.</p></div></li>
-      <li><span class="when">Aug 2025</span><div><h3>Security Immersion</h3><p>Completion badge.</p></div></li>
-      <li><span class="when">Jan 2023</span><div><h3>Certified Security Administrator, Associate</h3><p>Industry certification, held January 2023 to January 2024. Since retired by the issuer.</p></div></li>
-      <li><span class="when">Feb 2022</span><div><h3>Certified Security Operations Analyst, Associate</h3><p>Industry certification, held February 2022 to February 2023.</p></div></li>
-      <li><span class="when">Aug 2021</span><div><h3>OpenHack: Security, Compliance and Identity</h3><p>Hands-on, team-based technical program.</p></div></li>
-    </ul>
-
-    <p class="sub">Mentoring and community service</p>
-    <ul class="records">
-      <li><span class="when">2025, 2026</span><div><h3>Student internship mentor</h3><p>Coppell Independent School District, Texas. Hosted and mentored high-school interns in two summer programs, including five students in 2026.</p></div></li>
-      <li><span class="when">2024</span><div><h3>ICC Men’s T20 World Cup, Dallas</h3><p>Selected from more than 2,500 applicants as a volunteer match day assistant.</p></div></li>
-      <li><span class="when">Since 2019</span><div><h3>Board director</h3><p>Residential community association, North Texas.</p></div></li>
-      <li><span class="when">Since 2018</span><div><h3>School volunteer</h3><p>Public school district, North Texas.</p></div></li>
-      <li><span class="when">Since 2016</span><div><h3>Feed My Starving Children</h3><p>Volunteer, hunger relief.</p></div></li>
-      <li><span class="when">Since 2005</span><div><h3>The Art of Living</h3><p>Volunteer, health and wellbeing.</p></div></li>
-    </ul>
-  </div>
-</section>
-
 <section id="contact" class="contact">
   <div class="wrap">
     <p class="eyebrow">Contact</p>
@@ -528,7 +551,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   btn.addEventListener('click',function(){var o=list.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
   list.addEventListener('click',function(e){if(e.target.tagName==='A'){list.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
   var links=[].slice.call(document.querySelectorAll('.nav a.link')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});map.career=map.about;
   if('IntersectionObserver' in window){
     var so=new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}
