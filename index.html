@@ -40,11 +40,11 @@ p{margin:0}
 header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font:700 1.05rem var(--serif);color:var(--navy);text-decoration:none;letter-spacing:.02em}
-.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
 .nav a.link{font-size:.9rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a.link:hover,.nav a.link.on{color:var(--navy);border-color:var(--accent)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:var(--radius);padding:8px 12px;font:600 .88rem var(--sans);cursor:pointer}
-@media (max-width:860px){
+@media (max-width:960px){
   .menu-btn{display:block}
   .nav ul{position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;display:none}
   .nav ul.open{display:flex}
@@ -124,7 +124,7 @@ section.alt .card{background:var(--bg)}
 /* About */
 .about{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
 .portrait{width:100%;aspect-ratio:4/5;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);display:grid;place-items:center;font:700 3.4rem var(--serif);color:var(--navy);overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .about .copy{display:grid;gap:18px;color:var(--muted)}
 .about .copy strong{color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
@@ -159,6 +159,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <li><a class="link" href="#speaking">Speaking</a></li>
       <li><a class="link" href="#book">Book</a></li>
       <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#career">Career</a></li>
+      <li><a class="link" href="#recognition">Recognition</a></li>
       <li><a class="link" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -192,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Executive perspective</p>
-      <h2>Five areas where AI risk is most often under-governed.</h2>
+      <h2>Six areas where AI risk is most often under-governed.</h2>
       <p class="lead">Traditional security programs were designed for systems that follow fixed instructions. AI agents interpret, decide and act. The following areas are where I see enterprise exposure concentrate.</p>
     </div>
     <div class="grid g3">
@@ -235,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <p class="sub">Research program</p>
     <div class="grid g2">
       <article class="card"><span class="status">In progress</span><h3>Trace the Agent</h3><p>An incident evidence model for investigating events involving AI agents: what to record, and how to link an agent’s actions to its instructions and its accountable owner.</p></article>
-      <article class="card"><span class="status">Under peer review</span><h3>Securing Agentic AI: A Human-in-the-Loop Playbook for the SOC</h3><p>Guidance for security operations teams on integrating AI agents into triage and response while preserving analyst authority over consequential decisions.</p></article>
+      <article class="card"><span class="status">Under peer review</span><h3>Human oversight of AI agents in security operations</h3><p>A paper submitted for peer review in December 2026. Title and venue will be listed once the review concludes.</p></article>
     </div>
 
     <p class="sub">Selected writing</p>
@@ -268,11 +270,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <article class="card"><h3>Human in the loop for the SOC</h3><p>Where agents assist analysts, where they must await approval, and how to evidence each.</p></article>
     </div>
 
-    <p class="sub">Engagements</p>
+    <p class="sub">Upcoming engagements</p>
     <ul class="records">
-      <li><span class="when">19 Feb 2027</span><div><h3>NCyTE monthly member meeting</h3><p>Virtual webinar on securing AI. Upcoming.</p></div></li>
-      <li><span class="when">25 Mar 2027</span><div><h3>Mind &amp; Machine DFW: “Securing the Machine”</h3><p>In person, Southern Methodist University, Dallas. Upcoming.</p></div></li>
-      <li><span class="when">29 Oct 2026</span><div><h3>Cybersecurity Summit Dallas, CyberRisk Alliance</h3><p>“Securing AI: From approved tools to governed autonomy.” Delivered.</p></div></li>
+      <li><span class="when">19 Feb 2027</span><div><h3>NCyTE Center monthly member meeting</h3><p>Virtual presentation on securing agentic AI in the security operations center, for faculty, students, government and industry.</p></div></li>
+      <li><span class="when">23 Mar 2027</span><div><h3>Official Cybersecurity Summit, Dallas</h3><p>“Agents at Work: Governing Agentic AI with the Human Still in Charge.” In person.</p></div></li>
+    </ul>
+
+    <p class="sub">Past engagements</p>
+    <ul class="records">
+      <li><span class="when">29 Oct 2026</span><div><h3>Official Cybersecurity Summit, Dallas: featured session</h3><p>“Securing AI: From Approved Tools to Governed Autonomy.” An operating model for CISOs whose AI systems can reason, use tools and change business state.</p></div></li>
+      <li><span class="when">29 Oct 2026</span><div><h3>Official Cybersecurity Summit, Dallas: panelist</h3><p>“AI and Emerging Tech.” How AI is reshaping core security functions, the risks of generative models, and practical governance.</p></div></li>
+      <li><span class="when">17 Sep 2026</span><div><h3>Defending at AI Speed</h3><p>Co-host of an employer-organized session on AI-assisted vulnerability discovery, investigation and response.</p></div></li>
     </ul>
   </div>
 </section>
@@ -291,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section id="about" class="alt">
   <div class="wrap about">
-    <div class="portrait" data-todo="headshot" role="img" aria-label="Portrait placeholder">SR</div>
+    <div class="portrait"><img src="headshot.jpg" alt="Surya Radhakrishnan" onerror="this.parentNode.textContent='SR'"></div>
     <div>
       <p class="eyebrow">About</p>
       <h2 style="margin:12px 0 22px">Twenty-three years of enterprise security leadership.</h2>
@@ -302,11 +310,67 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
       <div class="facts">
         <div class="fact"><b>Focus</b><span>AI agent governance, security operations, identity</span></div>
-        <div class="fact"><b>Prior experience</b><span>Dell, NTT Data, Capgemini, Wipro, HCL</span></div>
+        <div class="fact"><b>Prior experience</b><span>Global technology, consulting and IT services firms</span></div>
         <div class="fact"><b>Professional body</b><span>ISACA, North Texas Chapter</span></div>
         <div class="fact"><b>Community</b><span>Volunteer speaker, CyberRisk Alliance events</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Career</p>
+      <h2>From running networks to governing autonomous systems.</h2>
+      <p class="lead">I began in 2003 administering firewalls and networks for a national newspaper publisher. The work since then has taken me through five countries, from operating security infrastructure, to leading the teams that run it, to designing it for global enterprises.</p>
+      <p class="lead">Each stage added a perspective: the engineer’s view of how controls fail, the delivery manager’s view of who answers when they do, and the adviser’s view of what executives need in order to decide. Securing AI agents calls for all three.</p>
+    </div>
+    <ul class="records">
+      <li><span class="when">2021 – Present</span><div><h3>Senior Solution Engineer, Security</h3><p>Global technology company · Dallas, Texas. Leads technical and presales work with enterprise clients on threat protection, detection and response, and security operations, with a current focus on securing AI adoption and AI agents.</p></div></li>
+      <li><span class="when">2019 – 2021</span><div><h3>Senior Sales Director, Cybersecurity and GRC</h3><p>Global IT services firm · Frisco, Texas. Led cybersecurity sales for life sciences and healthcare, spanning threat protection, endpoint, identity and governance, risk and compliance.</p></div></li>
+      <li><span class="when">2018 – 2019</span><div><h3>Director, Cloud and Enterprise Security</h3><p>Global IT services firm · Plano, Texas. Led presales for cybersecurity, network and cloud security, including solution architecture and responses to enterprise RFPs.</p></div></li>
+      <li><span class="when">2014 – 2017</span><div><h3>Technical Solutions Architect</h3><p>Global technology company · Plano, Texas. Designed network, information security and cloud solutions for enterprise clients.</p></div></li>
+      <li><span class="when">2013 – 2014</span><div><h3>Senior Service Delivery Manager, Security and Network</h3><p>Global consulting firm · Bengaluru, India. Managed a team of more than 40 supporting over 1,500 devices for an international bank across EMEA, New York, Asia-Pacific and the Gulf.</p></div></li>
+      <li><span class="when">2007 – 2013</span><div><h3>Network Security Consultant, Architect and Delivery Manager</h3><p>Global IT services firm. Consulting assignments across the United States (2007–2008), network security architect in London and Paris (2008–2011), and delivery manager for security and network teams at an investment bank in Singapore (2011–2013).</p></div></li>
+      <li><span class="when">2005 – 2007</span><div><h3>Senior Network Security Engineer</h3><p>IT services firm · Bengaluru, India. Oversaw a multinational client’s network spanning 60 countries.</p></div></li>
+      <li><span class="when">2003 – 2005</span><div><h3>Network Security Engineer</h3><p>National newspaper publisher · India. Administered firewalls, wide-area links and a head-office network of more than 2,000 nodes.</p></div></li>
+      <li><span class="when">1999 – 2003</span><div><h3>Bachelor of Engineering, Electronics and Communications</h3><p>University of Madras, India.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="recognition" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Recognition and credentials</p>
+      <h2>Awards, certifications and service.</h2>
+    </div>
+
+    <p class="sub">Awards and judging</p>
+    <div class="grid g3">
+      <article class="card"><span class="status">Nov 2026</span><h3>Becoming Frontier Award</h3><p>Employer award in a new category recognizing work that advances the organization in the AI era.</p></article>
+      <article class="card"><span class="status">Apr 2026</span><h3>Driving Excellence Award</h3><p>Employer award for performance in security.</p></article>
+      <article class="card"><span class="status">Apr 2025</span><h3>Judge, Globee Awards for Technology</h3><p>Served as a judge for an international business and technology awards program.</p></article>
+    </div>
+
+    <p class="sub">Certifications and training</p>
+    <ul class="records">
+      <li><span class="when">Jan 2026</span><div><h3>Advanced Demonstration Skills: Security</h3><p>Professional credential in presenting security solutions.</p></div></li>
+      <li><span class="when">Aug 2025</span><div><h3>Security Immersion</h3><p>Completion badge.</p></div></li>
+      <li><span class="when">Jan 2023</span><div><h3>Certified Security Administrator, Associate</h3><p>Industry certification, valid to January 2030.</p></div></li>
+      <li><span class="when">Feb 2022</span><div><h3>Certified Security Operations Analyst, Associate</h3><p>Industry certification.</p></div></li>
+      <li><span class="when">Aug 2021</span><div><h3>OpenHack: Security, Compliance and Identity</h3><p>Hands-on, team-based technical program.</p></div></li>
+    </ul>
+
+    <p class="sub">Professional and community service</p>
+    <ul class="records">
+      <li><span class="when">Professional</span><div><h3>ISACA</h3><p>Professional member, North Texas Chapter, and member of the ISACA global volunteer pool.</p></div></li>
+      <li><span class="when">Since 2019</span><div><h3>Board director</h3><p>Residential community association, North Texas.</p></div></li>
+      <li><span class="when">Since 2018</span><div><h3>School volunteer</h3><p>Public school district, North Texas.</p></div></li>
+      <li><span class="when">Since 2016</span><div><h3>Feed My Starving Children</h3><p>Volunteer, hunger relief.</p></div></li>
+      <li><span class="when">Since 2005</span><div><h3>The Art of Living</h3><p>Volunteer, health and wellbeing.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -316,7 +380,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 style="margin-top:12px">Discuss a briefing, session or collaboration.</h2>
     <p class="lead">For speaking invitations, executive briefings, editorial or review requests, please reach out directly.</p>
     <div class="cta">
-      <a class="btn primary" href="mailto:your-email@example.com?subject=Briefing%20request" data-todo="email">Email</a>
+      <a class="btn primary" href="mailto:suryais@gmail.com?subject=Briefing%20request">Email</a>
       <a class="btn outline" href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a>
     </div>
   </div>
