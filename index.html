@@ -240,6 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <li><a class="link" href="#memberships">Memberships</a></li>
       <li><a class="link" href="#about">About</a></li>
       <li><a class="link" href="#career">Career</a></li>
+      <li><a class="link" href="#work">Work with me</a></li>
       <li><a class="link" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -544,6 +545,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
   </div>
 </section>
+<section id="work" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Work with me</p>
+      <h2>Ways to engage.</h2>
+      <p class="lead">Independent perspective on securing and governing AI, drawn from two decades of running, designing and selling enterprise security.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><span class="status">Advisory</span><h3>AI security and governance briefing</h3><p>A focused session for executives and security leaders on where AI agents create exposure, who owns the risk, and the first controls to put in place.</p></article>
+      <article class="card"><span class="status">Workshop</span><h3>Human-involved AI framework</h3><p>Apply the seven-pillar framework to your own agents and workflows, with the approval points and evidence each one needs.</p></article>
+      <article class="card"><span class="status">Speaking</span><h3>Keynotes, panels and training</h3><p>Conferences, chapters and academic programs. Topics include securing AI agents, human oversight in the SOC, and incident evidence.</p></article>
+    </div>
+    <form id="cform" style="margin-top:32px;display:grid;gap:12px;max-width:640px" aria-label="Contact form">
+      <label>Your name<input id="cf-name" required style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></label>
+      <label>Organization<input id="cf-org" style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></label>
+      <label>Interest
+        <select id="cf-type" style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit">
+          <option>Advisory briefing</option><option>Workshop</option><option>Speaking invitation</option><option>Review or editorial request</option><option>Other</option>
+        </select></label>
+      <label>Message<textarea id="cf-msg" rows="5" required style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></textarea></label>
+      <div><button class="btn primary" type="submit">Prepare email</button></div>
+      <p style="color:var(--muted);font-size:.9rem;margin:0">This opens your email app with the message ready to send to suryais@gmail.com.</p>
+    </form>
+  </div>
+</section>
 <section id="contact" class="contact">
   <div class="wrap">
     <p class="eyebrow">Contact</p>
@@ -653,5 +679,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   },{threshold:.5}).observe(J.querySelector('.j-map'));
 })();
 </script>
-</body>
+<script>
+document.getElementById('cform').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};var body='Name: '+g('cf-name')+'\nOrganization: '+g('cf-org')+'\n\n'+g('cf-msg');location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent(g('cf-type')+' - '+g('cf-name'))+'&body='+encodeURIComponent(body)});
+</script></body>
 </html>
