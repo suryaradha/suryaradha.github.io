@@ -162,6 +162,7 @@ details.more summary{cursor:pointer;color:var(--muted);padding:10px 0;font-weigh
 .feature-media{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:820px){.feature-media{grid-template-columns:1fr;gap:26px}}
 .feature-video{margin:0;min-width:0}
+.feature-video.full{grid-column:1/-1;margin-top:14px}
 .feature-video img{display:block;width:100%;height:100%;object-fit:cover}
 .feature-video div{aspect-ratio:16/9;background:#0b1a34;border-radius:4px;overflow:hidden}
 .feature-video iframe{display:block;width:100%;height:100%;border:0}
@@ -382,10 +383,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <p class="feature-credit">Photographs courtesy of J.D. Miller, CyberRisk Alliance</p>
       <div class="feature-media">
       <figure class="feature-video">
-        <div><a href="summit-poster.jpg"><img src="summit-poster.jpg" width="1920" height="1080" loading="lazy" alt="Speaker poster: Surya Radhakrishnan, speaker and panelist, Official Cybersecurity Summit, Dallas, October 29, 2026, Sheraton Dallas Hotel"></a></div>
-        <figcaption>Speaker and panelist, Dallas, October 29, 2026. <a href="summit-poster.jpg">View full size</a></figcaption>
+        <div><a href="summit-poster.jpg?v=2"><img src="summit-poster.jpg?v=2" width="1920" height="1080" loading="lazy" alt="Presentation poster: Surya Radhakrishnan, featured speaker, Securing AI: From Approved Tools to Governed Autonomy, Official Cybersecurity Summit, Dallas, October 29, 2026"></a></div>
+        <figcaption>Presentation, “Securing AI: From Approved Tools to Governed Autonomy.” <a href="summit-poster.jpg?v=2">View full size</a></figcaption>
       </figure>
       <figure class="feature-video">
+        <div><a href="summit-panel-poster.jpg"><img src="summit-panel-poster.jpg" width="1920" height="1080" loading="lazy" alt="Panelist poster: Surya Radhakrishnan on the panel AI and Emerging Tech at the 2026 Security Frontline, October 29, 2026, moderated by J.D. Miller with Emily Bell-Wootten, Teddi Poehls, Jennie Kuperman and Yago De Quay"></a></div>
+        <figcaption>Panelist, “AI and Emerging Tech at the 2026 Security Frontline.” <a href="summit-panel-poster.jpg">View full size</a></figcaption>
+      </figure>
+      <figure class="feature-video full">
         <div><iframe src="https://www.youtube-nocookie.com/embed/4tswdl5b-gw?start=14&amp;rel=0" title="Inside Look: The Official Cybersecurity Summit" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <figcaption>Inside Look: The Official Cybersecurity Summit. Video by the organizer. <a href="https://www.youtube.com/watch?v=4tswdl5b-gw&amp;t=14s" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
       </figure>
