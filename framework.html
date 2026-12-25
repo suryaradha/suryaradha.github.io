@@ -216,6 +216,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .fw-hero p.lead{color:#c6d2e6;font-size:1.12rem;max-width:62ch;margin:0}
 .fw-meta{margin-top:26px;color:#c6d2e6;font-size:.94rem}
 .cite{background:var(--paper);border-left:4px solid var(--accent);border-radius:var(--radius);padding:22px 24px;margin:0;overflow-wrap:anywhere}
+.pub{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px}
+.pub dt{font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.pub dd{margin:0;color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
+@media (max-width:620px){.pub{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -243,10 +247,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="alt"><div class="wrap">
   <div class="sec-head"><h2>Cite the framework</h2></div>
   <p class="cite" style="background:var(--bg)">Radhakrishnan, S. (2026). <em>Securing AI Today: Human Involved</em> (Version 1.0). https://suryaradha.github.io/framework.html</p>
+  <p class="sub">Author and publisher</p>
+  <dl class="pub">
+        <div><dt>Name</dt><dd>Surya Radhakrishnan (self-published)</dd></div>
+        <div><dt>Profile</dt><dd>AI and cybersecurity advisor; ISACA professional member, North Texas Chapter</dd></div>
+        <div><dt>Location</dt><dd>Dallas–Fort Worth, Texas, United States</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:suryais@gmail.com">suryais@gmail.com</a> · <a href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
 </div></section>
 <section><div class="wrap">
   <div class="sec-head"><h2>Using it in your organization?</h2><p class="lead">I would value hearing how you apply the framework, what worked and what you would change. Organizations are named here only with their written permission.</p></div>
-  <p><a class="btn dark" href="mailto:suryais@gmail.com?subject=Framework%20feedback&amp;body=Organization%20and%20role%3A%0A%0AHow%20we%20use%20the%20framework%3A%0A%0AWhat%20changed%20as%20a%20result%3A%0A%0ASuggestions%3A">Share your experience</a></p>
+  <p><a class="btn dark" href="./?work=fw#adoption">Write an adoption note</a></p>
   <p class="sub">Version history</p>
   <ul class="records"><li><span class="when">Dec 2026</span><div><h3>Version 1.0</h3><p>First public edition.</p></div></li></ul>
 </div></section>

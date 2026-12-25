@@ -1,0 +1,50 @@
+name: Adoption note
+description: Describe how you applied a framework or article, and how useful it was.
+title: "Adoption note: "
+body:
+  - type: markdown
+    attributes:
+      value: "This note is public and shows your GitHub account and the date. Please leave out confidential information. Critical notes are welcome."
+  - type: dropdown
+    id: work
+    attributes:
+      label: Which work did you use?
+      options:
+        - "Securing AI Today: Human Involved"
+        - "The Clues Were Already in the Building: The Case for XDR"
+        - "Another article or talk"
+    validations: {required: true}
+  - type: input
+    id: who
+    attributes: {label: "Name, role and organization"}
+    validations: {required: true}
+  - type: input
+    id: where
+    attributes: {label: "Industry and country"}
+    validations: {required: true}
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Your connection to the author
+      options:
+        - "None, I found the work independently"
+        - "Met at an event or through a professional group"
+        - "Current or former colleague"
+        - "Customer or business partner"
+        - "Friend or family"
+    validations: {required: true}
+  - type: textarea
+    id: how
+    attributes: {label: "How was it applied?"}
+    validations: {required: true}
+  - type: textarea
+    id: useful
+    attributes: {label: "What changed, and how useful was it?"}
+    validations: {required: true}
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: "This is my own experience, I received nothing in return for it, and I am permitted to share it publicly."
+          required: true

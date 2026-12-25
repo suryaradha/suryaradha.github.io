@@ -221,6 +221,30 @@ details.more summary{cursor:pointer;color:var(--muted);padding:10px 0;font-weigh
 @media (max-width:760px){.j-map{aspect-ratio:1/1}.j-title{left:18px;top:16px}.j-cap{grid-template-columns:1fr auto;gap:12px 16px;padding:18px 18px 6px;min-height:264px;align-content:start}.j-cap>div:nth-child(2){grid-column:1/-1;grid-row:2}.j-stops{padding:4px 10px 14px}.j-stop span{display:none}}
 @media (prefers-reduced-motion:reduce){.j-pin.now .halo{animation:none}}
 
+/* Publications: citation, publisher, adoption */
+.pub{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px}
+.pub dt{font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.pub dd{margin:0;color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
+@media (max-width:620px){.pub{grid-template-columns:1fr}}
+.pub-block{margin-top:44px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:var(--radius);padding:32px}
+.pub-block>h3{font-size:1.35rem;margin-bottom:18px}
+.pub-block .intro{color:var(--muted);max-width:68ch}
+.cite{background:var(--paper);border-left:4px solid var(--accent);border-radius:var(--radius);padding:18px 22px;overflow-wrap:anywhere}
+.cite-item+.cite-item{margin-top:26px}
+.cite-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.btn{cursor:pointer}
+button.btn.line{background:none;padding:10px 16px;font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem}
+.empty{margin:22px 0;padding:18px 22px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.aform{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-items:start}
+.aform .full{grid-column:1/-1}
+.aform label{font-size:.95rem;min-width:0}
+.aform input:not([type=checkbox]),.aform select{height:48px}
+.aform input:not([type=checkbox]),.aform select,.aform textarea{display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid #7d8ba1;border-radius:var(--radius);background:var(--bg);color:inherit}
+.aform .chk{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+.aform .chk input{width:18px;height:18px;margin:5px 0 0}
+@media (max-width:620px){.pub-block{padding:24px 18px}.aform{grid-template-columns:1fr}}
+
 /* Contact */
 .contact{background:var(--navy);color:#fff}
 .contact h2{color:#fff}
@@ -341,15 +365,71 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="publications" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Original publications</p>
-      <h2>Frameworks and writing for practitioners.</h2>
-      <p class="lead">Original work for security leaders and the teams that put AI agents into operation. Platform- and vendor-neutral.</p>
+      <p class="eyebrow">Publications</p>
+      <h2>Research, frameworks and articles.</h2>
+      <p class="lead">Grouped by the kind of review each has had, so readers know what they are relying on. All work is platform- and vendor-neutral.</p>
     </div>
-    <div class="grid g2">
-      <article class="card"><span class="status">Published · Dec 2026</span><h3>Securing AI Today: Human Involved</h3><p>A seven-pillar framework for granting AI agents autonomy in proportion to the risk. Version 1.0.</p><p style="margin-top:12px"><a href="framework.html">Read and cite the framework</a></p></article>
-      <article class="card"><span class="status">Article · Dec 2026</span><h3>The Clues Were Already in the Building: The Case for XDR</h3><p>A plain-language guide to extended detection and response: what it covers, how it works across industries, and what it is worth.</p><p style="margin-top:12px"><a href="xdr.html">Read the article</a></p></article>
-      <article class="card"><span class="status">Essay · 2026</span><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>A briefing for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></article>
-      <article class="card"><span class="status">In preparation</span><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance.</p></article>
+
+    <p class="sub">Research papers for peer review</p>
+    <ul class="records">
+      <li><span class="when">Under review</span><div><h3>Human oversight of AI agents in security operations</h3><p>Submitted for peer review in December 2026. Title and venue will be listed once the review concludes.</p></div></li>
+      <li><span class="when">In preparation</span><div><h3>Incident evidence for AI agents</h3><p>What must be recorded to establish what an agent did, under whose authority, and why.</p></div></li>
+    </ul>
+
+    <p class="sub">Frameworks and models</p>
+    <ul class="records">
+      <li><span class="when">Dec 2026</span><div><h3>Securing AI Today: Human Involved</h3><p>A seven-pillar framework for granting AI agents autonomy in proportion to the risk. Version 1.0, self-published and open to comment.</p><p style="margin-top:8px"><a href="framework.html">Read the framework</a></p></div></li>
+    </ul>
+
+    <p class="sub">Articles for practitioners</p>
+    <ul class="records">
+      <li><span class="when">Dec 2026</span><div><h3>The Clues Were Already in the Building: The Case for XDR</h3><p>A plain-language guide to extended detection and response: what it covers, how it works across industries, and what it is worth.</p><p style="margin-top:8px"><a href="xdr.html">Read the article</a></p></div></li>
+      <li><span class="when">2026</span><div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>An essay for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></div></li>
+      <li><span class="when">In preparation</span><div><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance.</p></div></li>
+    </ul>
+
+    <div class="pub-block" id="cite">
+      <h3>Cite this work</h3>
+      <div class="cite-item">
+        <p class="cite" id="c-fw">Radhakrishnan, S. (2026). <em>Securing AI Today: Human Involved</em> (Version 1.0). https://suryaradha.github.io/framework.html</p>
+        <div class="cite-act"><button type="button" class="btn line" data-copy="c-fw">Copy citation</button><button type="button" class="btn line" data-bib="fw">Copy BibTeX</button></div>
+      </div>
+      <div class="cite-item">
+        <p class="cite" id="c-xdr">Radhakrishnan, S. (2026). <em>The Clues Were Already in the Building: The Case for XDR</em>. https://suryaradha.github.io/xdr.html</p>
+        <div class="cite-act"><button type="button" class="btn line" data-copy="c-xdr">Copy citation</button><button type="button" class="btn line" data-bib="xdr">Copy BibTeX</button></div>
+      </div>
+      <p class="hint" id="cite-msg" role="status"></p>
+    </div>
+
+    <div class="pub-block">
+      <h3>Author and publisher</h3>
+      <dl class="pub">
+        <div><dt>Name</dt><dd>Surya Radhakrishnan (self-published)</dd></div>
+        <div><dt>Profile</dt><dd>AI and cybersecurity advisor; ISACA professional member, North Texas Chapter</dd></div>
+        <div><dt>Location</dt><dd>Dallas–Fort Worth, Texas, United States</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:suryais@gmail.com">suryais@gmail.com</a> · <a href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="pub-block" id="adoption">
+      <h3>Adoption notes</h3>
+      <p class="intro">Have you used the framework or an article in your organization? Peers, customers, researchers and students anywhere are invited to describe how it was applied and how useful it was. Critical notes are as welcome as favorable ones.</p>
+      <p class="empty">No notes have been published yet. Notes appear here with the writer’s permission, in the writer’s own words.</p>
+      <form id="aform" class="aform" aria-label="Adoption note">
+        <label>Which work did you use?<select id="a-work"><option value="fw">Securing AI Today: Human Involved</option><option value="xdr">The Clues Were Already in the Building: The Case for XDR</option><option value="other">Another article or talk</option></select></label>
+        <label>Your name<input id="a-name" required maxlength="100" autocomplete="name"></label>
+        <label>Role<input id="a-role" required maxlength="100" autocomplete="organization-title"></label>
+        <label>Organization<input id="a-org" required maxlength="120" autocomplete="organization"></label>
+        <label>Industry and country<input id="a-ind" required maxlength="100"></label>
+        <label>Your connection to the author<select id="a-rel" required><option value="">Please choose</option><option>None, I found the work independently</option><option>Met at an event or through a professional group</option><option>Current or former colleague</option><option>Customer or business partner</option><option>Friend or family</option></select></label>
+        <label class="full">How was it applied?<textarea id="a-how" rows="4" required maxlength="700"></textarea></label>
+        <label class="full">What changed, and how useful was it?<textarea id="a-use" rows="4" required maxlength="700"></textarea></label>
+        <label class="full">May this note be published?<select id="a-pub" required><option value="">Please choose</option><option>Yes, with my name, role and organization</option><option>Yes, with my role and industry only</option><option>No, please keep it private</option></select></label>
+        <label class="full chk"><input type="checkbox" id="a-ok" required><span>This is my own experience, I received nothing in return for it, and I am permitted to share it. It contains no confidential information.</span></label>
+        <div class="full cite-act"><button class="btn dark" type="submit">Prepare email</button><button class="btn line" type="button" id="a-copy">Copy note</button></div>
+        <p class="full hint" id="a-msg" role="status">“Prepare email” opens your email app with the note addressed to suryais@gmail.com. If nothing opens, use “Copy note” and paste it into an email. Nothing is sent until you send it.</p>
+      </form>
+      <p class="hint" style="margin-top:22px">Prefer a public, dated record? <a href="https://github.com/suryaradha/suryaradha.github.io/issues/new?template=adoption-note.yml" rel="noopener">Post your note on GitHub</a> (free account needed; visible to everyone) or <a href="https://github.com/suryaradha/suryaradha.github.io/issues?q=is%3Aissue" rel="noopener">read the public notes</a>.</p>
     </div>
   </div>
 </section>
@@ -700,5 +780,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </script>
 <script>
 document.getElementById('cform').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};var body='Name: '+g('cf-name')+'\nOrganization: '+g('cf-org')+'\n\n'+g('cf-msg');location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent(g('cf-type')+' - '+g('cf-name'))+'&body='+encodeURIComponent(body)});
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
+  var B={fw:'@misc{radhakrishnan2026securing,\n  author = {Radhakrishnan, Surya},\n  title = {{Securing AI Today: Human Involved}},\n  year = {2026},\n  month = dec,\n  note = {Version 1.0},\n  url = {https://suryaradha.github.io/framework.html}\n}',
+    xdr:'@misc{radhakrishnan2026clues,\n  author = {Radhakrishnan, Surya},\n  title = {{The Clues Were Already in the Building: The Case for XDR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/xdr.html}\n}'};
+  function copy(t,m,ok){
+    var no=function(){m.textContent='Copying was blocked by the browser. Please select and copy this text: '+t;};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){m.textContent=ok;},no);else no();
+  }
+  [].forEach.call(document.querySelectorAll('[data-copy],[data-bib]'),function(b){b.addEventListener('click',function(){
+    var c=b.getAttribute('data-copy');copy(c?$(c).textContent:B[b.getAttribute('data-bib')],$('cite-msg'),c?'Citation copied.':'BibTeX copied.');});});
+  var w=new URLSearchParams(location.search).get('work');if(w==='fw'||w==='xdr')$('a-work').value=w;
+  function note(){var s=$('a-work');return 'Work: '+s.options[s.selectedIndex].text+'\nName: '+v('a-name')+'\nRole: '+v('a-role')+'\nOrganization: '+v('a-org')+'\nIndustry and country: '+v('a-ind')+'\nConnection to the author: '+v('a-rel')+'\n\nHow it was applied:\n'+v('a-how')+'\n\nWhat changed and how useful it was:\n'+v('a-use')+'\n\nPublication: '+v('a-pub')+'\nConfirmed: my own experience, nothing received in return, permitted to share, no confidential information.';}
+  $('aform').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent('Adoption note - '+v('a-org'))+'&body='+encodeURIComponent(note().replace(/\n/g,'\r\n'));});
+  $('a-copy').addEventListener('click',function(){if($('aform').reportValidity())copy(note(),$('a-msg'),'Note copied. Paste it into an email to suryais@gmail.com.');});
+})();
 </script></body>
 </html>
