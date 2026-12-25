@@ -12,6 +12,7 @@ body:
       options:
         - "Securing AI Today: Human Involved"
         - "The Clues Were Already in the Building: The Case for XDR"
+        - "The Memory of the Enterprise: SIEM, SOAR and What XDR Cannot Replace"
         - "Another article or talk"
     validations: {required: true}
   - type: input

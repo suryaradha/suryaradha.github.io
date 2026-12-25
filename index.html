@@ -355,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
     <div class="grid g3">
       <article class="card"><span class="status">Track 1</span><h3>Oversight and governance</h3><p>Human oversight of AI agents in security operations (under review).</p></article>
-      <article class="card"><span class="status">Track 2</span><h3>Incident evidence and forensics</h3><p>Trace the Agent: an incident evidence model (in progress).</p></article>
+      <article class="card"><span class="status">Track 2</span><h3>Incident evidence and forensics</h3><p>Incident evidence for AI agents (paper in preparation).</p></article>
       <article class="card"><span class="status">Track 3</span><h3>Control design</h3><p>Approval gate design and assurance for agents in production (planned).</p></article>
     </div>
     <p style="margin-top:26px"><a class="btn dark" href="research.html">Explore the research program</a></p>
@@ -383,6 +383,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
     <p class="sub">Articles for practitioners</p>
     <ul class="records">
+      <li><span class="when">Dec 2026</span><div><h3>The Memory of the Enterprise: SIEM, SOAR and What XDR Cannot Replace</h3><p>A practitioner’s guide to SIEM and SOAR: the evolution from events per second to SaaS, which logs matter, how to build playbooks, and how they differ from EDR and XDR.</p><p style="margin-top:8px"><a href="siem.html">Read the article</a></p></div></li>
       <li><span class="when">Dec 2026</span><div><h3>The Clues Were Already in the Building: The Case for XDR</h3><p>A plain-language guide to extended detection and response: what it covers, how it works across industries, and what it is worth.</p><p style="margin-top:8px"><a href="xdr.html">Read the article</a></p></div></li>
       <li><span class="when">2026</span><div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>An essay for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></div></li>
       <li><span class="when">In preparation</span><div><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance.</p></div></li>
@@ -397,6 +398,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="cite-item">
         <p class="cite" id="c-xdr">Radhakrishnan, S. (2026). <em>The Clues Were Already in the Building: The Case for XDR</em>. https://suryaradha.github.io/xdr.html</p>
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-xdr">Copy citation</button><button type="button" class="btn line" data-bib="xdr">Copy BibTeX</button></div>
+      </div>
+      <div class="cite-item">
+        <p class="cite" id="c-siem">Radhakrishnan, S. (2026). <em>The Memory of the Enterprise: SIEM, SOAR and What XDR Cannot Replace</em>. https://suryaradha.github.io/siem.html</p>
+        <div class="cite-act"><button type="button" class="btn line" data-copy="c-siem">Copy citation</button><button type="button" class="btn line" data-bib="siem">Copy BibTeX</button></div>
       </div>
       <p class="hint" id="cite-msg" role="status"></p>
     </div>
@@ -416,7 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <p class="intro">Have you used the framework or an article in your organization? Peers, customers, researchers and students anywhere are invited to describe how it was applied and how useful it was. Critical notes are as welcome as favorable ones.</p>
       <p class="empty">No notes have been published yet. Notes appear here with the writer’s permission, in the writer’s own words.</p>
       <form id="aform" class="aform" aria-label="Adoption note">
-        <label>Which work did you use?<select id="a-work"><option value="fw">Securing AI Today: Human Involved</option><option value="xdr">The Clues Were Already in the Building: The Case for XDR</option><option value="other">Another article or talk</option></select></label>
+        <label>Which work did you use?<select id="a-work"><option value="fw">Securing AI Today: Human Involved</option><option value="xdr">The Clues Were Already in the Building: The Case for XDR</option><option value="siem">The Memory of the Enterprise: SIEM, SOAR and What XDR Cannot Replace</option><option value="other">Another article or talk</option></select></label>
         <label>Your name<input id="a-name" required maxlength="100" autocomplete="name"></label>
         <label>Role<input id="a-role" required maxlength="100" autocomplete="organization-title"></label>
         <label>Organization<input id="a-org" required maxlength="120" autocomplete="organization"></label>
@@ -785,14 +790,15 @@ document.getElementById('cform').addEventListener('submit',function(e){e.prevent
 (function(){
   var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
   var B={fw:'@misc{radhakrishnan2026securing,\n  author = {Radhakrishnan, Surya},\n  title = {{Securing AI Today: Human Involved}},\n  year = {2026},\n  month = dec,\n  note = {Version 1.0},\n  url = {https://suryaradha.github.io/framework.html}\n}',
-    xdr:'@misc{radhakrishnan2026clues,\n  author = {Radhakrishnan, Surya},\n  title = {{The Clues Were Already in the Building: The Case for XDR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/xdr.html}\n}'};
+    xdr:'@misc{radhakrishnan2026clues,\n  author = {Radhakrishnan, Surya},\n  title = {{The Clues Were Already in the Building: The Case for XDR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/xdr.html}\n}',
+    siem:'@misc{radhakrishnan2026memory,\n  author = {Radhakrishnan, Surya},\n  title = {{The Memory of the Enterprise: SIEM, SOAR and What XDR Cannot Replace}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/siem.html}\n}'};
   function copy(t,m,ok){
     var no=function(){m.textContent='Copying was blocked by the browser. Please select and copy this text: '+t;};
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){m.textContent=ok;},no);else no();
   }
   [].forEach.call(document.querySelectorAll('[data-copy],[data-bib]'),function(b){b.addEventListener('click',function(){
     var c=b.getAttribute('data-copy');copy(c?$(c).textContent:B[b.getAttribute('data-bib')],$('cite-msg'),c?'Citation copied.':'BibTeX copied.');});});
-  var w=new URLSearchParams(location.search).get('work');if(w==='fw'||w==='xdr')$('a-work').value=w;
+  var w=new URLSearchParams(location.search).get('work');if(B[w])$('a-work').value=w;
   function note(){var s=$('a-work');return 'Work: '+s.options[s.selectedIndex].text+'\nName: '+v('a-name')+'\nRole: '+v('a-role')+'\nOrganization: '+v('a-org')+'\nIndustry and country: '+v('a-ind')+'\nConnection to the author: '+v('a-rel')+'\n\nHow it was applied:\n'+v('a-how')+'\n\nWhat changed and how useful it was:\n'+v('a-use')+'\n\nPublication: '+v('a-pub')+'\nConfirmed: my own experience, nothing received in return, permitted to share, no confidential information.';}
   $('aform').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent('Adoption note - '+v('a-org'))+'&body='+encodeURIComponent(note().replace(/\n/g,'\r\n'));});
   $('a-copy').addEventListener('click',function(){if($('aform').reportValidity())copy(note(),$('a-msg'),'Note copied. Paste it into an email to suryais@gmail.com.');});
