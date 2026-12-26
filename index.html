@@ -3,446 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surya Radhakrishnan | Securing AI and Autonomous Agents</title>
-<meta name="description" content="Surya Radhakrishnan is a cybersecurity and AI strategist with 23 years of global enterprise experience. Research, writing and executive briefings on governing and securing AI agents.">
+<title>Accountable AI Agents | Research by Surya Radhakrishnan</title>
+<meta name="description" content="Research, a seven-pillar framework and plain-language articles on keeping people answerable for what AI agents do. By Surya Radhakrishnan.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Surya Radhakrishnan | Securing AI and Autonomous Agents">
-<meta property="og:description" content="Executive-level perspective on governing and securing AI agents, from a practitioner with 23 years in enterprise cybersecurity.">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Accountable AI Agents | Research by Surya Radhakrishnan">
+<meta property="og:description" content="Research, a seven-pillar framework and plain-language articles on keeping people answerable for what AI agents do. By Surya Radhakrishnan.">
 <meta property="og:url" content="https://suryaradha.github.io/">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://suryaradha.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Surya Radhakrishnan","jobTitle":"AI & Cybersecurity Advisor","url":"https://suryaradha.github.io/","address":{"@type":"PostalAddress","addressRegion":"TX","addressCountry":"US"},"knowsAbout":["AI agent security","AI governance","Cybersecurity","Human oversight of AI"]}
 </script>
 <script>document.documentElement.className="js"</script>
-<style>
-/* Name set in Great Vibes, © The Great Vibes Pro Project Authors, SIL Open Font License 1.1 */
-@font-face{font-family:"Signature";src:url(data:font/woff2;base64,d09GMgABAAAAABb4ABEAAAAALUAAABacAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgQ4cgTAGYAB8CIE4CZwMEQgKrVSoIQE2AiQDVAssAAQgBYRWByAMgVYbPCmzERFsHACQuH0o/i8H3IAhWEO1vyLdxRi+iuKbuRG0naK18W89m+oup3wFqI02HAcbjdqisygRxfrxGQU/J/oXGVEkimPwdr8Ez4cnQWeUIySZ9fmvub57n1VVnBhihWgSrLshDSEUJJDuTgK0k+9pMc2fGUa+r+bMahYbDWO+nLOfvdpOPPB82tJzoKiAFPjKT2VbGyDDhnSUsM1SUPKtr6hddMlsVz2tua/uXt3rKaOVsClRkP1DUIQpgFNxnAIA6rdeVQJDEe77+h/gQeAA3qr7sBa0oF1bwtfJUQfwYSPL9v72aE21tslm75cdI0iG0srdgx8PRuJUFR7pgef/5/buDCuJRKl/Ox0RHaK+OB0SqREGIXE2s51N17D7Wu5V/5USIIh68cWndvRqq0/2f2v+a++d3XwGWWRhAC0Lg8JOZjMvOzP7YDcfZpNPmzyiTekDkSoAu3Ie7y/kM7mirCsL21Nfy0ZV+wrZZTjFtIKlELL9voytDu2P9jgZ6RwjvvocIIAA4pwCAoRpsBEFAbvuwzDmIIoblRMIXavfu4EQFAC8dARXz9+5QUKwxlcQkKJQEfjZJbowjiPx/uyEQAjSbX3ifh5+COwAgDaXNHDgQMBX52/9lhyhQqaTY+jDdNop3IG8e/zs4zvXEEc2tAOjHzoIvfrKuovJwrET9dDy6ivDTqye6HusnMTOLtUupCixWRC6dvPsNSSZcLhu4a+30YMeCaclDYgtkitKsNIQRgRtzOUrOPAjuPaRopcfQQPiHbEDoLx4I3wDBW7h5vrELpW2tkr4MQgey+P/7xDUp8UmcCwPib9mXEjECu1pcUhwqMKluiQikHx/XBxHHedwGVdxA3dxH49bkYKLY6vGJfPOL2XjHvkS6Qj5HC5bE+FRbkSnHrIs5lv0x2cx1bOf/z8sxzUv5uoP9P3Rafbvgpv6tVwR3176e2d7a+Z6s7//H0j8Qxkf+liuZv6pjUn5t+j7K4v2v8y56vIbC9IKToZhFPl8htDpZ8z5j8D+JcZv01TakzcIz+e2EKV2onvGWlADBR10oNiSdxC4ZeoQUKvWISHNoZy+1vN9YpSUfBHTfV9G+gsIbh0IAVPb0s8N6uSgE319TJ6B3h27Fu5CM3NrdySH1HexFEO0pWA77McumYRfUCEZJBgUJUKSq+2tkUb48Qkq/+jGU5DDyRCzGSzS48bPsBM27Y6yffIgvOiRXTZmb6MUEeSGccllFEVm5AwcftxKptK+UwfgEwmWLkD6lmQe5nWKcSMC4QQ4AccCKI/CgraRpC+/bz+fRWQC+5gzLTUxNjnCiJEGxONIkuqjQ0OGgvLcCBbXApZ5bPPG2giLw0SdKoj6YjVeVNiuHbMLdl+jiw/QXbuy95TW/WimKDODI6i8HtKayRsxaLRR8M6DkoYdvqH2HBZwuNBBJBvs1o55FZAukRHNFL5orK5POxDM4RAnZ0pqFuM57ZUoUmnQduVD50yJbejnbfmAf8FycgKuPp6hoIDyJMN2qEoTcw/daWnBXcKLm0Y6zhl4Wp2gFZdhKmKRHYTYvoo/DE4IdnMtWKM2zltHGEX0bXIOHTgi8HkihPnJTrzV5uOMyfCYimQN2mhvxaZbOVNS2w5V2pikfUsTXQPtNorPW6Go10F8SLCnBzDEKtfD583ZNdYbsbPHURDlth2to2H1tEUEBYT7Eu4wMj2cVUH62jKLYj7KffuOeg8iXavbJRLHgEDEK+uiNhLm2FERny0kZYuTyC0WIGYDSJD/ZkrnxyyBXklsbgWi5mVIyDxBQxcv6bRjfg5MuSLeex4gXjSsJT6S4t1YehAdSRQkwtHeEUIHEdBJJHQRBd1EQw8x0Ess6CM29BNnSgqahYKY8nkrqFTw8SlD3fJpld5J8+3ymd6j5vtb5qLHg2wlrMczEwuQxAF0cRAVh1BxGBVHUHEUFcdQcRwVJ1BxEjU3BanLFqbDiY4ifR2qfmJtZjlVubUzYDqKd6brmIXIWHKa1bykz++LD5OGA5hLTNkSGtqsu7aY7RadZobhcaSq9kVpCYC5/ZAX+CcfQE+sYjNwBgaiRa5GIvkLACi+0aWyPyUIvyXzkFrGJDQo2J+QYwHVjdqR1QggJ1sRB1GEcF0qGYOhp0ztx/adbbv3OkvYMzZC8102cebqvGMRIPnZbh7l2lLuvgTEip8L++2UidRtll3J0jipnFZjzJukhbdeWKb3TsOh0suuqevz5a7oX24bfJR2yEzrKNkHIoICe8lLvDV9iGJqFM3chJkUs0EzTQs19LMKpYeso7xkFB9HCG+sUJtM0kkVQucypeSFtWe06zQqb4W4kDV/OZ0vYHV05Bi5gIigs9Z6aaH3cgofyB5x5pvlsiwPsPaU4JvCFzsRKqnVmuQ8VdAJ8TEOrfDxA0wilYuseZ4zaYVftnJt5YBf0PSAbpn2JYnWHhTNuCxmRDvDmtmIQepYlZkUX8BccfWGG2Zt1WsOFtvsJRfAYvhtXQRL0bqRVdpmtlmNEIYVMzRYTyFZpU7mX2cCIREBdmnrZpVUuhQkvIHiG3DPl3ph/yvGtcyIsRez59a6ZGzVjLcRLZSmYDG4EYcgGsdb7TmlZCTwsJN49Hsdnub2lWmf+e7VOVJbRgFHLgsqqICDDVQ7Q3JTpZJRO1Q580CHF8vabVYHocjiVwUbBqOEEOsHME4oE0AskSQTkOoHME0Yzix+TYCCxqxByPUHmDcoC2BCUiQkJUJSJpSVwLhOqqyFWj+AdULZAOIh0mQCWv0AtglVBx0WDReLRheLRg+LRh+LxgCLxhCLxgiLLePFPcmlUU1kblM5c4q2nMXeatCx588IKmfRoq2WwBiwmijLrnFtLuPGXHa2DTqwQ1DhnqvBIQYcJ0reKZ7MPJ7NPF7MPF65gFsMuMcQD957BZ/mCr7MFXybK/jhAr4x4Bcj99d/Bz7e7nrTdH/VEHJ9Z2ige6BWW0s1veebcnj70Wt2gQwItiIdN/0S6DOJunZAWx7+2xcdEO9jv8+//CthaDXW4MgVDigW4LuRpvTk+gpu1E/d6G8v4vZXMHH1TNk6u5en5nVyFV/ywbEHGtb//jGI97SOAxjaY986gG95xMWkrUh3Y42XP6KiFB8hs3XfW6TvCN68SdLM0TBJGOiKPU10pkeWxQDMmcnHum8GIo7Fw1q+Dei21tu5/foFOtaO+kBAqZSbf3mY/RsczT0wJtJd/QfvsF8y4Y7TQ2LR2XTmslUhzHgqPboF1o+by8Vs0jyPPPfrm+xN3SiE/XhUi4aMRSfzGVFiiN0HqcOBmU0NXBF1c/uCd9icsSpQvnmBk2lbjD4W6znbVUFt/Ad36dnZ+zgWls/bd/Ljnhbbz58zUQVvchzoVYd6Six7Zm2mJotIO97ppcYALRtLl/tugFTwY0JfeB2aNAypfviT3UynZMeMdfUp+b5FOixkaTJAdBFg3g6JAZWxi1rH0p7laJ7uRWOOYxibhcO3VdFYPN/Ogl1f5AAmoSg4nq53GLHDXzdIJ+18aVyeR38LwIrgdBEJXGBH12Sv8z4Gx26MlCv//26Y8I4BVGP8ohuXAELe8xZJng4f/NL9p8kOeepZp1qpXPn3K9NP4Htisa+dtP5U8WR5LPimke/z+jjAmlk1LBchmtQrFPz3zI3W2i+38Vmvki4bZy+Gz7dDXuc/b7+c7QMF0n50VQIEtRa0wj9K2/HETNdlOrs7Oz+dET12bjIGBc9J0+wvcQ9OGCQYu1Xfdyw+8VGrtiSlSWtI6s51iLwZJU9JocSW5RapHtI9iDz4McXWDBo6062dtKCAOHMNesgCuzphnfJJD6Sw9UyrVNdTskddmHWA10t6VUzo4E/rf4tYdTbYP0V4nE2rHONh7V3q5Hhs6yu8WIjRJumReqq0WmBR18CursgOf4owJngU46SfQYsPHslWVIq9F14V1u+GmQILNreyq7b0LCuVOqXy/7KjPlv/UCtu7imLrZO1QEVJcmdwdLp1/iizl9fZAtyRKixpGewbI5fgcUQ8QhZqN8LiSOy55tTShtzBKqe1e9vD6bbFneCs4ZR3ecxeTmfBGCM9zpakFw9vkrGIVDzWg0tMu7/XJUJVdlRjNiUHus4t7spY0Z4Yrw3h62aDABkn4ixRJwQ5bqdGHywcb6ukP32CETwQFKgrT1f/EUxLXI8+2zsQsoGU1KVfPrkjo/YftWC/JJaqnSkqc7S9RMAeVWvMrpsXYa+V1ixOqe2Iy2EKsluHzWYzeghLwOJfT1y9W1Qdmxabl5/YTpBuGwyX5uiqBpml5352tqN+iQfZ3DsgUWgd3uQP46roRpWTtE4SD6szTn3MN+EpAO7kwSvPBEKpS5qM+KkXatwerVDeiM1V5isV1caAxpRcVZpX9W1L3Qy14mnUzIBp/J/mMSzhf6VGUW7Jz08w8uZ/bAAJMzotljNL1p2N96MBBBVwX63PmPx6Cp+cv+mePpsXFEWzGTblzaH4agDr9g7YVrCtDyL9JwFZmmv25zCVPAjVKSotebnxBvnnN6gdtc1s/3gxRF560J4UV5TanNzeWC8KsKmbaVA39/EqCjj0Xh/iBZg2v9MOVw+ptf5bLq+hnd4ltPLVcws1+SV7Kw+0LqAe4oPdFp3TOxKr0zumdh6UMs+Ua9VZJWwAwRRSpS6BOd5IZuwGmDX5lNkUcDVinsURs+coyMmh3I15E0kUCgmaOcJTqslpi7mYYSlU3BbT2/utq1UE0nxW9cOTBEKHGagL8XEtLOohBmdg3JtVFHBmZCQ+9yVhc/wnjtr08ONF2nG+AGbgf3daWfZ5H6Lbs8ggFsJfUYbODeZjOyBOfVlc/fwFAB8cNinHUucZhjqmiLp5CtefJnN5DiZ0dXLFt6xyP02VCtPorDiVM40Cygpsuc8dLpnbMl5qjtvLI7JBAnLjvCEbUs4b2tWq/wcBCKaAhjqF5gQ9mbELgDrZ/xzTPNsoDsxeo/ygYJfyES06HIUMyvR/QHuhPr9t1MOJjMiQtCMdBV5RaZPxP0gt4omBThPDVOM1Dpb6YkBy/91qtpAN2YrQAAVcTe95VQBVyCS9r/SgsC6YYFEXRq8QViMV8xqgqEJ1znhnFErcTiaCAICH5ghEwh58vsl7PyrBXoOGKKDekH/DAH2p0zTzS0/PPy8V7zrBBUg4odyFWq7GImFGIZc0yD9COKpraRH5VYtIiNpOkcFWkVJ3yTZhJmV9MuYOX/szHWkol8/dmFBqqlYuEydl610r2pdjhTKBNKs82k1ECavfNz8RC75KRfOpe7ibg5nxO8W6TPe1pKHwIUSSJwj32ha844LD7OD//2Y1oOB1GLR8ETWzPjh+nSqvw/Jp3SnJJfFVyb+PjnxAnYpu7TCWhNi8ORSwXObYatHH904v84fLYkMQ6lBZ0tsDzm3FlK7Ri78kemBWw7JHJfHz3Sz0wv7eyT7EndACD78RresxUIVMdHjThCEqAuuCaS7s40w9LKbQSb2xcKZraEdlW2F5cmLbpyu4KzoBFmDovb4/5zkPcxyIT2rd6t5zK3NXOCfk5N8fDNObonfreFdwVjwO4VjvibtW7ribcvTX9MZNp8pozN1MWgyNtUfVnekbhQXAIP4MEqfxUbsa/+DZ4uvmsep0fK/TOJ9j0Ni0/KpSbjrbO94qpAooGWggCL8V9F+GgJJCXUZAI1CDZkhA4zx8vmwVxjh1OI4dYtvWj8+yluzN7nIzcbLjrdmjSlC99ZcRCBGBeaLnXZzNgQk6ZgmvF7z4p1qreUPE++/1Prh96803Xq1tb64s75sZHx10+3raE+Eg3uE7YSeZKjc7Tna8EShNrdgAhaZ4Aa1lHVJmqxACdUPgIDa7vSHw60loJfXl4WTUvBhROeKt7Jvt7gz6UWfdcpIpz99BLWeNUFpEPnCh5Tu2WTUgpahDiKWqoVKo0xJAzu8qUorLoWMclkiYf0hEZ+enM2MjfT3xaMCHDW7YoxtOILd9mdqaM8JoWSk3u092vFloy1jaBGharMKy/KQcuiY2D1lmo6LEGinkrv6Siuia151dIFZXFkrZ0uxMehLhuf0O5jnvK5BPRYSQrICJrdMNaFmMfQEp6l8AWKQqc+nYZlW3qFRObUaTqZF4um/UdvpS3wgmKztSbk6c7HidkBSUogFyKYOoSO5uSVByl8QCpyNrXphw+7s7Q0GMcEQj29a1BYInBoVGD4WWFUNQE1v0BXUeotRSiqwUsnhoObF5/Fi1nM9NpSdHRi2nM+X5/SQmw0KqrH/4hCBhQNOAUcXYF1CS7RWWCkmp67YltM7pRxT6Vj+jN9mycqZl7DBop5ymohEN14tPQZC8XuvhYNdy4lruDnujALGbae6zC9fs6o2rXXVVuzlwL9DWnh6Jp3uiCcfpT3mRaFAQcWqKyhANy8wWHgdI3ILURsvtjBHaiLsTWlJfqTWFLtPtjW1iCeHHtOb5Yp0j0fT8qOX0prydKLUcJfXhlVmpmCaUqkQoN6hE2Uae1GyA3FE1i4DUQl62nvwDjL19xHohNTEyPOgm48GA0cgw4zxnodOpzyGFR0lR6T6G2qkpna0HFFKkG4pPzzGaUvYzlkQ6MC3GkKBjegq07jasQsv1hgOVb9kuqLk7q9oz0Jjc4ux0G/29bWHbQoGFw/TBYmdQSn0qbwZSwEi1kELjnAYpGU8jc1W7xSJQ2HDZoE58Je4eyOC8qU182utXpOzdOFXq3Wk+GNum7tzatNuy+cbWG4W17PzM1PBgrA1VVp3xvisHCB7jo37HIZXcBRUU0TCEVtAvoIV6BpC9l9CXTWSmph/zfa3ey2TGhZLTJPqi+iGVkregQK14RZOznSPQt0scVX0+FxM6zhtQu6/Q0AKN6wWuVe1tJ28xm54YGqiaENa5blm8cOYgBVmRJHur3DWgro0w3CJxYN/kuNvXkQz4kGPOqKZUjIiELTr6vXuhb6Fx7Z+Mg5Xds84Vq3HbAdZAoi4I4ihhafjpl46ih+LwGYFdb/y5tLg3w7m/Veny9+gBPzveZukB+GVLvfN/zr+P57kaBMBAAAAI/IvHtWwMTJjpgjeHlhAhpJVCTH4eGV5AH++hl9ut2wLi8yHzEshjrTtgsUB/6yt1aOfzVjb11m+iWuulKfmCYxXHHE5QwMLvZL7ABt7G+/vIhQJQkI+zcQESVA6AHwKSM4gkfniGQAg/PUNiEb88Q2GUPWdonODaGQbD/OzehjDP76KAm7iFx7iDy7iIS7gHF3OYwaz0XZyA8bwooTLnUR/EKfwpZ3Aed1u2cQc3F+JKVmeB/iruc3Fpou6A1bh7asUtyF/E9J25iMswiq47gymcter6Gu3ETVN3DedxIYsbSHl3NYlidAYPVmcCnX8M52lD7+Ma5ZlZTFHy92GJJLZuVVpy8/mHlWTEYlFfGFSc4oyquox6RTeoctvMBdRZETetukyMCfUALrIV7j/nAjI4gHMP+wwmMC6cV5bNqedxgz1xja7OysXdpKYykrsIiZvbbG3DENovfxs/GSnaIz+owT8qI27twVr75iu91elBjcljH+MFtq2SOuCMmU5L+060cVqXRd5klKsPPQfWfhhfjyLY8ME0oOHX0ObCu70G7rMm8jsigeLecPr00dD0/u9I4RwZT3/bRs/UsrXuvdDofdd+u6Po8We3TvNX7CKP6cMiayZUt9ahyW/TGqZw7++1Wsr/mj5nUCwC) format("woff2");font-display:block}
-:root{
-  --bg:#ffffff; --paper:#f5f7fa; --ink:#0f1b2d; --muted:#4a5a72; --line:#d9e0ea;
-  --navy:#12284a; --navy-2:#1c3a68; --accent:#8a6d2f; --accent-soft:#f3ede0;
-  --max:1080px; --radius:6px;
-  --serif:Georgia,"Times New Roman",Times,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root[data-auto-dark]{--bg:#0d1626;--paper:#121e33;--ink:#e8edf6;--muted:#a3b1c7;--line:#26354f;--navy:#0a1220;--navy-2:#1c3a68;--accent:#d6b36a;--accent-soft:#1a2438}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--navy-2)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:var(--radius);z-index:100}
-.skip:focus{left:12px}
-h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--navy);margin:0;line-height:1.2}
-:root[data-auto-dark] h1,:root[data-auto-dark] h2,:root[data-auto-dark] h3{color:var(--ink)}
-h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.01em}
-h2{font-size:clamp(1.6rem,3vw,2.1rem)}
-h3{font-size:1.15rem}
-p{margin:0}
-.eyebrow{font:600 .76rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-
-/* Header */
-header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font:700 1.05rem var(--serif);color:var(--navy);text-decoration:none;letter-spacing:.02em}
-.nav .brand{white-space:nowrap}
-.nav ul{display:flex;gap:15px;list-style:none;margin:0;padding:0}
-.nav a.link{white-space:nowrap;font-size:.86rem;color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.nav a.link:hover,.nav a.link.on{color:var(--navy);border-color:var(--accent)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--navy);border-radius:var(--radius);padding:8px 12px;font:600 .88rem var(--sans);cursor:pointer}
-@media (max-width:1140px){
-  .menu-btn{display:block}
-  .nav ul{position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;display:none}
-  .nav ul.open{display:flex}
-  .nav ul li a{display:block;padding:12px 0}
-}
-
-/* Hero */
-.hero{background:radial-gradient(90% 120% at 82% 30%,#1f4177 0,#12284a 58%,#0e2140 100%);color:#fff;padding:64px 0 72px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:center}
-.hero h1{color:#f0d9a6;font:400 min(5.35rem,calc((100vw - 440px)/7.7))/1.2 "Signature","Snell Roundhand","Segoe Script",cursive;letter-spacing:0;padding:.06em .1em .1em 0;margin-left:-.04em;white-space:nowrap}
-.hero .caption{display:flex;align-items:center;gap:16px;margin-top:10px;font:600 1.02rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.hero .caption:before{content:"";flex:none;width:44px;height:2px;background:#d6b36a}
-.hero .tag{margin-top:34px;color:#fff;font:400 clamp(1.7rem,3.1vw,2.45rem)/1.24 var(--serif);max-width:26ch}
-.hero .pos{margin-top:16px;font-size:1.1rem;color:#d5deed;max-width:60ch}
-.hero .place{margin-top:22px;font-size:.95rem;color:#c6d2e6}
-.hero-photo{position:relative;margin:0 14px 14px 0}
-.hero-photo:before{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid #d6b36a;border-radius:var(--radius)}
-.hero-photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:var(--radius);box-shadow:0 26px 50px -24px rgba(0,0,0,.7)}
-@media (max-width:820px){.hero{padding:40px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:30px}.hero h1{font-size:min(5rem,11.4vw)}.hero-photo{order:-1;width:min(230px,62vw)}.hero .caption{font-size:.86rem;letter-spacing:.1em;gap:12px}.hero .caption:before{width:28px}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-block;padding:13px 24px;border-radius:var(--radius);font:600 .94rem var(--sans);text-decoration:none;border:1px solid transparent}
-.btn.primary{background:#d6b36a;color:#1a1204}
-.btn.primary:hover{background:#e4c47f}
-.btn.outline{border-color:#6c82a6;color:#fff}
-.btn.outline:hover{background:rgba(255,255,255,.08)}
-.btn.dark{background:var(--navy);color:#fff}
-.btn.dark:hover{background:var(--navy-2)}
-.btn.line{border-color:var(--line);color:var(--navy)}
-.btn.line:hover{background:var(--paper)}
-
-/* Credential strip */
-.creds{background:var(--paper);border-bottom:1px solid var(--line)}
-.creds .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.cred{padding:26px 22px;border-left:1px solid var(--line)}
-.cred:first-child{border-left:0;padding-left:0}
-.cred b{display:block;font:700 1.9rem var(--serif);color:var(--navy)}
-.cred span{font-size:.86rem;color:var(--muted)}
-@media (max-width:760px){.creds .wrap{grid-template-columns:repeat(2,1fr)}.cred:nth-child(3){border-left:0;padding-left:0}.cred{border-top:1px solid var(--line)}.cred:nth-child(-n+2){border-top:0}}
-
-/* Sections */
-section{padding:84px 0;border-top:1px solid var(--line)}
-section.first{border-top:0}
-section.alt{background:var(--paper)}
-.sec-head{max-width:68ch;margin-bottom:40px;display:grid;gap:12px}
-.sec-head p.lead{color:var(--muted);font-size:1.08rem}
-.grid{display:grid;gap:22px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
-.card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:var(--radius);padding:26px}
-section.alt .card{background:var(--bg)}
-.card h3{margin-bottom:10px}
-.card p{color:var(--muted);font-size:.97rem}
-.status{display:inline-block;font:600 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:14px}
-
-/* Framework */
-.fw{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);overflow:hidden}
-.fw-row{display:grid;grid-template-columns:64px 260px 1fr;gap:0;border-top:1px solid var(--line)}
-.fw-row:first-child{border-top:0}
-.fw-row>div{padding:20px 22px}
-.fw-n{font:700 1.3rem var(--serif);color:var(--accent);background:var(--paper)}
-.fw-t{font-family:var(--serif);font-weight:700;color:var(--navy)}
-.fw-d{color:var(--muted);font-size:.97rem}
-@media (max-width:760px){.fw-row{grid-template-columns:48px 1fr}.fw-d{grid-column:2}.fw-row>div{padding:14px 16px}}
-
-/* Records */
-.records{list-style:none;margin:0;padding:0}
-details.more{margin-top:18px}
-details.more summary{cursor:pointer;color:var(--muted);padding:10px 0;font-weight:600}
-.records li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.records li:last-child{border-bottom:1px solid var(--line)}
-.records .when{font:600 .82rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-.records h3{margin-bottom:6px}
-.records p{color:var(--muted);font-size:.97rem}
-.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.judge{display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center}
-.judge img{display:block;width:170px;height:170px}
-@media (max-width:620px){.judge{grid-template-columns:1fr;gap:20px}.judge img{width:120px;height:120px}}
-.badges.two{grid-template-columns:repeat(2,1fr)}
-.badges li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center}
-.badges img{display:block;width:140px;height:140px;margin:0 auto 18px}
-.badges h3{margin-bottom:8px;font-size:1.08rem}
-.badges p{color:var(--muted);font-size:.94rem;margin:0}
-.badges a{display:inline-block;margin-top:10px;font-size:.92rem;font-weight:600}
-@media (max-width:760px){.badges,.badges.two{grid-template-columns:1fr;gap:14px}.badges li{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-items:center;text-align:left;padding:18px}.badges img{width:92px;height:92px;margin:0}}
-.sub{font:600 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:44px 0 12px}
-.sub:first-of-type{margin-top:0}
-@media (max-width:640px){.records li{grid-template-columns:1fr;gap:4px}}
-
-/* Speaking highlight */
-.feature{background:radial-gradient(90% 130% at 88% 10%,#1f4177 0,#12284a 60%,#0e2140 100%);color:#fff;border-radius:var(--radius);border-left:6px solid #d6b36a;padding:44px;margin-bottom:52px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px;align-items:center;box-shadow:0 24px 50px -30px rgba(15,27,45,.7)}
-.feature .eyebrow{color:#d6b36a}
-.feature h3{color:#fff;font-size:clamp(1.5rem,2.8vw,2rem);margin:12px 0 16px}
-.feature p.txt{color:#d5deed;margin-top:14px}
-.feature p.txt strong{color:#fff}
-.feature ul{list-style:none;margin:0;padding:0}
-.feature li{padding:16px 0;border-top:1px solid rgba(255,255,255,.2)}
-.feature li:first-child{border-top:0}
-.feature li b{display:block;font:700 1.15rem var(--serif);color:#f0d9a6}
-.feature li span{font-size:.92rem;color:#c6d2e6}
-.feature-lead{grid-column:1/-1;margin:-44px -44px 0}
-.feature-lead img{display:block;width:100%;height:auto}
-.feature-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.feature-pair img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
-.feature a{color:#f0d9a6}
-.feature-media{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:820px){.feature-media{grid-template-columns:1fr;gap:26px}}
-.feature-video{margin:0;min-width:0}
-.feature-video.full{grid-column:1/-1;margin-top:14px}
-.feature-video img{display:block;width:100%;height:100%;object-fit:cover}
-.feature-video div{aspect-ratio:16/9;background:#0b1a34;border-radius:4px;overflow:hidden}
-.feature-video iframe{display:block;width:100%;height:100%;border:0}
-.feature-video figcaption{margin-top:12px;font-size:.9rem;color:#c6d2e6}
-.feature-credit{grid-column:1/-1;margin-top:-28px;font-size:.8rem;color:#a9bad6}
-@media (max-width:820px){.feature{grid-template-columns:1fr;gap:22px;padding:30px 24px}.feature-lead{margin:-30px -24px 0}.feature-pair{gap:10px}.feature-credit{margin-top:-10px}}
-
-/* About */
-.about .copy,.about .facts{max-width:900px}
-.about .copy{display:grid;gap:18px;color:var(--muted)}
-.about .copy strong{color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
-.fact{border-left:3px solid var(--accent);padding:2px 0 2px 16px}
-.fact b{display:block;font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
-.fact span{color:var(--muted);font-size:.96rem}
-@media (max-width:760px){.facts{grid-template-columns:1fr}}
-
-/* Journey map */
-.journey{margin:0 0 56px;background:radial-gradient(120% 90% at 60% 20%,#1c3a68 0,#12284a 55%,#0b1b34 100%);color:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 50px -28px rgba(15,27,45,.7)}
-.j-map{position:relative;aspect-ratio:1080/500}
-.j-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.j-land{fill:#6f8fc0;fill-opacity:.17}
-.j-dots{fill:none;stroke:#9db7e0;stroke-opacity:.5;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:0 6}
-.j-arc{fill:none;stroke:#d6b36a;stroke-width:1.2;stroke-linecap:round}
-.j-pin .core{fill:#d6b36a;stroke:#fff;stroke-width:1.5}
-.j-pin .halo{fill:#d6b36a;fill-opacity:.25}
-.j-pin.now .halo{animation:jpulse 1.8s ease-out infinite}
-@keyframes jpulse{0%{r:6px;fill-opacity:.55}100%{r:30px;fill-opacity:0}}
-.j-map text{fill:#fff;font:600 14px var(--sans);text-anchor:middle;paint-order:stroke;stroke:#0f2342;stroke-width:4px;stroke-linejoin:round}
-.j-ctry text{fill:#f0d9a6;font-size:13px;letter-spacing:.04em}
-.j-pin .city{opacity:0;transition:opacity .4s}
-.j-pin.now .city{opacity:1}
-.j-ctry{transition:opacity .6s}
-.j-run .j-ctry{opacity:0}
-.j-plane{display:none}
-.j-run .j-plane.fly{display:block}
-.j-plane path{fill:#fff;stroke:#0f2342;stroke-width:.8}
-.j-title{position:absolute;left:28px;top:22px;font:600 .76rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d6b36a}
-.j-cap{display:grid;grid-template-columns:190px 1fr auto;gap:26px;align-items:start;padding:24px 28px 8px;min-height:138px;border-top:1px solid rgba(255,255,255,.14)}
-.j-when{font:700 1.35rem/1.25 var(--serif);color:#d6b36a}
-.j-when small{display:block;margin-top:6px;font:400 .9rem var(--sans);color:#c6d2e6}
-.j-cap h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
-.j-cap p{color:#c6d2e6;font-size:1rem}
-.j-play{background:none;border:1px solid #6c82a6;color:#fff;border-radius:var(--radius);padding:10px 16px;min-width:92px;font:600 .88rem var(--sans);cursor:pointer}
-.j-play:hover{background:rgba(255,255,255,.08)}
-.j-stops{list-style:none;margin:0;padding:8px 18px 20px;display:grid;grid-template-columns:repeat(10,1fr)}
-.j-stop{width:100%;min-height:52px;background:none;border:0;color:#a9bad6;font:500 .74rem/1.25 var(--sans);cursor:pointer;padding:8px 2px;position:relative;display:grid;justify-items:center;align-content:start;gap:8px}
-.j-stop i{width:11px;height:11px;border-radius:50%;background:#12284a;border:2px solid #6c82a6;position:relative;z-index:1}
-.j-stop:before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:#3a5580}
-.j-stops li:first-child .j-stop:before{display:none}
-.j-stop.past i{background:#d6b36a;border-color:#d6b36a}
-.j-stop.past:before,.j-stop[aria-current]:before{background:#d6b36a}
-.j-stop[aria-current] {color:#fff}
-.j-stop[aria-current] i{background:#fff;border-color:#d6b36a;box-shadow:0 0 0 4px rgba(214,179,106,.35)}
-.journey button:focus-visible{outline-color:#fff;outline-offset:-2px}
-@media (max-width:760px){.j-map{aspect-ratio:1/1}.j-title{left:18px;top:16px}.j-cap{grid-template-columns:1fr auto;gap:12px 16px;padding:18px 18px 6px;min-height:264px;align-content:start}.j-cap>div:nth-child(2){grid-column:1/-1;grid-row:2}.j-stops{padding:4px 10px 14px}.j-stop span{display:none}}
-@media (prefers-reduced-motion:reduce){.j-pin.now .halo{animation:none}}
-
-/* Publications: citation, publisher, adoption */
-.pub{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px}
-.pub dt{font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
-.pub dd{margin:0;color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
-@media (max-width:620px){.pub{grid-template-columns:1fr}}
-.pub-block{margin-top:44px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:var(--radius);padding:32px}
-.pub-block>h3{font-size:1.35rem;margin-bottom:18px}
-.pub-block .intro{color:var(--muted);max-width:68ch}
-.cite{background:var(--paper);border-left:4px solid var(--accent);border-radius:var(--radius);padding:18px 22px;overflow-wrap:anywhere}
-.cite-item+.cite-item{margin-top:26px}
-.cite-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-button.btn{cursor:pointer}
-button.btn.line{background:none;padding:10px 16px;font-size:.88rem}
-.hint{color:var(--muted);font-size:.9rem}
-.empty{margin:22px 0;padding:18px 22px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
-.aform{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-items:start}
-.aform .full{grid-column:1/-1}
-.aform label{font-size:.95rem;min-width:0}
-.aform input:not([type=checkbox]),.aform select{height:48px}
-.aform input:not([type=checkbox]),.aform select,.aform textarea{display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid #7d8ba1;border-radius:var(--radius);background:var(--bg);color:inherit}
-.aform .chk{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
-.aform .chk input{width:18px;height:18px;margin:5px 0 0}
-@media (max-width:620px){.pub-block{padding:24px 18px}.aform{grid-template-columns:1fr}}
-
-/* Contact */
-.contact{background:var(--navy);color:#fff}
-.contact h2{color:#fff}
-.contact .eyebrow{color:#d6b36a}
-.contact p.lead{color:#c6d2e6;max-width:60ch;margin-top:14px;font-size:1.08rem}
-.contact .cta{margin-top:28px}
-footer{background:var(--navy);border-top:1px solid #26406a;color:#9fb0cc;font-size:.85rem;padding:22px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* ---- Home redesign: idea, evidence, stages, numbers ---- */
-h2{font-size:clamp(1.9rem,4.3vw,3rem);font-weight:400;letter-spacing:-.015em;line-height:1.14;text-wrap:balance}
-.sec-head{max-width:860px;margin-bottom:44px;gap:14px}
-.sec-head p.lead{max-width:66ch}
-section{padding:96px 0}
-@media (max-width:620px){section{padding:64px 0}}
-.now{background:#0e2140;color:#fff}
-.now .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:30px 0 34px}
-.now a,.now div.n{display:block;color:#fff;text-decoration:none;border-top:2px solid #35517f;padding-top:14px}
-.now a:hover{border-color:#d6b36a}
-.now a:hover b{text-decoration:underline;text-underline-offset:3px}
-.now small{display:block;font:500 .86rem var(--sans);color:#a9bad6}
-.now b{display:block;font:400 1.22rem/1.3 var(--serif);margin:5px 0 5px}
-.now span{display:block;font-size:.88rem;line-height:1.5;color:#c6d2e6}
-@media (max-width:900px){.now .wrap{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.now .wrap{grid-template-columns:1fr;gap:20px}}
-
-.idea{background:radial-gradient(80% 90% at 80% 0,#1f4177 0,#12284a 60%,#0e2140 100%);color:#fff;border-top:0}
-.idea h2{color:#fff}.idea h2 em{font-style:normal;color:#f0d9a6}
-.idea .eyebrow{color:#d6b36a}.idea .sec-head p.lead{color:#d5deed}
-.acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.acts li{min-width:0}
-.acts svg{display:block;width:100%;height:auto;overflow:hidden}
-.acts .t{padding:22px 26px 0 0}
-.acts h3{color:#fff;font-weight:400;font-size:1.6rem;margin-bottom:8px}
-.acts p{color:#c6d2e6;font-size:1rem}
-.acts .go{margin-top:14px;display:grid;gap:7px;font-size:.95rem}
-.acts .go a{color:#f0d9a6;text-underline-offset:3px}
-.acts .go span{color:#c6d2e6}
-.idea .foot{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:44px;color:#a9bad6;font-size:.9rem}
-@media (max-width:820px){.acts{grid-template-columns:1fr;gap:40px}.acts svg{background:rgba(255,255,255,.035);border-radius:var(--radius)}.acts .t{padding-right:0}}
-@media (min-width:600px) and (max-width:820px){.acts li{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.acts .t{padding-top:0}}
-.hero .tag{text-wrap:balance}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:.92rem;color:#d5deed}.key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;background:var(--k)}
-.s-tr{stroke:#5f7db0;stroke-width:2;fill:none}.s-lo{stroke:#4a6695;stroke-width:1.5;stroke-dasharray:3 6;fill:none}
-.s-l{fill:none;stroke:#c9d7ee;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.s-g{fill:none;stroke:#d6b36a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.s-x{font:500 13px var(--sans);fill:#c6d2e6}.s-dot{fill:#9db7e0}
-.tok{fill:#d6b36a;stroke:#fff;stroke-width:2}
-.a1{transform:translateX(196px);animation:a1 10s linear infinite}
-.a2{transform:translateX(180px);animation:a2 10s linear infinite}
-.a3{transform:translateX(62px);animation:a3 10s linear infinite}
-.bar{transform-box:fill-box;transform-origin:0 100%;animation:bar 10s ease-in-out infinite}
-.okk{animation:okk 10s infinite}
-.ping{transform-box:fill-box;transform-origin:center;opacity:.5;animation:ping 10s ease-out infinite}
-.lit{animation:lit 10s infinite}
-.rw{stroke-dasharray:1;stroke-dashoffset:0;animation:rw 10s infinite}
-.lo1{animation:lo 5s linear infinite}.lo2{animation:lo 5s linear -1.7s infinite}.lo3{animation:lo 5s linear -3.4s infinite}
-@keyframes lo{from{transform:translateX(-10px)}to{transform:translateX(370px)}}
-@keyframes a1{0%{transform:translateX(-14px)}13%,24%{transform:translateX(196px)}34%,100%{transform:translateX(376px)}}
-@keyframes a2{0%,33%{transform:translateX(-14px)}58%,100%{transform:translateX(376px)}}
-@keyframes a3{0%,57%{transform:translateX(-14px)}64%,97%{transform:translateX(62px);opacity:1}100%{transform:translateX(62px);opacity:0}}
-@keyframes bar{0%,21%{transform:rotate(0)}25%,33%{transform:rotate(-74deg)}38%,100%{transform:rotate(0)}}
-@keyframes okk{0%,17%{opacity:0}20%,36%{opacity:1}40%,100%{opacity:0}}
-@keyframes ping{0%,40%{transform:scale(.3);opacity:0}42%{opacity:.9}54%,100%{transform:scale(1);opacity:0}}
-@keyframes lit{0%,40%{opacity:.35}45%,57%{opacity:1}64%,100%{opacity:.35}}
-@keyframes rw{0%,64%{stroke-dashoffset:1}70%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
-.idea.still *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.idea *{animation:none!important}.acts .lo1{transform:translateX(70px)}.acts .lo2{transform:translateX(180px)}.acts .lo3{transform:translateX(290px)}}
-
-.ev{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
-.ev+.ev{margin-top:72px}
-.ev:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.ev:nth-of-type(even) .pic{order:2}
-.pic{margin:0;background:radial-gradient(90% 110% at 80% 10%,#1f4177 0,#12284a 60%,#0e2140 100%);border-radius:var(--radius);padding:30px 32px 26px;color:#fff}
-.pic>b{display:block;font:600 1rem/1.4 var(--sans);margin-bottom:20px}
-.pic svg{display:block;width:100%;height:auto}
-.pic figcaption{margin-top:18px;font-size:.86rem;line-height:1.5;color:#b9c8e0}.pic figcaption a{color:#f0d9a6}
-.ev .big{font:400 clamp(3.6rem,8vw,5.8rem)/1 var(--serif);color:var(--accent);letter-spacing:-.03em;margin:0 0 6px}
-.ev h3{font-weight:400;font-size:1.65rem;margin-bottom:12px}
-.ev p{color:var(--muted)}
-.ev p.lk{margin-top:18px;font-weight:600}
-@media (max-width:820px){.ev,.ev:nth-of-type(even){grid-template-columns:1fr;gap:26px}.ev:nth-of-type(even) .pic{order:0}.pic{padding:24px 20px}.ev+.ev{margin-top:56px}}
-.sb{display:grid;gap:11px}
-.sb div{display:grid;grid-template-columns:104px 1fr 48px;gap:12px;align-items:center;font-size:.95rem;color:#d5deed}
-.sb i{display:block;height:14px;border-radius:0 4px 4px 0;background:#7f9ccb}
-.sb div:first-child i{background:#d6b36a}
-.sb b{font:600 .95rem var(--sans);color:#fff;text-align:right}
-@media (prefers-reduced-motion:no-preference){
-.js .pic.wait .sb i{transform:scaleX(0)}.js .sb i{transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.js .arc{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}.js .pic.wait .arc{stroke-dashoffset:1}
-.js .pp.g{transition:fill .5s}.js .pic.wait .pp.g{fill:#4a6695}}
-
-.six{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px}
-.six svg{display:block;width:46px;height:46px;margin-bottom:14px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.six svg .o{stroke:#a9822f}
-.six h3{margin-bottom:8px;font-size:1.22rem}.six p{color:var(--muted);font-size:.98rem}
-@media (max-width:900px){.six{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.six{grid-template-columns:1fr;gap:26px}.six article{display:grid;grid-template-columns:46px 1fr;column-gap:18px}.six svg{grid-row:1/3}}
-
-details.pub-block{padding:0}
-details.pub-block+details.pub-block{margin-top:14px}
-details.pub-block>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:22px 28px}
-details.pub-block>summary::-webkit-details-marker{display:none}
-details.pub-block>summary b{font:700 1.2rem var(--serif);color:var(--navy)}
-details.pub-block>summary span{grid-column:1;color:var(--muted);font-size:.95rem}
-details.pub-block>summary:after{content:"Open";grid-column:2;grid-row:1/3;font:600 .88rem var(--sans);color:var(--navy);border:1px solid var(--line);border-radius:var(--radius);padding:9px 16px}
-details.pub-block[open]>summary:after{content:"Close"}
-details.pub-block>summary:hover:after{background:var(--paper)}
-details.pub-block>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-details.pub-block>div{padding:6px 28px 30px}
-@media (max-width:620px){details.pub-block>summary{padding:18px}details.pub-block>div{padding:4px 18px 24px}}
-
-.about-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:60px;align-items:start}
-.ph{margin:0}.ph img{display:block;width:100%;height:auto;object-fit:cover;border-radius:var(--radius)}
-.ph.tall img{aspect-ratio:4/5;object-position:52% 0}
-.ph figcaption{margin-top:10px;font-size:.84rem;line-height:1.5;color:var(--muted)}
-.work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
-.work-grid #cform{margin-top:0!important}
-@media (max-width:900px){.about-grid,.work-grid{grid-template-columns:1fr;gap:34px}.ph.tall{max-width:380px}}
-
-.stages{list-style:none;margin:0 0 64px;padding:0;display:flex;align-items:flex-end;gap:3px}
-.stages li{min-width:0;display:flex;flex-direction:column}
-.stages .tx{padding:0 16px 16px 0}
-.stages .yr{font:600 .9rem var(--sans);color:var(--accent)}
-.stages h3{font-weight:400;font-size:1.4rem;margin:3px 0 6px}
-.stages p{color:var(--muted);font-size:.95rem;line-height:1.5}
-.stages .bk{background:var(--c);color:#fff;font:500 .86rem/1.4 var(--sans);padding:12px 14px;display:flex;align-items:flex-end}
-@media (max-width:900px){.stages{flex-direction:column;align-items:stretch;gap:26px}.stages li{flex:none!important}.stages .bk{height:auto!important;width:var(--w);min-width:62%}.stages .tx{padding-bottom:10px}}
-
-.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.nums div{padding:30px 24px 30px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
-.nums dt{font:400 clamp(2.5rem,5vw,3.7rem)/1 var(--serif);color:var(--navy);letter-spacing:-.02em}
-.nums dd{margin:12px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
-@media (max-width:820px){.nums{grid-template-columns:1fr 1fr}.nums div,.nums div+div{padding:22px 16px 22px 0;border-left:0}.nums div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:380px){.cred,.pic{overflow-wrap:anywhere}}
-</style>
+<link rel="stylesheet" href="site.css?v=r3">
 </head>
-
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="#top">Surya Radhakrishnan</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
-    <ul id="navlist">
-      <li><a class="link" href="#idea">The idea</a></li>
-      <li><a class="link" href="research.html">Research</a></li>
-      <li><a class="link" href="#publications">Publications</a></li>
-      <li><a class="link" href="#speaking">Speaking</a></li>
-      <li><a class="link" href="#judging">Judging</a></li>
-      <li><a class="link" href="#awards">Awards</a></li>
-      <li><a class="link" href="#memberships">Memberships</a></li>
-      <li><a class="link" href="#career">Career</a></li>
-      <li><a class="link" href="#work">Work with me</a></li>
-      <li><a class="link" href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</header>
-
+<header class="site"><div class="wrap nav"><a class="brand" href="#top">Accountable AI Agents</a><button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button><ul id="navlist"><li><a class="link" href="research.html">Research</a></li><li><a class="link" href="framework.html">Framework</a></li><li><a class="link" href="#publications">Publications</a></li><li><a class="link" href="contribute.html">Contribute</a></li><li><a class="link" href="#speaking">Speaking</a></li><li><a class="link" href="about.html">About the author</a></li><li><a class="link" href="#contact">Contact</a></li></ul></div></header>
 <main id="main">
-
-<section class="hero first" style="border-top:0">
-  <div class="wrap">
-    <div>
-      <h1>Surya Radhakrishnan</h1>
-      <p class="caption">AI &amp; Cybersecurity Advisor</p>
-      <p class="tag">An AI agent can act in a second. Someone still has to answer for it.</p>
-      <p class="pos">I help security and executive leaders keep that someone in place, with clear limits before an agent acts, close watch while it does, and proof afterwards.</p>
-      <p class="place">Dallas–Fort Worth, Texas</p>
-      <div class="cta">
-        <a class="btn primary" href="#contact">Request a briefing</a>
-        <a class="btn outline" href="#idea">See the idea</a>
-      </div>
-    </div>
-    <div class="hero-photo"><img src="headshot.jpg" width="819" height="1024" alt="Portrait of Surya Radhakrishnan" onerror="this.parentNode.remove()"></div>
+<section class="hero first"><div class="wrap">
+  <div>
+    <p class="eyebrow">Research and practice on accountable AI agents</p>
+    <h1>An AI agent can act in a second. Someone still has to answer for it.</h1>
+    <p class="pos">This site brings together research, a working framework and plain-language articles on one question: how does an organization let AI agents act, and still know who is responsible for what they do?</p>
+    <div class="cta"><a class="btn primary" href="research.html">See the research</a><a class="btn outline" href="contribute.html">Test it or contribute</a></div>
   </div>
-</section>
-
+  <div class="hero-photo"><img src="headshot.jpg" width="819" height="1024" alt="Portrait of Surya Radhakrishnan"><p class="sig">Surya Radhakrishnan</p><p class="sigc">AI &amp; Cybersecurity Advisor</p></div>
+</div></section>
 <div class="now" aria-label="Current work">
   <div class="wrap">
     <a href="#publications"><small>In research</small><b>Human oversight of AI agents</b><span>Paper under peer review since December 2026</span></a>
     <a href="#upcoming"><small>Speaking next</small><b>NCyTE Center</b><span>19 February 2027, securing agentic AI in the security operations center</span></a>
     <a href="#speaking"><small>Recently on stage</small><b>Official Cybersecurity Summit</b><span>Featured speaker and panelist, Dallas, October 2026</span></a>
-    <a href="#judging"><small>Judging</small><b>Globee Awards for Technology</b><span>Volunteer judge, 2025</span></a>
+    <a href="about.html#judging"><small>Judging</small><b>Globee Awards for Technology</b><span>Volunteer judge, 2025</span></a>
   </div>
 </div>
-
-
-
-<span id="scholarly"></span>
 <section id="idea" class="idea">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">The idea</p>
       <h2>Every action an AI agent takes should have <em>a name behind it.</em></h2>
-      <p class="lead">Follow one high-risk action from start to finish. My research, framework and articles each deal with one part of its path.</p>
+      <p class="lead">Follow one high-risk action from start to finish. The research, the framework and the articles each deal with one part of its path.</p>
     </div>
     <ol class="acts">
       <li><svg viewBox="0 0 360 230" role="img" aria-label="Illustration: a high-risk action stops at a gate until a person approves it, while low-risk actions pass on a separate lane">
@@ -464,13 +65,13 @@ details.pub-block>div{padding:6px 28px 30px}
     <div class="foot"><a class="btn primary" href="research.html">Explore the research program</a><button type="button" class="btn outline" id="idea-pause" style="background:none;font-size:.88rem">Pause animation</button><span>Illustration of the concept, not measured data.</span></div>
   </div>
 </section>
-
-<section id="evidence">
+<section id="questions"><div class="wrap"><div class="sec-head"><p class="eyebrow">Research questions</p><h2>Three questions the field has not settled.</h2></div><ol class="qs"><li><span class="n">1</span><div><h3>How much should an agent be allowed to do alone, and who decides?</h3><p>Approving everything defeats the purpose of an agent. Approving nothing leaves nobody responsible. This track studies where the line belongs and how to tell whether oversight is working.</p></div><div class="out"><div><b>Track</b>Oversight and governance</div><div><b>Under peer review</b>Human oversight of AI agents in security operations</div><div><b>Planned</b>A measurable metric for AI governance</div></div></li><li><span class="n">2</span><div><h3>After an incident, can we show what the agent did, and on whose authority?</h3><p>Ordinary logs record what happened. They rarely connect an agent’s action to the instruction behind it and the person who owns it. This track studies what has to be recorded.</p></div><div class="out"><div><b>Track</b>Incident evidence and forensics</div><div><b>In progress</b>Incident evidence for AI agents</div><div><b>Planned</b>Agent incident response and forensics</div></div></li><li><span class="n">3</span><div><h3>What does a control look like when the thing it controls can improvise?</h3><p>Approval gates, identity, containment and testing were designed for software that follows fixed instructions. This track studies how they need to change.</p></div><div class="out"><div><b>Track</b>Control design</div><div><b>Planned</b>Approval gate design</div></div></li></ol><p style="margin-top:30px"><a class="btn dark" href="research.html">Research program and outputs</a></p></div></section>
+<section id="evidence" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Why it matters</p>
       <h2>Three numbers every board should see.</h2>
-      <p class="lead">Each comes from published industry research, and each sits behind one part of my work.</p>
+      <p class="lead">Each comes from published industry research, and each sits behind one part of this work.</p>
     </div>
     <article class="ev">
       <figure class="pic"><b>Out of every 100 leaders, how many would let an AI agent run cyber defense alone</b><svg viewBox="0 0 484 206" role="img" aria-label="100 figures, 22 highlighted"><path class="pp g" fill="#d6b36a" transform="translate(14 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(38 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(62 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(86 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(110 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(134 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(158 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(182 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(206 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(230 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(254 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(278 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(302 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(326 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(350 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(374 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(398 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(422 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(446 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(470 12)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(14 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp g" fill="#d6b36a" transform="translate(38 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(62 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(86 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(110 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(134 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(158 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(182 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(206 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(230 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(254 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(278 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(302 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(326 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(350 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(374 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(398 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(422 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(446 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(470 54)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(14 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(38 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(62 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(86 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(110 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(134 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(158 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(182 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(206 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(230 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(254 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(278 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(302 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(326 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(350 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(374 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(398 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(422 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(446 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(470 96)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(14 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(38 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(62 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(86 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(110 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(134 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(158 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(182 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(206 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(230 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(254 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(278 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(302 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(326 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(350 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(374 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(398 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(422 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(446 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(470 138)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(14 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(38 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(62 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(86 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(110 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(134 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(158 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(182 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(206 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(230 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(254 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(278 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(302 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(326 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(350 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(374 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(398 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(422 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(446 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/><path class="pp" fill="#4a6695" transform="translate(470 180)" d="M0-8a5 5 0 1 0 .01 0zM-8 20v-7c0-6 3.500-9 8-9s8 3 8 9v7z"/></svg><figcaption>Source: <a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/senior-leaders-cyber-budget-rise.html" rel="noopener">PwC, 2027 Global Digital Trust Insights</a></figcaption></figure>
@@ -486,25 +87,6 @@ details.pub-block>div{padding:6px 28px 30px}
     </article>
   </div>
 </section>
-
-<section id="perspective" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Executive perspective</p>
-      <h2>Six areas where AI risk is most often under-governed.</h2>
-      <p class="lead">Traditional security programs were designed for systems that follow fixed instructions. AI agents interpret, decide and act. The following areas are where I see enterprise exposure concentrate.</p>
-    </div>
-    <div class="six">
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 14c0-4 7-6 15-6s15 2 15 6-7 6-15 6-15-2-15-6v18c0 4 7 6 15 6s15-2 15-6V14"/><path class="o" d="M16 28l5 5 9-10"/></svg><h3>Data integrity</h3><p>The reliability of every model depends on the provenance and integrity of what it learns from and what it reads at run time.</p></article>
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 6l15 6v11c0 9-6 14-15 18C14 37 8 32 8 23V12z"/><path class="o" d="M17 22h12v9H17zM19 22v-3a4 4 0 0 1 8 0v3"/></svg><h3>Model and asset protection</h3><p>Models represent substantial investment. They require access controls and monitoring equivalent to the organization’s most sensitive systems.</p></article>
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 10h34v22H22l-8 7v-7H6z"/><path class="o" d="M16 17l-4 4 4 4M30 17l4 4-4 4M25 15l-4 12"/></svg><h3>Input manipulation</h3><p>Prompt injection and indirect manipulation can redirect an agent that has access to enterprise data and tools.</p></article>
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="11" cy="12" r="5"/><circle cx="35" cy="12" r="5"/><circle cx="11" cy="35" r="5"/><circle cx="35" cy="35" r="5"/><path class="o" d="M15 16l16 15M31 16L15 31"/></svg><h3>Integration security</h3><p>Agents connect to business systems through APIs and credentials. Each connection extends the attack surface and the potential impact.</p></article>
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="17" cy="14" r="7"/><path d="M5 38c0-9 5-13 12-13 3 0 5 .6 7 2"/><path class="o" d="M26 33l5 5 10-12"/></svg><h3>Decision oversight</h3><p>High-consequence outputs and actions require defined human review, with evidence that the review took place.</p></article>
-      <article><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 40V16h30v24M4 40h38M17 16v-6h12v6"/><path class="o" d="M23 22v12M18 28h10"/></svg><h3>Executive ownership</h3><p>AI risk spans technology, data and the business. Without a named executive owner and a reporting line, it is owned by no one.</p></article>
-    </div>
-  </div>
-</section>
-
 <section id="framework">
   <div class="wrap">
     <div class="sec-head">
@@ -521,10 +103,9 @@ details.pub-block>div{padding:6px 28px 30px}
       <div class="fw-row"><div class="fw-n">06</div><div class="fw-t">Intervention and containment</div><div class="fw-d">Mechanisms exist to halt an agent, limit its reach and recover from its actions.</div></div>
       <div class="fw-row"><div class="fw-n">07</div><div class="fw-t">Continuous assurance</div><div class="fw-d">Controls are tested and re-evaluated on a regular cycle as models, tools and threats change.</div></div>
     </div>
-    <p style="margin-top:26px"><a class="btn dark" href="framework.html">Framework page and citation</a></p>
+    <p style="margin-top:26px"><a class="btn dark" href="framework.html">Read the framework and how it compares</a></p>
   </div>
 </section>
-
 <section id="publications" class="alt">
   <div class="wrap">
     <div class="sec-head">
@@ -544,13 +125,14 @@ details.pub-block>div{padding:6px 28px 30px}
       <li><span class="when">Dec 2026</span><div><h3>Securing AI Today: Human Involved</h3><p>A seven-pillar framework for granting AI agents autonomy in proportion to the risk. Version 1.0, self-published and open to comment.</p><p style="margin-top:8px"><a href="framework.html">Read the framework</a></p></div></li>
     </ul>
 
-    <p class="sub">Articles for practitioners</p>
+    <p class="sub">Technical articles</p>
     <ul class="records">
       <li><span class="when">Dec 2026</span><div><h3>Attackers Count on You to Forget: The Case for SIEM and SOAR</h3><p>A practitioner’s guide to SIEM and SOAR: the evolution from events per second to SaaS, which logs matter, how to build playbooks, and how they work alongside EDR and XDR.</p><p style="margin-top:8px"><a href="siem.html">Read the article</a></p></div></li>
       <li><span class="when">Dec 2026</span><div><h3>The Clues Were Already in the Building: The Case for XDR</h3><p>A plain-language guide to extended detection and response: what it covers, how it works across industries, and what it is worth.</p><p style="margin-top:8px"><a href="xdr.html">Read the article</a></p></div></li>
-      <li><span class="when">2026</span><div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>An essay for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></div></li>
-      <li><span class="when">In preparation</span><div><h3>Series on securing AI agents</h3><p>Agent incident response and forensics; approval gate design; and a measurable metric for AI governance.</p></div></li>
     </ul>
+
+    <p class="sub">Commentary</p>
+    <ul class="records"><li><span class="when">2026</span><div><h3>AI Is Your Biggest Unsecured Attack Surface Right Now</h3><p>An essay for CEOs, CISOs and COOs on the principal areas of AI exposure, executive ownership of AI risk, and recommended first actions.</p></div></li></ul>
 
     <details class="pub-block" id="cite"><summary><b>Cite this work</b><span>Ready-made citations and BibTeX for each publication</span></summary><div>
       <div class="cite-item">
@@ -576,29 +158,13 @@ details.pub-block>div{padding:6px 28px 30px}
         <div><dt>Contact</dt><dd><a href="mailto:suryais@gmail.com">suryais@gmail.com</a> · <a href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a></dd></div>
       </dl>
     </div></details>
-
-    <details class="pub-block" id="adoption"><summary><b>Adoption notes</b><span>Used one of these in your organization? Tell me what changed</span></summary><div>
-      <p class="intro">Have you used the framework or an article in your organization? Peers, customers, researchers and students anywhere are invited to describe how it was applied and how useful it was. Critical notes are as welcome as favorable ones.</p>
-      <p class="empty">No notes have been published yet. Notes appear here with the writer’s permission, in the writer’s own words.</p>
-      <form id="aform" class="aform" aria-label="Adoption note">
-        <label>Which work did you use?<select id="a-work"><option value="fw">Securing AI Today: Human Involved</option><option value="xdr">The Clues Were Already in the Building: The Case for XDR</option><option value="siem">Attackers Count on You to Forget: The Case for SIEM and SOAR</option><option value="other">Another article or talk</option></select></label>
-        <label>Your name<input id="a-name" required maxlength="100" autocomplete="name"></label>
-        <label>Role<input id="a-role" required maxlength="100" autocomplete="organization-title"></label>
-        <label>Organization<input id="a-org" required maxlength="120" autocomplete="organization"></label>
-        <label>Industry and country<input id="a-ind" required maxlength="100"></label>
-        <label>Your connection to the author<select id="a-rel" required><option value="">Please choose</option><option>None, I found the work independently</option><option>Met at an event or through a professional group</option><option>Current or former colleague</option><option>Customer or business partner</option><option>Friend or family</option></select></label>
-        <label class="full">How was it applied?<textarea id="a-how" rows="4" required maxlength="700"></textarea></label>
-        <label class="full">What changed, and how useful was it?<textarea id="a-use" rows="4" required maxlength="700"></textarea></label>
-        <label class="full">May this note be published?<select id="a-pub" required><option value="">Please choose</option><option>Yes, with my name, role and organization</option><option>Yes, with my role and industry only</option><option>No, please keep it private</option></select></label>
-        <label class="full chk"><input type="checkbox" id="a-ok" required><span>This is my own experience, I received nothing in return for it, and I am permitted to share it. It contains no confidential information.</span></label>
-        <div class="full cite-act"><button class="btn dark" type="submit">Prepare email</button><button class="btn line" type="button" id="a-copy">Copy note</button></div>
-        <p class="full hint" id="a-msg" role="status">“Prepare email” opens your email app with the note addressed to suryais@gmail.com. If nothing opens, use “Copy note” and paste it into an email. Nothing is sent until you send it.</p>
-      </form>
-      <p class="hint" style="margin-top:22px">Prefer a public, dated record? <a href="https://github.com/suryaradha/suryaradha.github.io/issues/new?template=adoption-note.yml" rel="noopener">Post your note on GitHub</a> (free account needed; visible to everyone) or <a href="https://github.com/suryaradha/suryaradha.github.io/issues?q=is%3Aissue" rel="noopener">read the public notes</a>.</p>
-    </div></details>
   </div>
 </section>
-
+<section id="contribute" class="dark-band"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Contribute</p><h2>Research is worth little until someone else has tested it.</h2><p class="lead">Security leaders, architects, researchers and educators are invited to challenge this work in public, under their own names.</p></div>
+  <div class="ways"><div><h3>Evaluate it</h3><p>Apply the framework to one agent and report where it helped and where it failed.</p></div><div><h3>Write a perspective</h3><p>An article on what accountable AI looks like in your industry.</p></div><div><h3>Report your use</h3><p>A short note on how you applied something here and what changed.</p></div><div><h3>Research together</h3><p>Bring a question, data or an experiment.</p></div></div>
+  <p style="margin-top:44px"><a class="btn primary" href="contribute.html">How to contribute</a></p>
+</div></section>
 <section id="speaking">
   <div class="wrap">
     <div class="sec-head">
@@ -657,294 +223,37 @@ details.pub-block>div{padding:6px 28px 30px}
     </ul>
   </div>
 </section>
-
-<section id="judging" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Judging and peer review</p>
-      <h2>Evaluating the work of others.</h2>
-      <p class="lead">Judging completed to date, and the subjects I am available to review.</p>
-    </div>
-    <article class="card judge">
-      <img src="badge-globee-judge.png" width="400" height="400" loading="lazy" alt="Globee Awards for Technology 2025 judge badge">
-      <div><span class="status">Judge · 2025</span><h3>Globee Awards for Technology</h3><p>Volunteer judge, evaluating and scoring nominations in an international business and technology awards program. The program issues this credential to judges who complete at least 50 assigned evaluations.</p><p style="margin-top:12px"><a href="https://credential.globeeawards.com/90733f96-5b91-4199-a69c-e831003d6b92" target="_blank" rel="noopener">Verify credential</a></p></div>
-    </article>
-    <p class="sub" style="margin-top:44px">Review requests</p>
-    <p style="color:var(--muted);max-width:68ch;margin:0">I welcome review requests from journals, conferences and award programs on AI agent security, incident evidence and forensics, security operations, and AI governance. <a href="mailto:suryais@gmail.com?subject=Review%20request">Send a review request</a></p>
-  </div>
-</section>
-
-<section id="awards">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Awards</p>
-      <h2>Recognition for work in security and AI.</h2>
-      <p class="lead">Awards received for professional performance.</p>
-    </div>
-    <div class="grid g2">
-      <article class="card"><span class="status">Nov 2026</span><h3>Becoming Frontier Award</h3><p>Employer award in a new category recognizing people who turn technological change into measurable business impact and help others adopt what works.</p></article>
-      <article class="card"><span class="status">Apr 2026</span><h3>Driving Excellence Award</h3><p>Employer award for performance in security.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="memberships" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Memberships and service</p>
-      <h2>Professional bodies, communities and credentials.</h2>
-      <p class="lead">The organizations I belong to and contribute to, and the training behind the work.</p>
-    </div>
-    <p class="sub">Professional affiliations</p>
-    <div class="grid g3">
-      <article class="card"><span class="status">Member</span><h3>ISACA</h3><p>Professional member, North Texas Chapter, and part of the ISACA global volunteer pool.</p></article>
-      <article class="card"><span class="status">Speaker</span><h3>CyberRisk Alliance</h3><p>Official Cybersecurity Summit, Dallas: featured speaker and panelist in 2026, returning in March 2027.</p></article>
-      <article class="card"><span class="status">Guest presenter</span><h3>NCyTE Center</h3><p>National Cybersecurity Training and Education Center, serving cybersecurity faculty and students. Presenting in February 2027.</p></article>
-    </div>
-
-    <p class="sub">Digital badge</p>
-    <ul class="badges">
-      <li><img src="badge-isaca-volunteer.png" width="400" height="400" loading="lazy" alt="ISACA Global Volunteer badge"><div><h3>ISACA Global Volunteer</h3><p>Member of the global volunteer pool, July 2026</p></div></li>
-      </ul>
-
-    <p class="sub">Professional credential</p>
-    <ul class="records">
-      <li><span class="when">Jan 2026</span><div><h3>Advanced Demonstration Skills: Security</h3><p>Professional credential in presenting security solutions.</p></div></li>
-      </ul>
-
-    <p class="sub">Mentoring and community service</p>
-    <ul class="records">
-      <li><span class="when">2025, 2026</span><div><h3>Student internship mentor</h3><p>Coppell Independent School District, Texas. Hosted and mentored high-school interns in two summer programs, including five students in 2026.</p></div></li>
-      <li><span class="when">2024</span><div><h3>ICC Men’s T20 World Cup, Dallas</h3><p>Selected from more than 2,500 applicants as a volunteer match day assistant.</p></div></li>
-      </ul>
-    <details class="more"><summary>Additional community service</summary><ul class="records">
-      <li><span class="when">Since 2019</span><div><h3>Board director</h3><p>Residential community association, North Texas.</p></div></li>
-      <li><span class="when">Since 2018</span><div><h3>School volunteer</h3><p>Public school district, North Texas.</p></div></li>
-      <li><span class="when">Since 2016</span><div><h3>Feed My Starving Children</h3><p>Volunteer, hunger relief.</p></div></li>
-      <li><span class="when">Since 2005</span><div><h3>The Art of Living</h3><p>Volunteer, health and wellbeing.</p></div></li>
-          </ul></details>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about about-grid">
-    <div>
-      <p class="eyebrow">About</p>
-      <h2 style="margin:12px 0 22px">Twenty-three years of enterprise security leadership.</h2>
-      <div class="copy">
-        <p>I am a cybersecurity and AI strategist based in the Dallas–Fort Worth area. Over <strong>23 years</strong> I have worked with global enterprises across network security, security operations, identity, and governance, and more recently on how organizations can adopt AI without surrendering control of it.</p>
-        <p>My focus is the gap between policy and practice: converting sound principles into controls that operate reliably under pressure, with evidence that they do.</p>
-        <p>I serve the security community as a volunteer speaker and am developing a research program on accountability for AI agents.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>Focus</b><span>AI agent governance, security operations, identity</span></div>
-        <div class="fact"><b>Prior experience</b><span>Global technology, consulting and IT services firms</span></div>
-        <div class="fact"><b>Professional body</b><span>ISACA, North Texas Chapter</span></div>
-        <div class="fact"><b>Community</b><span>Volunteer speaker, CyberRisk Alliance events</span></div>
-      </div>
-    </div>
-    <figure class="ph tall"><img src="summit-speaking.jpg" width="1000" height="667" loading="lazy" alt="Surya Radhakrishnan addressing the audience during his session"><figcaption>Official Cybersecurity Summit, Dallas, October 2026. Photograph courtesy of J.D. Miller, CyberRisk Alliance.</figcaption></figure>
-  </div>
-</section>
-
-<section id="career" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Career</p>
-      <h2>From running networks to governing autonomous systems.</h2>
-      <p class="lead">I began in 2003 administering firewalls and networks for a national newspaper publisher. The work since then has taken me through five countries, from operating security infrastructure, to leading the teams that run it, to designing it for global enterprises.</p>
-    </div>
-    <ol class="stages" aria-label="Four stages of a 23-year career"><li style="flex:5 1 0"><div class="tx"><span class="yr">2003 – 2008</span><h3>Engineer</h3><p>I learned how controls fail.</p></div><div class="bk" style="--c:#6d86ad;--w:71%;height:74px">The Hindu, vMoksha, Wipro</div></li><li style="flex:6 1 0"><div class="tx"><span class="yr">2008 – 2014</span><h3>Delivery lead</h3><p>I learned who answers when they do.</p></div><div class="bk" style="--c:#46669a;--w:86%;height:128px">Wipro, Capgemini</div></li><li style="flex:7 1 0"><div class="tx"><span class="yr">2014 – 2021</span><h3>Architect and director</h3><p>I learned to design them for whole enterprises.</p></div><div class="bk" style="--c:#264a80;--w:100%;height:182px">Dell, NTT Data, HCL Technologies</div></li><li style="flex:5 1 0"><div class="tx"><span class="yr">2021 – today</span><h3>Strategist</h3><p>I help executives decide.</p></div><div class="bk" style="--c:#12284a;--w:71%;height:236px">Microsoft</div></li></ol>
-    <figure class="journey" id="journey" aria-label="Map of the countries where I have studied, lived and worked">
-      <div class="j-map">
-        <svg viewBox="110 10 730 338" preserveAspectRatio="xMidYMid slice" role="img" aria-label="World map tracing a route from Chennai and Bengaluru in India to Chicago, San Francisco and Hartford in the United States, London, Paris, Singapore, back to Bengaluru, and on to Dallas–Fort Worth.">
-          <path class="j-land" d="M897.7 312.7l1.6 6.7 2-0.3 2.3 2 0.4 4.2 1.9 3.5 -0.3 1.5 1.3 2.6 2.6 0.9 1.4 1.4 1.9 0.8 0.2 1.3 2.1 2.9 0.4 2 1.4-0.3 1.9 1.2 0.2 2.6 2.9 2.2 2.9 3.6 0.7 1.6 -0.2 3.6 1.3 3.2 -1.8 9.7 -1.3 3.1 -1.8 1.4 -1.4 2.1 -1.7 5 -1.4 2.1 -0.7 5.4 -1.3 0.8 -3.4 0.2 -3.9 2.6 -1.9 0.7 -2.1-1.1 -1.4-2 -0.7 1 -3.1 2 -2.6-1.2 -3.3-0.3 -2.2-1.1 -2.3-2.5 0.2-1.9 -2.5-3.4 -2.2 0.1 0.9-2.7 -1.1-1.9 -1.1 3.1 -2.3 0.3 1.4-1 0.3-2.4 1.2-1.8 -0.4-2.3 -1.5 2.5 -2.2 1.2 -2.2 2.9 -2.4-5.1 -1.3-0.5 -0.2-1.9 -4.1-1.8 -1.5 0.1 -3-1.5 -6.1 0.6 -4.5 1.7 -3.9 0.1 -5 2.6 -1.3 2.2 -4.2 0.5 -2.1-0.5 -4.3 0.4 -4.7 3.2 -4.5 0 -4.2-2.3 -0.1-2.3 1.9-1 0.2-4 -1.8-4.1 -0.4-3.4 -2.2-4.1 -0.4-2.2 -1.9-2.8 2.1-0.1 0.4-1.6 -2.3-4.2 1-3 -0.2-2.2 1.2-2.4 0.1 1.9 1.9-2.2 1.7-0.7 3.5-2.4 1.9 0.2 9.7-3.1 4.1-4.7 -0.6-2 2.3-2.5 1.6 3.1 0.6-1.9 -0.8-1.1 2.7-0.4 0-2.4 3.1-2.9 0.9 0.4 0.8-1.7 1.1 0.4 0.9-1.2 2.1 1.3 1.5 1.6 4.6 0.2 -1.3-1.2 2.2-4.1 1.2-1.5 1.9-1 0.4 0.6 3.3-0.7 0.1-1.1 -2.4-1.1 9.5 2.7 1.6-0.9 1.3 1.5 0.8-1.3 1.1 1.1 -1.3 2.5 -1.5 0.2 -0.1 2.4 -1.4 1.7 0.4 0.7 6 3.5 1.5 1.4 2.1 0.5 0.7 1.2 2.2 1.1 2.2-0.8 1.1-2.2 1.1-4.6 -0.4-3.5 0.6-4.1 1.3-4 0.8-0.6 2 3.5ZM956.1 336.3l2.8 1.5 1.3 1.5 3.5 2.4 -0.4 0.8 -5.2-3.2 -2.1-2.3 0.1-0.7ZM854.8 277l2.7-2.1 0 1.3 -1.2 1.1 1.8 1.4 -2.6-0.7 0 2 -0.8 0 -0.8-4.2 0.6-1.6 1.1 1.4 -0.8 1.4ZM860.4 287.3l1.8 0.3 1.1 2.4 -2.6-1.4 -1.1 0.3 -4.4-0.6 0.9-1 4.3 0ZM560 -3.6l1.9 2.2 3.2 0.5 -0.9 0.9 5 1.5 -5.9 2.8 -0.2-1.6 -4.6 0.6 1.6-2.8 -3.5-3.6 3.4-0.5ZM639.7 -18.3l3.9 1.6 -7.8 2 0.2 1.3 -3.7 0.4 -2.7-1.2 4.9-1.8 1.9 0.4 0.4-2 2.9-0.7ZM0 35.8l4.6 0 2.3 1.4 -0.8 1 -4.7 0.7 -1.4-0.3 -0.3 0.1 -3.1 0.7 0.3-2 2.8-1.5 0.3-0.1ZM922 291.2l1.3 0.2 -1 1.8 0.3 1 -4.7 2.6 -2.2 0 -3.5-1.5 -0.1-0.6 7.2-0.3 2-1.5 -0.2-1.9 0.9 0.2ZM853.6 302.8l-2.5 1.5 -2.7 0.8 -2.8 2.5 -2.1 0.4 0.1-1.9 4.1-2.7 1.8-0.4 4.1-0.2ZM902.9 399.3l3.5 1.2 5.5-0.7 0 3.6 -1 1.8 0.2 2 -1.8-0.8 -1.3 2.3 -2.3-0.2 -1.6-2.1 -2.3-6.5 1.1-0.6ZM768.1 -19.2l3.7 1.8 -2.3 1.7 0.4 1.8 -7.2 0.8 -1.9 0.7 -6.6-2.2 4.9-2.8 -0.6-1.3 7.6-1.9 2 1.4ZM771.3 -13.3l0 2.5 2.6-1.9 4 1.8 -1.7 5.8 -5.2 0.1 -2.1-1 -5.6-0.6 -1.6-2 -3.2-0.6 5.4-3.7 7.4-0.4ZM785.8 -7.7l-1.3 2.6 3.5-1.9 4.1 2 0.4 2 -4.4 1.4 -7 0.4 -3.1 1.4 -2.2-0.4 2.8-3.9 1.6-0.7 0.9-2.5 3-1.4 1.7 1ZM889 12.7l1.6 1 2.4-2.8 4.7 1.8 1.4-0.2 4.4 1.5 -1 1.8 -2.4 1.3 -3.6-1.7 0.7-1.8 -2.5 0 1.5 3 -6.6 1.6 -1.8-0.6 -1.4 1.6 -2.8-0.8 -2.4-1.8 0.1-3.5 4.6-2.5 3.1 2.1ZM895 23.4l3.2 1.7 0.4 1.8 -5.3-0.4 -3.4-0.9 2-2.1 3.1-0.1ZM907.8 15.2l4.5-0.2 0.1 0.8 4.6 0.3 1.5 1.5 -3 1 -4.1-0.3 -5.4-2.1 1.8-1ZM981.3 380.4l2.9 1 1.4 3.4 -0.3 1.7 2.4 1 -0.3-2.2 1.1 1.6 0.5 2 3.6 1.3 1.9-1.4 1.4 0.4 -1.7 5 -1.4-0.5 -0.8 1.9 -3.2 5.1 -1.8 1.3 -1.9-1.1 1.7-3.3 -0.7-1.1 -3-1.4 -0.3-1.1 2.2-1.3 0.9-3.1 -2-4.2 -3-4.1 0.4-0.9ZM980.9 400.9l3.3-0.9 -0.1 2.4 -2.9 4.2 -1.4 1.2 0.9 1.8 -2.4 0.1 -2.1 0.8 -2 5.3 -2.9 3 -3.6 0.2 -1.9-1.4 -2.7 0 -0.6-1.3 1.5-2.4 3.7-3.6 1.2-0.3 6.2-4.4 1.2-3 1.5-1.1 0.4-1.7 1.4-1.4 1.3 2.5ZM850 253.3l0.9 1.4 0.7 4.4 -1.1 1.1 0 1.6 -1-2.9 -1.2 1.5 0.8 2.3 -1.1 0.9 -3-1.6 -0.6-1.8 0.6-1.5 -2-1.1 -2.7 0.4 -1.5 1.9 0.5-2.3 2.1-1 1.5-1.5 0.9 1.8 2.7-1.4 0.4-1.2 1.7-0.1 0.1-2.1 1.3 1.2ZM836.4 227l2.1 0.9 1.2-0.3 -0.4 2.1 1 1.6 -1 2.7 -1.5 0.7 -0.6 1.7 1 3.3 0.9 0.6 1.1-1 2.1 1.6 0.3-0.9 1.6 3.2 -1.7-0.3 -0.4-1.2 -1.9-1.2 0.6 1.8 -2.5-2 -1.6 0.9 -1.6-0.5 0.8-2.4 -0.9-0.6 -0.5 1.2 -0.9-1.1 -0.7-4.2 1.5 0.3 -0.1-4.1 0.7-2.5 1.4-0.3ZM870.8 281.3l1.3 0.1 0.8 1.7 -0.2 2.3 0.8 1.8 0.5-0.8 1.1 2.2 1.2 0 2.6-3 2.1-0.7 1.8-1.5 5.5 2.4 2.3 0.3 4.4 1.8 3.6 0.9 2.9 1.2 3.4 2.7 -0.1 1.6 5.8 2.6 0 1.1 -1.9 0 0.2 1.8 2.6 2.1 1.2 2.6 1.9 0.1 -0.2 0.9 2.2 0.7 -0.3 1 2.2 0.7 -0.9 1.1 -1.6-0.8 -5.5-0.8 -3-3 -1.9-2.6 -4.2-1.4 -2.5 1.7 -1.4 0.3 0.7 1.9 -2 1 -1.1-0.4 -3.1 0.1 -3.3-3.1 -3 0.1 0.7-1.6 -1.4-1.8 -1.5-4.1 -2.7-1.5 -3.1-1.1 -2.2-0.2 -1.3-1.4 -2.1-0.4 -0.8-1.2 -1.9 2 -0.6-2.2 -2.2-1.4 2.1 0 1.3-1 1.1 0.3 0.9-1.3 -4.5 0.4 -1-1.9 -2.6-0.3 0.7-1.6 3.8-1.4 2.4 1ZM846.9 276.5l-1.3 1.5 -1.8 0.5 -1.9-0.5 -7.3-0.1 -1.2 2 0.2 1.2 1.6 2 1 0.1 1.4-1.5 5.1-0.6 0 1 -1.6-0.1 -0.8 1.1 -3.2 1.6 1.4 1.1 1.5 2.4 -0.4 1.2 1.8 2 -1.9 0.4 -0.8 1 -1.2-0.8 0.3-1.3 -1.9-1.5 0.4-2.2 -1.2-0.3 -1.1 1.1 0.5 1.8 -0.4 4 0.4 1.3 -2 0.2 -0.9-0.7 0.7-3.9 -0.6-1.5 -1.5-0.2 -0.2-1.8 1.4-2.3 0-1.5 1.1-2 0.1-1.6 1.6-3 1.7-0.9 5.5 1.2 2.6 0.1 3.2-2.4 0.7 0.5 -1 1.4ZM798.3 296l2.5 0.7 1.1 1.5 4.8 0.4 0.9-1.3 5 1.3 0.7 1.7 3.6 0.2 1 0.8 0.4 2.4 -3.7-1.3 -1.6 0.3 -5.8-0.7 -2.1-0.9 -3-0.5 -0.8 0.4 -5.6-1.2 0.2-0.9 -2.9-0.7 1.6-2.4 3.7 0.2ZM768 264.8l2.7-0.1 1.3 1 1.1 2.2 3.9 2.6 3.2 3.4 0.5-0.9 2 1.8 1.9 2.3 2.4 0.8 1.3 1.3 -1 0.6 0.8 2 1.8 0.4 0.4 2.2 1.4 1.5 1.6 0.3 1.3 1.7 -0.6 1.5 -0.1 5.7 -3.3 0.6 -2.2-2.3 -3.6-2.6 -2.6-2.7 -2.1-2.8 -1.5-3.7 -1.9-2.6 -1.3-0.7 -1.6-4.3 -2.4-1.2 -0.3-1.4 -1.7-2 -1.5-0.7 -2.6-2.6 -0.8-2.3 1.1-0.1 2.4 1.1ZM824.5 260.7l0.9-0.8 1.4 1.4 -0.1 1.5 1.1-0.3 3.4 1.8 -0.3 0.8 -2.4 0.3 0.9 1.5 -3.1 1.1 0.9 1.1 -1.7 0.1 2.5 3.7 -0.8 0.8 3.3 2.9 -1.2 0.4 -1.8-0.7 -1.1 2.4 0.2 2.6 -3.6 3 0.7 2 -1.6 3 -3.5 1.6 -0.5-2.2 -2 0.2 -2.1-1.4 -1.2 1.3 -2.2 0.3 0-1.3 -4.2-0.2 -0.8-4.4 -2.1-1.9 0-2.1 -0.9-0.9 0.4-3.1 1.5-1.5 4.1 1.7 0.4-2.9 1.4-1.1 3.6-1 2.5-2.9 0.1-0.8 2.4-1.1 1.5 0 3.8-5.7 0.2 0.8ZM688.2 10.3l-4.1 1.5 -7.3 1.8 -6.4 1.9 -2.3 2.3 -3.9 2.2 -1.6 0.1 -0.3 2 -4.1 4.1 -5.4-0.5 -2 0.6 -1.5-2.2 2.5-1.1 2.6-3.6 2.5-1.9 1-2.2 2.1 0.1 3.6-2.9 5.7-1.2 0.7-1.2 4.9 0.2 4.2-0.8 8.5-3.6 2.6 0.4 1.2 2.1 -3.2 1.9ZM653.7 26.5l3 0.6 -0.9 2.2 -2 1.7 -0.2 2.7 2.1 3.1 4.4 3.1 -1.4 0.7 -7-0.5 -3.4-0.9 2.1-1.3 -2.2-2.1 -4.3 0.2 -0.6-3 1.8-0.3 3.1-4.1 0-1.6 4-0.9 1.5 0.4ZM896.6 111.2l1.3 4.4 -0.2 4.3 1.8 6.6 2.2 5.3 -2.4-1.8 -1.8 0.4 -1.5 5.2 2 4.2 -2-0.5 -1.3 2.7 -0.7-1.9 0.9-5.4 -0.8-2.7 0.7-2.9 -0.1-6.8 -1-1.1 0.3-6 1.9-0.4 0.5-1.7 -1-1.5 1.2-0.4ZM899.5 148.2l2.7 0.6 1.5-1.4 -0.6 2 1.1 2 -3.7 0.7 -1.7 1.2 -0.9 2 -3.9-1.9 -4.2 0.8 2.3 1.8 -1.4-0.1 -1.4 1.3 -0.7-4.1 1.6-1.3 -0.2-0.9 2.5 0.4 1.3-5.2 -0.5-1.5 1-1.2 2.1 2.4 3.1 2.4ZM892.3 157.4l0.6 2.5 1.5 2.7 -0.2 2.2 -2.7 3.8 0.1 3 -1 1.6 0.7 2.5 -2.6 2.6 -0.3-2.4 -0.5 1.6 -1.1-0.4 -1 2 -0.9-1.4 -1 1.5 -3.7-0.6 -0.1 1.5 -1.4 0.4 -1.2 2 -1.2 0 -1-2.3 0.8-0.7 -1.8-0.8 -4.5 1.5 -6.1 1 1.2-1.4 4.3-3.4 3.6-0.1 2.7-0.7 1.4 0.8 2.8-3.9 0.4-2.1 0.5 1.7 3.6-1.2 3-2.9 1.8-4.2 -0.8-1.6 0.5-2.2 1.3-2.1 2 1.1 0.3-1.6ZM873.2 180.3l1.1 1.4 -1.6 1.7 -1.5-0.8 -2.8 2.4 -0.6-2.1 1-1.8 4.4-0.8ZM864.4 182.3l2 1.1 -1.6 5.7 -1.8 1.2 -1.3-0.8 -0.1-2.5 1.3-1.6 -0.7-1.5 -1.6 1.2 -0.7-1.6 3.9-2 0.6 0.8ZM836.1 215.4l-0.4 2 -2.2-3.5 0.2-1.5 2.5-4.1 1.6-0.7 0.9 0.9 -1.5 5.3 -1.1 1.6ZM808 223l0.4 1 -1.6 2.6 -2.6 1.5 -2.3-0.9 0-2.3 1.7-1.6 3.8-0.7 0.6 0.4ZM722.2 252l2 1.2 1.8 2.6 1.4 3.2 -0.6 2.4 -2.6 1.3 -1.7-0.5 -0.7-1.9 -0.4-3.4 1-2.9 -0.2-2ZM637.6 314l1.1 1.8 0.8 4.7 0.7 1.9 -0.7 1.6 -1.6-1.1 0.3 3.5 -0.9 1.6 -0.2 2.8 -4 11.8 -1 4.3 -1.1 2.7 -1.2 1.1 -3.4 1.2 -1.1-0.1 -3-1.6 -0.9-1.9 0-2.4 -0.9-1.9 -0.3-2.5 3.1-6.1 0.2-1.4 -1.2-3.3 -0.1-2.6 1.3-3.4 5.2-1.4 4-3 0.7-3 2.1-0.9 0-2.3 1.2-1.1 0.9 1ZM307.9 440.9l2.3 0.9 -0.4 1.3 3.3 3 2.9 1.9 2.9 0.5 -0.4 0.8 -3.3 0.6 -4.7-0.8 -2.4 0.3 -1.8-0.7 -2.1 0.4 -3.1-1.2 2.5-0.6 -0.5-1.8 2 1.9 3.1 0.1 -2.6-1.1 -0.5-1.4 2.3-1 -3.1-1.1 2.7-2.6 0.9 0.6ZM272.7 213.8l3.3 0.2 3.8 2 1.6 0.1 5.7 3.2 2.9 0.8 4 2.1 -2.7 1.1 -2.8-0.3 -4.4 0.4 1.4-2.2 -2.2-0.3 -1.7-2.3 -1.8-0.1 -3.4-1.5 -3.7-0.4 -0.2-1.4 -2.3 0 -1.8 1.4 -3.1 1.3 0.4-1.8 3-1.7 4-0.6ZM558 -13.9l3.9 1.3 0.5-2.3 2.4-0.1 -0.6 1.5 3.3-1.1 7.1 1.3 1 1.6 -4.4 3.1 -4.7 1.3 -2.9-0.2 -0.1-1.1 -5.6 0.1 -3.2-1.2 3-1 -5.1 0 -2.8-2.5 5.1-0.6 -0.4-1.5 3.5 1.4ZM546.6 -11.7l2.2 0.1 4.2 4.6 3 0 3.4 2.5 -4.5 0.7 -3.7 3.6 -0.6 3 -1 0.2 -3.2 5.4 -6.5-3.9 -0.8-1.9 8.2-1.4 -0.5-0.7 -6.2 0.9 -2.6-1.6 8.6-1.9 0-1.9 -3.8 1.1 -0.2-1.8 -2.4 0.6 0.5 1.6 -4.2 1.1 -3.8-2.9 1.4-1.2 -1.9-2.3 -1.1 0.9 -0.9-4.1 3.9 0.5 3.9-0.9 -1 1.7 1.8 1.5 1.7-2.9 4.8 5.1 -1.4-4.3 0.8-2.1 1.9 0.7ZM526.8 159l0.4 1.1 -0.5 3.9 -2 1.5 -1.3-1 0.3-2 -0.9-3.6 2.8-1.1 1.2 1.2ZM543.3 167.7l-1.4 2.5 0.1 2.4 -1.7-0.3 -5.8-3.3 0.9-1.2 2.6 0.6 5.3-0.7ZM353.5 43.8l1.9 0.7 -0.2 1.6 -4 1.1 -0.7-1.4 -3.1-0.8 1.6-3 2.7 0.4 1.8 1.4ZM146.7 125.2l4.7 1.2 2.4 3.2 1.8 0.7 1.1 3.2 -4.3-1.5 -3.4-3.2 -2.5-1.8 -1.7 0.1 -1.3-2.3 3.2 0.4ZM300.1 223.8l2.8-0.5 2.3 0.8 1.4 1.5 2.6 0.6 1 0.8 -1.1 1.1 -2.9-0.6 -3.5 0.5 -1 1.8 -1.9-1.7 -3.6 0 -1.4 0.6 -1.7-1.2 0.7-0.6 4 0.6 1.2-0.7 -1.3-1.1 0.3-1.1 -1.9-0.6 1.5-0.8 2.5 0.6ZM362.1 279.9l3.5 0.4 -1.5 3.1 -2.4 0.9 -2 0 -0.8-2.2 0.4-2 2.8-0.2ZM491.4 94.9l-2.5 2.3 -0.4 1.5 5.7-0.5 0.9 0.8 -2.5 4.7 -1.9 1.1 2.1 0 2.6 1.8 1 3.1 3.4 2.5 1.2 3.7 -0.9 0.9 2.8-0.2 2 1.8 -3 4.1 2 0.7 -3.3 1.6 -4.5-0.5 -1.8 1 -3.8-0.1 -1 1.5 -1.1-0.6 -2.9 1.4 -0.3-0.9 3.2-3.4 2.9-0.1 1.9-1.9 -2.3 1.3 -5.5-1.9 3.5-2.4 -0.3-2.6 2.6-0.6 0.8-3 -1.9-1.1 0.4-1.9 -1.5 0.7 -3.3-0.3 1.3-2.5 -0.5-2.2 -2.5 2.6 1.6-5.3 -1.3 0.9 -1.3-0.8 1.6-2 -0.2-2.6 1.3 0 0.2-2.6 5.6-0.5 -0.1 0.5ZM480.1 108.6l2.9-0.6 1.5 2.1 -0.1 1.5 -2 1.1 0.9 4 -0.9 2.6 -3.3 0.5 -3.6 1.9 -2.8 0.4 0.2-1.3 -1.8-1.1 2.1-1.5 1-2.1 -2.3-1.7 0.2-2.7 4.2 0 1.1-1.5 -1.7-0.1 1.3-1.8 3.1 0.3ZM1000 48.5l3.1 1.2 2.2 1.5 7.6 3.6 1.4 1.6 -0.2 3.4 1.6 1.2 1-2 -1.3-1.5 7.4 0.8 4.3 3.6 -1.2 2.5 -4.3 0.7 0 1.9 -2.1 0.8 -0.1 2.6 -7.9-3.2 -0.6-2.1 -2.7-0.7 -3.5 0.6 -2.2-3.9 -1.9 1.5 1.2 2.3 -1.8 2 -0.5 0.1 -3.6 2 -6.8-1.6 1.8 1.5 1.8-0.7 0.2 1.5 2.2 0.4 1.5 3.6 1.5 1.5 0.7 2.2 -1.2 1.6 -5.1-1.2 -10.2 3.8 -3.4 2.8 -5 2.6 -0.7 2 -3.1-2.7 -3.1 0.1 -3.2 1.1 -1.8 1.9 0.1-2.6 -3.5 1.6 -4.7 1.1 -0.4 2.2 -3.1 3.5 -0.5 1.5 1.4 1.2 2.1-0.1 -1.2 1.8 0 2.2 1.3 0.4 0.2 1.8 -3.5 0.6 -1 2.8 1.1 2.4 -1.1 0.8 -2.6 0 -2 1.3 -0.6 1.6 0.5 2.5 -1.2-0.4 -2.7 1.3 -1.4 4 -3.8 3.1 -1.1-5.7 -0.7-1.9 -1.5-8.9 1.2-5.3 2.7-3.1 -0.5-1.1 4-1.1 2.3-1.6 2.2-2.9 5.3-4.2 0.7-1.1 4.7-2.1 0.9-1.8 0.5-4.1 3.3-0.8 -3.1-0.9 -2.6 0.6 -0.9 3.3 -1.7 0.5 -4.5 3.9 -1.7 0.5 0.6-1.7 -1.6 0.3 1.4-3.5 -2.1 0.3 -1.3-0.9 -4.5 0.6 -4.9 4.7 -2 1.3 -2.3 3.5 2.8 1.4 -3.2 0.4 -1.8-0.5 -1.3 1.1 -4.4 0.3 -0.5-0.9 3.1-0.6 -2.1-1.2 -5.1-1 -5.9 2 -3-0.6 -1.4 0.9 -1.1-0.9 -6.5 0.2 -3.3 1.5 -5.6 5.4 -3.7 2.8 -2.7 3.3 -6.8 4.7 1.7 1.3 2.6-0.1 -0.2 3.1 1-1.2 2.1 0.7 -1.7 1.4 3.7-0.9 0.4-2 2.8 0.2 4.7 4.2 -0.7 3 0.9 0.7 -2.2 3.5 -0.6 2.5 0.1 3.5 -0.9 3.8 -4.4 5.2 -2.5 4.3 -5.1 5 -2 2.9 -4 2.3 -1.5 0.5 -2.4-0.6 0-1.5 -1.4 0.2 -1.8 2.1 -1.2-0.1 -2.7 3.2 -0.1 2.8 -3.9 2.7 -2 0.8 -0.5 1.9 2.7 1.9 2.7 4.4 0.6 3.8 -1 2.8 -2.1 1 -2-0.3 -3.4 1.9 -0.6-2.5 1.2-2 -0.6-2.9 1.3-0.7 -1.1-2.6 -2.2-0.8 -1.2 0.8 -1.8-1.3 1.7-1.7 0.1-2.8 -2.8-1.6 -3.6 1.1 -3.9 2.6 -1.5-0.2 2-1.5 -1.5 0 2.7-3.8 -3-1.1 -1.9 2.2 -2.5 1 -1.9 2.4 -3.1 0.2 -0.7 1.6 1.3 1.4 2.6 0.5 0 2.3 1.4 0.6 3.6-2.2 2.5 1.2 2.7 0.1 -0.3 1.5 -1.6 0 -2.6 1.1 -0.9 1.4 -3.5 2.7 -0.6 1.8 3 1.4 1.6 4 0 1.1 1.5 0.9 1.3 2 -3.2-0.8 2.6 2 -0.3 1.5 -2.5 2.1 1.5-0.5 2.5 1.3 -0.4 2.3 -2.3 2.5 -2.8 4.8 -1.4-0.3 0.8 1.4 -0.8 2.8 -1.2-0.1 -1.7 2.4 -5.3 3.7 -0.5 1.2 -5.9 1 -0.2 0.8 -1.8-1.6 -0.2 1.9 -3.4 1.4 -5.3 1.1 -0.6 1.4 0.9 1 -1.1 0.8 -1.2-2.6 0.7-1 -2.4 0.1 -1.5-0.6 -2 0.5 -1.8 1.6 -1.4-0.2 -0.4 2.1 -1.5 1 -1 2.8 2.4 2.9 1.9 3 2.4 1.6 2.2 2.8 1.3 4.3 0.4 3.5 -0.6-0.1 -0.1 2.6 -0.6 1.1 -6.1 3.4 -1.1 1.6 -4.5 2.7 0.2-2.9 0.7-0.8 -2.3-1.8 -2-0.2 0-1.5 -1.1 0.7 0-1.6 -1.7-1.8 -2.2-1.6 -2.4-0.1 0.2-2 -2.6 0.2 -0.1 3.3 -2.2 5.2 0.6 3.1 0.9-0.2 1.6 2.9 0.4 3 2.9 0.9 4.2 3.7 1.2 1.9 0 5.4 1.1 0.9 1.3 3.3 -2.6-0.4 -1.7-0.8 -4-2.9 0-1 -1.6-2 -1.7-6.9 -3-4 -2.3-1.9 1-4.2 -0.3-1.8 0.8-2.5 -0.5-4.5 -2.1-4.8 -0.2-4.8 -1 0.1 -1.1-2.3 -1 2.2 -2.4 1.1 -3.1 0.8 0.2-1.4 -1.4 1 1-4.4 -1.3-3.7 -1.7-1.5 1.4-0.2 -1.8-1.8 -1.7-0.6 -1.9-2.6 -0.1-1.5 -1.5-3.5 -1.5 0.9 -0.9-1.6 -0.1 2.6 -1 1.2 -0.7-0.6 -3.4 1.3 -3-0.2 -2.2 1.2 0.3 1.6 -1.9 2.2 -3 1.2 -3.1 3.5 -5 3.9 -0.1 1.1 -2.7 0.6 -0.9 1.7 -1.9 0.1 -0.6 1.8 0.8 4.9 -1.4 3.8 0 4.7 -1.3 0.1 -1.1 2.9 -2.2 1 -0.4 1.5 -1.5 0.8 -1.5-0.9 -1.8-2.9 0.1-1.3 -1.8-4.1 -1.4-1.9 -1.2-2.9 -1.1-4 -2.5-4.5 -2.2-10.8 0.5-2.1 -1.6-4.7 -0.8 3 -2.7 1.2 -1.5-0.3 -4.1-4 3.2-1.1 0.8-1.1 -2.2 0.6 -2.8-1.3 -0.7-1.1 -3-1.8 -0.4-1.7 -1.3-0.3 -0.8-2.1 -4.9 1.2 -3.1-0.5 -5.9 0.7 -2.1-0.5 -4.5-0.4 -4.7-1.1 -1-3.4 -1.8-0.8 -4 1.9 -3.3-0.5 -3.4-2.7 -3.4-1.5 -1.1-2.8 -2.2-3.5 -1.4 0.5 -1.4-0.8 -1.7 1.1 -1.3-0.2 0.2 2 2 4.9 3.3 2.7 0.2 2.1 2.1 3.9 -0.1-1.9 1.4-2.1 0.8 0.7 0.1 2.8 -0.8 1.9 1.7 1 2-0.5 3.5 0.2 1.4-0.6 1-1.5 4.6-4.5 -0.1 3.9 2.3 3.2 3.8 0.8 3.4 4.2 -3.7 5.2 -1-0.4 -1.1 2.8 0.3 1.7 -3.2 1.2 -1.1 1.8 -2.2 0.3 -1.1 2.3 -2.8 0.1 -4.1 1.5 -1.1 2.4 -1.7 0.9 -6.2 2 -1.9 1.6 -1.9 0 -1.6 1.1 -4.9 0.9 -1.7 1.5 -3.1 0.6 -1.2-0.6 -2.1-8 -0.1-3.1 -1.1-2 -1.5-1.3 -1.5-2.3 -1.3-3.1 -3.2-2.2 -1.4-2.3 -0.2-4.2 -2-3.4 -2.1-1.1 -1.1-3 -5.5-8.1 -1.5-0.4 1-4 -0.7 0.6 -1.4 4.6 -2.7-2.4 -1.9-4.3 -0.6 1 1.5 3.3 1.8 2 1.1 3.7 4.4 8.1 0.5 2.9 3.1 2.4 1.1 2.7 0.1 4.6 0.6 2.2 3 2.2 1 1.8 1.1 4.3 1.3 2.3 3.9 1.4 3.4 4 1.9 1.1 0.9 1.8 -2.2 1.8 1.5-0.1 3.4 3.2 1.5 0 2.5-1.1 2 0.2 2.4-1.2 4.1-0.2 3.4-0.8 1.9-1.2 1.3 0.4 -0.3 3.3 -0.9 3.4 -4.1 6.9 -0.9 2.2 -2.9 4.7 -5.4 5.6 -4.8 3 -2.4 2.2 -4.1 4.4 -1.6 2.5 -1.4 0.4 -1.9 1.9 -0.3 1.5 -1.7 3.5 -0.7 0.5 -1.2 3.4 0.2 1.2 1.8 2.2 -0.7 1.1 0.1 2.6 1.3 4.1 2.3 2.1 -0.6 1.9 0.5 3.7 0.2 5.4 0.5 0.7 -0.7 1.9 -2 2.8 -2.1 1.5 -2.6 0.8 -2.5 1.4 -2.6 3 -3.8 3 -0.7 1.7 0.8 1.1 1.6 6.3 -1.1 4.7 -5.1 2.1 -2.1 2.2 1 0.2 -0.3 3 -1.5 4.6 -2.7 2.3 -2.9 4.8 -3.9 4.1 -2.8 2.4 -4 2.2 -4.4 1.2 -3.5-0.5 -3.7 0.2 -1.3 1 -3.5 0.3 -2.5 0.9 -3.2-2.7 -1.7-3.3 1.1-0.6 -0.1-2.8 -1.5-2.2 -2-4.9 -1.3-2.3 -3.2-3.8 -1-3.2 -0.4-3.8 -0.9-2.4 -0.5-5.9 -2.4-3.7 -2.8-5.8 -1.9-2.7 -0.1-6.2 0.6-0.5 1.7-6.2 2.4-2.6 1-2 0.2-2.2 -2.4-5.6 1.1-1.9 -3-6.3 0.3-0.3 -1.8-4 -6.9-7.4 -1.3-3.3 1.3-1 0.9-3.9 -0.6-0.3 1.1-2.1 0.2-3.9 -2.4-2.2 -0.2-1.3 -3.9-0.2 -4 1 -1.4-1 -0.5-2.1 -1.5-1.8 -2-1 -3.8 0.1 -4.6 0.9 -8.7 3.6 -5.6-1.3 -4.3 0.4 -5.1 1.9 -2.3-0.6 -2.5-1.2 -3.1-2.9 -1.5-0.6 -6.5-5.4 -0.4-2.6 -1.1-2.2 -2.1-0.9 -0.9-1.9 -1.8-0.8 -0.1-2 -1 0.5 -2.5-1.7 -0.3-2.8 1.3 0 -2.3-3.6 1.8-3.4 0.2-2.2 1-2.7 0-2.8 -1.2-2.4 0.9-2.5 -1.9-2.5 -0.6 0.6 0.5-3 1.6-2 1.2-3.7 2.4-2.1 1.8-5 2.3-1.4 1.7-3.6 4.2-1.4 2.7-2 2.2-3.2 -0.5-1.9 0.2-2.1 1.5-3.6 1.8-1.9 4.7-2.4 1.6-2.5 1.1-3.2 1.7 0.1 1.4 1.5 4.5 0.1 3.3 0.5 4.4-2.5 1.3-0.1 3.4-1.9 3.7-0.3 3.3-0.9 2.7 0 1.9 0.7 2.9-1.3 4 0.7 2.5-0.5 2.4-1.1 1.4 0.5 0.6 1.5 2-0.5 -1.7 1.8 0.2 1.4 1.5 2 -2.9 3.2 0.2 1.2 5.9 3.1 2.8-0.2 5.3 1.6 0.8 2.3 1.8 1.2 3.4 0.5 4.4 2.4 2.2-0.6 1.2-1.8 -0.6-2.2 1.2-1.9 3.5-1.6 4 1 0.6 1.2 4.8 1.1 0.6 1 1.8-0.2 3.8 0.7 4.8 1.6 3.9-1.8 3.2 0 1.6 1.1 5-0.3 2.1-2.2 2.7-7.3 0.9-0.9 -0.6-3.2 0.8-4.3 -1.8 1.1 -2.2-0.7 -2.5 1.9 -2.5 0.5 -4-2.4 -2-0.2 -0.7 1.9 -1.9 0.3 -1.8-1.7 -4.2-1.5 -1.3-1.7 0.4-0.9 -2.6-1 2.3-0.4 -1.2-2.9 -1.6-0.5 0.2-1.7 1.6-1.4 2 0.3 4.4-0.4 -0.3-0.6 2.5-0.4 -2.2-0.9 0.7-0.7 5.4 0.4 2.9-2.1 3-0.9 3.8 0.2 3.6 0.9 1.3 1.4 5.2 1.1 2.9-0.6 2.3 0.5 3.2-1.6 1-1.8 -0.8-2.3 -4.4-2.7 -3.3-2.8 -5.7-2.9 2.8-0.8 0.8-2.2 1.5-0.3 -2-1.9 4.2-1.6 -0.2-0.6 -9.4 2.2 -2.7 1.6 0.5 1.6 1.5 1.4 2.8-0.3 -0.5 1.1 -2.3-0.1 -4.6 2.5 -1.3-0.6 0.3-1.9 -2.9-1 3.2-1.9 -1.3-0.8 -2 0.3 -1.9-0.8 2.2-1 -5 0.2 -1.6 2.4 -1.7 0.6 -0.1 2.9 -1.4 0.3 -1.1 1.6 -0.5 3.1 -1.5 0.6 -1.3 2.4 2.4 3.4 2 0.8 -0.8 0.8 -3.5 0 -2 1.2 -1.9 0 -2.8-1.2 -3.7 0.8 0.3 1.1 -1.5 0.6 -1.9-0.9 -0.1 1.5 1.9 2.4 -1.9 1.3 3.8 2 0.2 1.9 -1.3-1 -1.5 0.4 1.2 1.4 -2.1-0.3 0.8 1.7 -1.7 1.6 -1.4-0.7 -0.9-2.6 -1.2-1 1.9-1.5 3.1 1.2 0.6-0.7 -2-0.9 -3.7 0.2 -0.9-2 -1.3-1.1 -2.7-4.4 0.7-3.7 -7.4-5.4 -2.6-0.4 -2.4-2.5 -0.7-2.8 -1.5-0.9 -1 1.7 -0.9-0.9 0-2.3 -3.8 1.1 0.7 1.7 -0.4 2.5 3.1 2.1 1.4 3.1 3.2 2.5 2.2 0 0.2 1.7 5.4 2.6 1.4 1.8 -0.3 0.9 -1.4-1.5 -2.6-0.6 -1.1 2 1.6 1.5 0.2 1.3 -1.7 0.9 -1.4 2.5 -0.9 0 1.3-2.6 -1.4-4 -2.1-0.9 -0.5-1.4 -1.8-0.5 -1.1-1.3 -3-0.8 -5.4-4.9 -1.8-3.7 -3.6-1.4 -1.9 1.8 -2.5 0.8 -2.9 2 -2.9-1.2 -2.8-0.5 -2.8 2.3 0.5 3.2 -3.2 2.2 -2.9 0.7 -3.8 5.1 1.5 2.5 -2.4 1.9 -0.5 1.9 -1.4 0 -2.4 2.6 -6 0.1 -3.5 2.2 -1.2-0.5 -1.2-2.4 -1.1-0.8 -2.7 0.6 -3.2-0.1 0.5-1.3 -0.2-3.2 -1.6-0.9 2.3-7.6 -0.7-2.6 0.6-1.5 -1.6-2.4 1.1-1.2 3.2-1.4 1.2 0.6 4.5 0 3.1 0.6 2.6-0.4 3.5 0.7 2.4-0.8 1.2-7.5 -0.3-2 -1.8-0.7 -1.7-3.3 -6.3-2 -0.1-1.8 4.1-1.1 1.5 1.1 3.7-0.4 -1.4-3.7 2 1 2.7 0.4 1-1.5 3.9-2 0.9-2.7 6.3-2.3 -0.6-0.7 2-3.7 3.8-2.3 3.4-1 3.4 0.6 1.3-1.6 -0.9-1.8 -0.1-3.9 -1.3-0.7 0.1-3.9 1.2-2 2.6-0.5 2.8-2 -0.7 4.4 1.5 0.4 -3.5 4 -0.3 1.8 1.9 2.1 2.4 0.4 -0.3 1.5 1.4 0.2 3.2-2 3.2 1.2 0.6 1 6.3-1.5 1-1.1 4.9-1 1 1.5 2 0.2 1.6-2.1 3.4 0 -0.4-7.4 1.9-3 2.3-0.6 3 3 1.7-0.8 0.7-4.7 -2.1-0.1 -0.7-3.4 5.6-1.8 6.6 0.9 0.6-1.5 2.9-0.9 2.7 0.6 -1.1-1.4 -1.9 0 -1.5-2 -3.5 0.6 -11.9 2.9 -1.1-2.3 -3.2-0.9 0.5-4.2 -1.4-4.4 1.2-2.5 2.2-0.5 0.6-1.5 2-1.1 3.6-4 2-0.3 0.2-2.8 -2.1-1.2 -6.2-0.4 -2.2 2 -1.2 2.7 1.1 1.5 -2.1 2.7 -6 3 -2 1.5 -1.9 4.8 0.1 4.3 2 0.5 2.8 3.4 -2.1 1.4 0.2 1.3 -4.2 2.1 -0.7 6.1 -1.5 3.4 -3.5 0.3 -1.4 1.2 -0.1 1.7 -3.6-0.1 0.1-1.5 -1.2-1.9 1.1-1.3 -1.3-1.1 -3.2-6.3 -0.2-2.5 -1.7-2.1 -1.1 2.4 -1.4 0 -3.2 2.9 -3 1.1 -2.5-0.4 -2.3-1.6 -0.3-2 1.8-2.2 -2.5 1.6 -0.7-2.1 0.4-3.7 -0.7-2 5.7-0.2 -1.1-0.5 -3.7 0.4 -1.1-2.6 0.6-1.9 3.1-1.8 4 0 0.9-0.8 -3.5 0.3 0.7-1.2 3-0.5 0.8-2 3.6-0.4 0.8 1 2.2-0.3 0.5-1.3 -2.8 1.1 -0.9-1.2 2.6-2.8 2.7-1.4 1.8-2 0.5-2.1 2.1-2.7 0.3-1.9 2.5-2.2 3.7-0.6 -2.8-0.3 1.5-1.3 1.4 0.6 -1.2-2.4 2.7-1.3 0.7 1.6 1.1-3.5 2-0.9 5-4.6 7.5-1.3 -1.5-1.1 3.7-0.7 1.6 1.9 0.3-1.3 3.9-3.8 2.8 0.8 -2 3.7 4-4 0.2 2.5 2.7-2.1 0.2-1.3 2.2 0.6 -0.7 3.4 1.3-2.4 1.3-0.5 5.2 3 -2.9 0.9 -3.2-0.3 7.5 2.3 1.4-1.3 2.7 1 -1.6 1.3 3.7 0.9 6 0.5 5.2 2.5 1.9 1.6 7.1 3 1.1 2.4 -0.5 1.8 -1.8 1.8 -3.5 1.4 -2.4 0.4 -8.1-1.6 -5.6-1.7 -1.5-1.5 -2.9-0.3 8 6 -1 2.1 1.3 3.8 4.1 2.5 3 0.8 1.8-0.9 -0.4-1.3 -2.1-0.4 -1.8-2 1-1.5 7.9 2.7 1.9-0.9 -1.7-3.7 4.6-2.4 2.1-1.8 2.8 0.4 2.4 1.9 1.1-3.1 -1.8-2.4 0.9-5.4 -2.1-1.3 6.9 0.6 2.2 3 -3.2 0.4 -1.7 2 2.9 2.3 4.7-0.6 0.6-2.8 8.2-3.7 4.2-1.2 4-1.9 0.4 2.7 -1.9 0.8 3.7 0 4.1-1.8 3 0.4 5.3-2.2 0.2 2.8 2.2 0.1 0-1.4 2.9-1.4 -2.2-2.9 2.4-1.3 6.5 0.9 10.1 3.9 3.8 2.7 2.2-3.1 -1.7-0.1 -1.5-2.5 -3.3-0.9 1.3-5.4 -1.3-0.2 0.3-2.5 3.7-2.1 2.2-5.1 1.7-1.2 5.1-0.1 3.7 1.2 -0.6 3.2 -2.1 3.2 2 1.6 -0.3 4.4 0.6 6.9 2.4 1.4 -1.1 3.4 -4.4 5.2 -2.3 1.2 -2.4-1.6 -2.4 0.3 0.5 1 3.2 1.1 4.4 0.4 1.4-1.4 3.8-2.1 0.8-1.9 1.9-1.7 -1.1-3.1 0.6-1.6 5.2-1.1 2.1 2.4 -0.1 3.3 1.4 0.9 3.4 0 -3.7-0.7 1.2-2.5 -1-3.1 -4.6-1.6 -5.6 0.6 -1.2-2.9 2.2-4.3 -3.5-4.4 1.6-2.1 3.7-1.6 -0.6-3.4 1.7 0 1 2.7 -1.4 2.5 0.3 2.4 6.2 0.9 2.8 0.9 -1-1.4 -5.3-1.7 -0.8-1.6 6.1-0.3 -2.1-1.2 2.8-1.1 2.6 0.1 3.7 1.5 2.1 1.8 4.1 0 -1.8 2.5 -0.2 3.6 2.1-1.7 0.2 3.1 1.8-1.4 -1.6-2.8 1.1-2.5 -3.8-3.3 -3.8-1.3 -0.9-3.2 0.2-2.6 8.3-0.5 8.4-1.2 1.2 0.3 -3.3 1.8 3.6-0.6 0.2-1.4 -2.8-3 2.9 0.3 -4-1.5 2.4-0.2 2.8-2.5 7-2.6 9.4-1.5 -1.6-1.2 4.4-0.5 4.2 0.4 1.1 1.1 6.1-2 3.2 0.6 -2.8-2 5.6-0.2 0.4-2.7 6-3.8 2.4-0.6 5.7 2 -5.2 1.7 7.7 0.4 1.3 0.6 -2.8 2.5 3.4 0 1.1-1.2 8.5-0.1 6 2.7 1.3 4.6 -2.2 2.4 -8.6 3.8 -4.5 3.5 -2.6 0.3 -3 1.7 -1.4 2.5 2.2-1.6 3.5-0.2 5.9-1.6 2.8-1.3 -3.1 0 1.4-1.6 5.2 1.7 1.9-1.4 1.6 1.7 -0.7 1 6.1-1.3 8.6 0.6 0 1.9 3.6 1.4 9.5 0.1 1.3-1.3 -0.9-1.8 3-1.2 6 2.3 1.4-1.2 5.1 1.9 -0.8 1.6 1.8 1 -2.3 0.9 2.8 1.2 -1.4 1.2 -3.1-1.9 5.4 6.8 3.9 1.9 1.1-0.8 3.1-5.2 2.1 2.2 3.6 0.6 3.3-1.3 5.4 2.1 0.8-1.8 5.1 0.4 -2.2-3.4 1.2-1.8 4.1-0.5 -1-1.6 3.7 0.9 4.1 0.2 7.6 1.3 -5.8 1 6.7-0.3 -2.5 0.5 0.3 2.4 4.5-3.1 5.8 0.9 1 1.7 -2.3 0.3 2.8 1.4 4.3 1.2 2.5 2.3 9.4-1.4 6 0.3 3.6 1.3 1.9 2.4 -0.5 2.6 3 0.9 0.3 2.5 1.5 0.9 -0.1-2.3 2.3-1.3 5-0.4 1 0.6 6.6 0.5 2-1.2 1.9 2.3 2.8 1 0.8 1.4 3.9-1.3 -1.2-2.6 -1.1-0.2 0.9-2.4 9 1.1 5.6-0.1 3.3 1.3 5.3 1.3 2.8 1.8 0.4 0.1ZM640.8 138.4l-3.7 1.5 -0.8 1.2 -4.3 2 -2.1 3.2 1.7 2.3 0.2 3.2 4.6 5.8 0.3 0.9 3.2 2.5 -2.3 0.3 -0.9 3.6 -1 0.9 0.6 3.7 2.9 0.8 2.8 2.1 3 0.4 3.3-0.8 1.6 0.2 -0.2-6.6 -2-1.3 0.9-2.1 -1.7 0 -0.4-1.6 0.6-2.1 2.2 1.2 2.7-0.7 -1.7-2.1 -0.7-1.9 -2.5 0.4 -0.3 2.5 -1-1.9 0.3-3.2 -3.6-1.4 -1.3-3.5 -1.2-1.4 3.2 0.3 -1.4-1 1-1.9 5 0.1 -1.2-0.8 1-2.2 -0.6-2.6 -2.3 0.4 -2.5-1 -1.4 0.6ZM456.8 61.6l2 2.1 3.4 1.1 0 2.2 -2.4 2.5 -6 2.8 -3.3 0.6 -2.3 1.4 -4.3-0.7 -2.9-1.6 -3.9 0.4 2.8-2.5 -2.3-1.8 -4.3-0.3 5.9-0.8 -1.6-0.8 1.7-1 -2.9-0.6 -2.8 0.8 -0.6-1.7 2.3 0.1 -1.2-1.5 3.6 0 -1.9-1.2 1.9-0.4 2.8 1.8 0.8 3.5 2.2-3.5 2.1 1.2 0.6-1.4 3-0.4 2 0.9 3-1.1 1.4-1.4 1.2 1.3ZM259.5 38.5l4.1-0.7 1.1-2.5 -3.3-1.8 1.6-1.3 -0.8-3.1 1.6-2.7 3.5-0.5 3.1-1.6 3.5 0.5 3.1 4.7 -2.6 2.3 1 2.1 2.3-2.5 4.8 0.1 -0.1-1.2 4-0.7 4.5 1.3 1 2 1.8 0.3 -0.4 1.9 4.2 0 3.5 0.8 0.4 2.1 2 0 -1.4 3.1 3.7-1.8 4.4 1.9 -4.7 2 5.4-1.2 2.1 1.4 0.4 1.5 -3.6 0.7 3.2 0.6 1.5 1.5 -5-0.2 2.4 0.8 -0.8 2.3 5.1 1.3 -0.5 2.2 3.9-1 3.2 3.7 2.2 0.1 -1.8 1.9 4.8-0.9 1.8 1.7 -1.5 1.6 -2-0.4 1.6 1.7 -1.7 0 -0.2 1.8 -1.8 0.1 -0.8 3.1 -2.6-0.8 -2.3-3.2 -3.9-3.4 -1.1 2.4 -1.9 1.2 3.3 3.6 2 0.4 2.4 2 -0.2 1.9 1.3 0 0.5 3.3 -1.9-2.2 1.3 3.6 -1.3 1.3 -2.9-2 -7.4-2.6 8.1 6.5 -0.7 1.5 -7.9-2.3 -1.3-1.5 -4.7-1.3 -6.1-6.1 -4.1-1.7 0.8 1.1 -5.8 1.4 -3-0.6 -0.8-2.5 2.1-2.4 4.5 0.7 6-0.8 -2.5-3 6.2-5.2 -3-5.3 -3.1-1 -1.4-1.9 -4.6 1.3 0-1.5 2.2-1.5 -2-1.8 -3-0.8 -0.5-1.9 -1.5 0 -2.1-1.9 -0.8 1.2 1.6 1.6 -1.5 0.8 -5-1 -2.9 1.2 -11.6-1.5 -0.8-1.2 -3.6 0.7 -2.6-1.4 -1.7-2.7 6.3 0.4 -1.9-1.1 -3.3-0.4 -2.2-1.1 0-4.7 1.6-3.5 4.3-3.5 2.7-0.6 4.6 0.1 0.4 0.7 -3.1 2.3 -1.6 2.6 1.7 5.2 2.8 2.1 -4.3 1.8ZM307 -32.2l8.5 0.5 -5.7 1.9 3-0.1 6.9-1.6 3.5 0.6 1.6 1.7 4.4 0.7 0.6 1.2 -2.5 1.6 -6.7 2.1 -5.7 0.8 -4.7 2.3 7.2-1.5 2.7 0 -2 1.4 -8.7 3.9 -3.1 2 -2.6-0.9 1.1 1.8 -3.1 3 -5.8 0 0.3 1.6 -5.9 0.6 -3.9-0.7 6.6 2.9 -3.9-0.4 -7.4 0.3 2 0.8 4.5-0.4 5 1.7 -1.2 1.1 -4.1 0.1 3.2 1.2 -1.8 1.9 -6 0.4 -0.2 2.6 -1.7 1 -6.7 0.4 4.9 0.7 0.3 1.3 2.6-0.3 0 2.4 -6.6 2.3 -0.4-1.4 -2.8-0.6 -5.7 0.4 -3.5 0.8 -3.6-1.6 -0.7 1.2 -8-0.6 0.2-2 3.1-1.6 4.2-0.4 -3.4-3.2 3-1.1 4 2.6 5.1 0.3 -4.3-0.9 -0.7-2.2 2.6-1.6 -1.2-0.7 -3.3 1.4 0.8-1.6 -2.7 1.3 -1.8-0.3 2.1-3.6 4.4-0.8 5.4 0.8 2.3-0.8 -4.7-0.3 1.5-0.6 -4.2-3.5 -3.7-1.4 0.4-3.1 7.1 0.6 5.2 3.2 2.4 0.2 -5.4-3.7 8-1.6 1.2-0.8 7.7-1.5 -4.7-0.2 0.7-1.6 -7.5 3.3 -5.2 0.5 1.8-1.3 -5.1 1.4 -6.1 0 -1-0.7 3.8-2.1 -1.5-0.3 -4.3 2.4 -4.4-0.9 1.4-1.2 5.4-0.3 4.3-1.6 -6.5 1.3 -6.6 0.3 -0.9-0.9 4.1-2.6 -5 1.1 1.2-1.4 -5.1-0.1 3.3-1.7 5.4-1.2 9 0.1 -3.5-0.9 4.7-1.8 6.3 1.4 8.9 2.6 -7.2-2.9 -0.3-2.3 3.6 0.2 -1-1 6.8 0.4 -4-1.6 7.1 0.1 4.5 2.5 1.2-0.5 -4.3-2.7 7.5 0 2.7 0.6 1.7-0.6 3.9 0 4 0 1.4 0ZM238 34.6l3.8 2.6 -0.1 2.1 1.7 1 1.1 3.1 -2.5 1.8 6.5 0.8 -1.9 1.1 2.1 2 0.7 3 1.5-3.7 1.7-1.2 2.8 2.2 0.6 2.6 -1.4-0.1 0.4 2.5 2.6 2.7 2-1.5 2.9-6 1.8-1.5 -1.5-0.8 -0.1-3 3.3 0.1 5.2 0.9 -1.1 0.7 4 1.9 -1.8 1.1 1.9 1.1 -3.5 1 3.6 4.7 -0.5 1.8 -5.8 3.4 -2.8-2.9 2 3.2 -1.9 0.5 -3.1-1.8 -2.8 0.2 1.6 2.3 -3.5 3.1 -1.9 0 -4.9-2.7 -3.5-0.1 3.4 1.1 2.3 1.7 5.4 0.7 -3 4.6 -2 0.8 -3.8 0.1 -0.2 1.5 -4.4-0.3 3 1.5 -0.3 1.8 -4.2 0.6 1.2 0.7 -2.3 1.2 0.7 0.9 -2.9 0.9 0.7 0.8 -2.1 2 -2 5.6 0.2 4.3 1.2 0.8 2.8-0.2 2.3 6 -0.8 1.4 4.5-1.3 6 1.6 3.9 3.1 4.8 1.6 2.1 1.4 3.2-0.1 3.7 0.7 1 1.3 -0.5 1.7 0.7 2.1 -0.3 3.2 2 2.7 2.5 1.8 0.5 1.7 2.1 0.7 1-1.9 1.2 1.5 -0.2-1.9 1.4-1.9 -2.1-7 -1.2-2.3 4.9-2.1 3.5-3.4 0-5 -1.4-2.6 -3.8-2.7 2.1-2.8 1.2-2.7 -2.4-3.3 1.9-3.1 -1.2-0.9 -0.4-2.5 2-1 7.6 1.6 2.4-1.1 3.1 1.8 3.4 3.8 5.4 0.6 -0.9 4.5 1.1 2.5 -0.3 1.9 3.1 0.3 0.5 1.6 1.8 0.7 2.7-1.3 2.8-2.3 0.5-2.8 2-2.3 7.8 10.2 -1.6 1.6 3.1 1.8 -0.1 1.3 -1.9-0.1 1.8 1.3 -0.1 1.5 3.1 0.8 0.4 1.2 -1.2 1.6 2.4-1 2.1 0.7 0.6 1.2 2.3-0.2 1.5 1.2 -3.4 2 -3.3 0.8 -1.4 2.2 6-3.7 2.1 0.2 0.7 1.6 2.9 0.6 0.9 1.5 0.3 4 -3.6 2.5 -4 0.6 -4.6 3.8 -3.3 0.2 -4-0.4 -10.5 0.4 -1.2 0.8 -1.2 2.3 -1.9 0.3 -2.5 1.5 -2.7 3.6 -3.8 3.6 -4.7 2.1 -3 2.4 1.4 0.3 1.1-2 3.5-2.2 3.8-1.4 4.3-4.4 3.9-2 3.9-1.3 3.7 0 1.6 1 -0.2 1.8 -2.6 1.4 -3.2-0.1 2.6 1.3 2.2-0.1 -1.7 2.2 1.1 0.7 1 2.3 3.5 1.7 2.2 0.4 1.5-0.8 2.6 2 -7.6 2.7 -0.7-0.5 -2.4 2.6 -2.4 1.1 -1.1-0.9 0.1-1.9 1.2-1.3 3.7-1.9 -1.6-0.2 1.6-1.6 -4.3 2.1 -2.8 0.5 -0.8 1.4 -7.7 2.8 -2.4 3.4 -0.6 1.7 1.4 1.8 1.6 0.4 -4.4 1 -3.9 0.3 -3.6 2.2 0.8 0.9 -0.6 2 -1.8 2.4 -2-1.6 1.4 3.2 -2.7 4 0.9-2.2 -1.6-4 -0.5-0.1 -0.1 3.4 0.6 0.9 -0.4 3.2 1.1-0.1 0.3 2.4 -2.3 0.6 2.6 0.2 -1.1 1.8 -4.4 3.3 -0.5 1.1 -2.5 0.7 -1.1 1.6 -3.4 2.4 -1.8 1.7 -1.1 3.1 0.7 3.3 3.4 9.7 -0.9 3.6 -2.1 0.6 -0.7-2.1 -1-0.4 -1-2.7 -0.6 0.1 -1.5-3 0.5-3.1 -3.9-3.7 -3.5 1.3 -1.2-1.5 -1.9-0.7 -3.8 0.3 -3.1-0.3 -2.3 0.7 1.1 1.1 -1 0.6 1.9 1.2 -0.9 0.4 -1.5-1.1 -0.9 1 -1.5 0 -3.2-2.2 -1 0.9 -4.7-0.8 -2.3 0.8 -3 2.7 -3.2 1.7 -1.5 3.4 1.1 3.6 -1.4 4 -0.5 5.2 0.6 3 1.4 2.8 1.9 2.2 1.7 3.2 1.8 0.2 1.8 1.5 7.1-1.6 3.4-1.8 1.1-4.8 1.5-0.8 4.7-1 3.6 0.6 -0.1 1.6 -2.3 3.6 0.8 0.1 -1.2 3.8 -0.5-1.6 -0.9 1.3 0.7 0.7 -0.6 4.3 -1.6 2.1 2.1 0.5 1.4-0.6 3.5 0.4 1.6-0.6 4.2 0.5 1.4 1.7 1.7 0.7 -0.7 2.8 -0.7 6.6 -0.6 1 1.2 2.3 3.3 4.1 2.5 0.7 3.4-1.2 1.6-1.1 4.1 1 3.7 3.4 -0.5-1.6 3.6-2.4 0.5-3.3 1.7-1.4 1.2 1 1-1.6 2.1 0.1 2.8-1.7 1.6-1.5 1.6 1.1 -2.3 1.8 1 1.9 -1.4 2.6 1.2 2 1.1-0.1 0.6-1.6 -0.9-1.6 -0.2-2 4.4-1.3 -1.1-1.3 0.7-0.8 1.1 2 2.2 0.1 1.2 0.8 0.7 1.9 5.3-0.4 1.1 1 2.8 0.5 2.7-1.3 5.5-0.5 -2.9 0.5 1.7 2.1 2-0.3 2.2 1.5 -1.4 2.7 3.7-0.4 2.2 1.3 2 2.1 0.1 1.3 1.2 0.2 2.9 2.2 2.8 0.6 3.1-0.5 5.4 1.5 4.6 3.7 0.5 2.3 1.6 4 1.4 0.5 0.2 1.4 -2.6 2.7 -1.3 0.7 -2 3.7 0.2 0.5 2.9-1.8 1.4 3 3-0.8 0.3 0.5 3-3.2 2-0.4 6.5 2.4 1.8 1.9 -0.8 2.7 3.7-2.1 3.1 1.2 2.6 0.4 3.8-0.2 4.1 2.3 3.6 3.4 4.6 0.6 0.8 1.2 1.2 4.8 -0.1 1.9 -0.9 2.7 -3.4 4.3 -1.5 1 -3.6 5.7 -1.3-0.6 -1.1 2.7 0.6 6.4 -0.9 4.2 0.1 1.1 -1.6 2.7 0.1 1.8 -1.9 3.7 -1.1 1 -0.9 3.5 -1.6 0.6 -1 1.9 -5-0.1 -2.2 0.4 -2.3 2.2 -1.4 0 -2.5 1.3 -2.8 2.2 -1.8 2.4 -0.1 4.1 -0.7 4.2 -2.6 2.4 -1.5 3.2 -2.5-0.7 -0.8 2.6 -1.4 1 -0.4 2.4 -1.5 3 -2.1 2 -1 1.9 -3.1 1.7 -3.4 0 -2.9-1.5 -1.8 0.1 -2-2.5 0.7 3.2 2.7 1.5 0.1 3.1 1.6 0.9 0.1 1.3 -2.5 4 -1.7 1.1 -4.6 1.3 -4.9 0.5 -2.2-0.4 0.9 1.6 -0.9 5 -3.8 0.9 -3.8-0.9 0.2 3.6 2.6 1.4 0.9-0.9 0.3 2.3 -2.7-0.9 -1 0.7 1.9 0.7 -2.6 2.3 -0.3 2.9 -0.7 1.8 -1.6-0.2 -2 1 -1.8 2.5 0 1.3 2.2 2.3 2.2 0.3 0.5 3 -3.4 2.4 -1.8 2.3 -0.3 2.2 -3.2 1.9 -0.7 2.2 0.4 2 1.8 2.9 -2.3-0.4 -1.1 1 -3.3 1.1 -0.5 3.8 -3.3-0.6 -0.3-1.4 1.5-0.1 1-1.7 -3 1.8 -1.6 0 1-1.9 3.3-0.5 -3.2-0.3 -1.3 2 -2.5-1.6 -0.8-1.9 3.2 0 -2.9-1.7 0.8-1.3 -2.5-0.9 -0.8-1.4 2.1-2.6 0-5 -0.7-2.1 2.7 0 -2.9-1 1.4-1.9 -2.7-2 -1.5 0 2.1-1.5 -0.4-1 2.5-0.4 0.2 1.3 2.5-2.7 -0.5-1.3 2-1.9 -1.7-0.9 0.7-1.8 0.6-4.5 1 0.5 -0.7-2.6 -2.9 0.2 -0.7-2 0.9-3.4 1.2-2.8 -1.2-5 0.2-1.6 1-0.1 1.7-5 1.1-1.5 0.6-3 0.9-1.6 -0.2-1.7 0.9-2.2 -0.8-5 1.1-3.4 -0.6-2.2 1-1.6 1.5-6.1 -0.2-1.7 0.7-1.8 -0.3-1.5 0-4.7 0.6-0.6 0.7-4 -0.2-5.1 -0.5-3.8 -2.8-2.1 -0.5-1.1 -2.6-1.7 -3.8-1.5 -3.5-2.1 -2.3-2.3 -1.3-2.1 0.6-1 -2.9-5.2 -1.1-1.1 -3.9-8.6 -3-4.4 -2.9-1.6 0.7-0.9 -1.2-3 1.5-2.6 2.1-1.4 0.8-1.8 -1.5 0.3 -1.4-1.7 -0.3-2.8 0.9-0.6 1.2-2.4 0.1-2.2 3.3-1.1 -0.3-1.2 1.2-0.4 -0.1-1.5 2.7-1.6 1.6-2.9 -0.8-0.1 0-7.1 -2.9-4.3 0.8-0.9 -2.7-1.7 -1-0.1 -2.8 2.6 1.2 1.6 -2.3 0.8 -0.8-1.8 -1.6-0.7 -5.6-1.4 0.3-1.2 -2.9-1.7 -2.6-0.7 -0.4-3.3 -2.8-3 -3.2-2.9 -2.7-0.3 -4.8-1.8 -3.4-0.9 -5.8-5.2 -2.7-1 -1.6 1.3 -2.9 0.9 -3.4-0.9 -2.8-1.6 -2.6-0.6 -3.2-1.3 -2.8-2.1 -4.4-1.2 -1.3-1.4 -2.9-1.4 -2-3.1 1.3-3.2 -1.3-1.5 -0.4-1.8 -3.6-4.1 -2.4-1.8 -0.2-1.2 -3.2-1.6 0-2.2 -2.1-2.3 -1.5-0.7 -0.1-1.6 -1.7-0.3 -2.9-3.2 -2.6-5.4 0.2-1.2 -5.3-2.2 0.2 2.3 0.9 3.5 4.7 4.8 0.4 1.8 3.2 3.3 0.8 2.8 1.7 2.9 3.5 3.9 -1.4 1.7 -1.3-2.1 -4.7-3.6 0-1.9 -0.9-2.2 -2.1-2.2 -1.2 0.7 -2.4-1.5 -1.6-1.9 2.3-0.5 0.1-1.8 -2.3-2.3 -1.9-1.1 -1.1-3.2 -1.7-2.4 -2.2-5.3 -2.9-2.3 -3-1.2 -2.5-0.2 -0.4-1.9 -3.4-3.9 -0.1-2 -1.4-0.8 -0.3-2 -3.3-3.5 -0.5-3.1 -1.4-2.1 0.9-2.9 -1.3-4.8 1-3 0.7-8.5 -0.6-3 -1.6-4.7 2 0.7 3.4 0.1 0.5 3 0.9-2.5 -3-5.2 -1.5-0.1 -2.5-1.9 -0.8-1.8 -3.8-0.2 -0.2-1.8 -1.5 0.7 -1.8-1.1 -0.3-4.2 -0.8 1.9 -0.8-3.9 -2-3.1 1.5 0.9 -0.4-1.9 -2.4 2.5 -2.1-1.8 0.8-1.5 -1.1-1.1 2.4-4.1 -2.7 2.8 -1.4-1.6 -0.3-3.2 -3 1 1.1-1.7 -3-3.5 -1.5-0.5 -0.3-2.1 -3.1-2.7 -2.3-3.4 1.3 3.7 -2.3-0.4 -1-1.5 -2.1-1.1 2.6 2.7 -1.5 0.5 -2.7-1.4 -2.2-2 -4-1.9 0.8-1.9 -2 1.2 -7.6-1.6 -3.3 0.4 -4.2-2.7 -2.3-0.2 -0.3-1.8 -5.5 1.4 1.5 1 -0.5 1.6 -1.7 0.9 -1.6-0.6 -0.5 1.4 -2.8 0.8 -1 1.3 -2.2 0.3 1.3-1.7 -1.6-0.8 1.4-3.9 2.5-1.3 2.4 0.2 -1-1.3 -1.9 0 -2.7 1.3 -7.2 7.6 2.4 1.2 -2.6 2.9 -2.1 0.5 -4.1 2.8 -0.4 1.3 -4.9 2.2 0.3 1 -8.9 3.1 -1.6 1 -2.3-0.2 2.1-2.1 2.6-1.1 1.9 0 0.6-1.2 3.9-2.2 3.2-2.7 0.6-3.5 1.1-1.9 -2.4 1 -2.1-1.1 -0.1 1.9 -2.4-1.9 -1.9-0.6 -2.8 1.6 -1.9-2.5 0.6-1.3 -1.7-2.9 -0.4 1.3 -3.7 0.7 -4-3 1.5-1.5 3 1.3 0.9-0.7 -4.9-0.9 -2.8-2.9 5.8-7 2 1 3-2.1 2.8 0.1 1.4-1.4 -1.8-3.2 0.7-1.8 -4.5 2.5 -2.6-0.9 -3.2 0.5 -3.5-0.5 -2.2-2.6 2-0.7 -3.3-0.5 -1.9-1.1 7.3-3.4 4.8-1 0.1 2.5 5.2 0.1 -0.2-2.3 3.5 0.8 1-0.9 -3.1 0.1 -0.6-2 -3.9-0.2 -2-0.8 -1.1-1.9 -3.5-2.1 -3.9-1.5 1.6-2.6 5.3-0.2 3.2-2.2 0.6-1.9 2.5-2 2.9-0.7 4.7-2.9 3.6 0.2 4.3-2.8 6.3 3 2.7-0.6 5.5 2.6 5.5-0.5 4.3 1.5 5.2 0.3 1.8 0.7 5.5-0.5 5 2.3 6.2 0.6 2.9 1.8 3.9 1.3 2.4-0.1 0.5-1.9 5-1 -0.8 1.2 2.8-0.9 7.4-3.5 2.4 0.8 -3.7 1.8 -2.5 0.4 -4.2 3.2 4.4-2.6 2.2 0 5.3-2.3 0.3 0.9 3.6-2.7 1.5 0.1 1.5 2.5 3.4 1.9 0.5-2.4 2.1-1.4 0.9 2.1 -1 1.3 2.4 0.2 1.7-2.1 5.7 0.7 1.9 1.2 6.1 1.9 5.6 1 1.2-0.7 2.8 1.1 1.8 1.7 -2.2 0.6 -1.8 1.7 4.8 1 7.5-0.4 2.5-1 1.3 1.3 2.9 0.6 1.9 2 -1.7 0.4 2.2 1.6 1.5-0.6 -2.2-4 0.5-1.5 3.8-0.8 1.8-1.5 -8.2 1.1 1.1-1.5 6-1.5 2 2.2 3.5 2 2-0.4 2.1 1.5 3.2 0.5 3.1-0.7 3.9 0.6 1.7-0.5 2.7 1 0.7-1.1 -2.5-0.3 -1.5-2.2 3.8-0.4 1.5 1.9 2.1-0.9 -1.1 3.5 3.1 1.2 -1.1-2.3 5.6-4.3 -2.6-1.3 1.4-1.1 -0.6-1.6 -4.9-1.8 -1.4-2.5 1.9-1.1 -1.9-1.3 0.4-2.4 2.8-1.1 -1.2-0.5 3.5-2 0.7 1.1ZM240.2 17.2l-0.1 1.8 -3.1 0.3 -5.3-2.3 2.6-2.6 3.4-0.4 2.5 3.2ZM222.2 23.1l2.4 1.1 4.3-0.8 1.7 1.2 -0.8 1.5 -3.2 2.1 2.6 0 1 1.9 1.6-0.4 -0.7 2.1 0.5 2.5 -2.7 1 -2.4-0.7 0.7 1.7 -2.7 0.4 -3.9-4.1 -3.2-0.8 -2.7-2.5 2.2-1.4 1.6 1.6 3.5-1.1 -1-1.6 -2.8-0.9 1.5-2 2.5-0.8ZM264.1 66l0.9-0.8 7.1 3.6 1 2.2 2.4 0.3 1.4 1.4 -2 1.3 -3.7-1 -0.3-1 -3.1-0.6 -2.9 3.3 -2.4 0.8 -0.8-2.5 -3.9 0.5 2.6-2.4 -0.3-1.9 1.1-5.2 1.2-1 1.7 3ZM289.8 51.7l1.4 0.5 0.1 3.3 -1.8 1.2 -3.4 0.1 -0.8-2 1.5-2.6 3-0.5ZM279.1 24.7l3.4-0.1 3 0.9 2.6 2.2 -0.3 1.4 -4-0.4 -4.6 0.7 -1.9-2.4 -1.8-0.9 0-1.9 3.6 0.5ZM228.6 9l1 6 -0.9 1.6 -2.5 0.7 -4.6 0 -1.4-1.9 3.2-1.8 -8.2 0.8 1.6-2.1 1.9 0.8 -2.4-3 0.8-0.9 5.1 2.8 -2.4-3 3.3-0.9 1.4 1 1.3-1.4 2.8 1.3ZM212.7 -8l2.4 2.7 2.4-1.3 5.8 3.1 -0.4 1.7 1.6 2.7 -3.9-0.3 -1.4-1.8 -4.6-1 -4.4 0.6 -1.9-1.5 3.5 0 -1.1-2.9 -1.9 1.1 -2-1.4 0.5-1.8 5.4 0.1ZM244.8 -19.6l3.4 3.5 4.1 0.7 -0.1 1.4 2.8 1 -1.2-1.8 2.7 0.1 -0.7 1.8 2.6 1.2 -0.9 2 4.6-0.2 1 2.5 -4.8 1.9 -1.7 1.4 -1.3-1.8 -0.2 3 -1.6-0.6 -0.1 2.3 -3.5-2.5 1.5 2.7 -6.7-0.4 -3.8-2.3 -2.5-2.3 7.9-2.3 -4.1-0.6 -6.4 1 -1.5-1.4 3.1-0.9 -4.1-0.3 -2.1-2.7 5.9 0.6 -4.8-1.6 2.3-0.5 -1.6-2.1 6.1 0.9 -4.4-1.8 0.7-1.1 5.1-1.3 0.2-1 4.1 1.5ZM238.1 6.4l3.6 1.7 3.3-0.3 2.6 1.4 4.4 0.8 -0.3 0.6 -5.3 0.2 2.9 0.6 2.9 1.8 0.8 1.6 4.6-0.9 3.3 0.6 6-1.8 4.9-0.1 5.1 1.2 1.9 2.4 -2 0.8 2.6 0.8 -2.4 1.8 -4.2 0.6 -3.2-0.5 -15.2 0.4 0.2-1.6 -4.2 1.3 -5.8-1.3 -1.3-3.3 0.6-2.6 -2.5-2.9 -6 0.5 -4.5-2.8 0.3-1.3 2.6-0.6 4.3 0.9ZM232.8 -3.2l3.6 1.1 -0.5 2.1 -5.3 1.2 -3.5-3.8 0.1-2.3 4.5 0.7 1.1 1ZM193.2 -0.6l1.9 0.9 -3.1 0.7 1.9 1.8 -4.9 1.1 -3.3-1.1 -0.2-2.2 7.7-1.2ZM179 3.8l-2 1.5 0.2 2.9 -2.6 1.8 -2.4-0.9 0.6-1.9 -2.8 1.5 -1 2.3 -1-1.3 -1.1 2.8 -3.1-0.9 -3.8 0.4 0.1-2.6 2.1-0.2 7-5.1 9.8-0.3ZM199.2 11.4l0.7 1.4 4.6-1.5 2.5 1.8 -1.1 3.1 -3.5 1.5 -4.7-0.8 -8.1 3.2 -3.5 0.5 -3.8-1.5 4.3-1.7 2.9-0.1 2.1-1.3 -7.5 0.9 0.7-1.9 -1.5-0.1 -1.2 1.9 -3.6 0.7 -4.9-1.3 1-1.5 3-0.1 2.6-1.2 -5.3 0.5 1.9-1.5 -0.7-1.1 2.8-2.1 3.9-0.1 1 1.4 3.2 0 4.5 3.7 5.5 0.3 0.4-1.1 -2.4-0.9 1-0.9 -2.3-1.8 2.6-2.5 2.4 0.1 0.5 4ZM241.2 21.9l2.6 1.1 3.2-0.3 2 0.8 -4.9 6 -5.8-0.1 1.8 1.8 -1.3 2.1 -3.2 0 -1-4 -0.2-4.9 2.2 0.2 -0.8-1.7 5.4-1ZM229.3 45.3l3.2 1.5 1.7 2.9 -2 1.3 -3-0.3 -2.3-1.5 -3.1-0.3 -0.1-1.1 2.8-1 0.5-2 2.3 0.5ZM181.9 30.3l2.8-0.5 0.8-1.5 5.4 1.4 -1.7 1.9 2.1-0.1 2.6-1.6 -1.3-1.8 1.8 0.1 3.7 2.6 1.3 3.9 2.5-0.8 -1.1-1.3 -1.5-5 0.6-1.3 3 0.4 3.2 1.4 3.9 7.5 -0.5 2.3 1.7 1.8 2.6 0.6 5.7 3.1 0.1 1.6 -3.6-0.7 -1.1 1.5 -2-0.7 0.7 2.3 3.1-0.9 0.4 1.8 -2.9 1 -6.2-0.4 0.3-0.8 -3.5-0.6 -1.1-1.2 -2.1 2.2 -4.2 1.1 -6.6 1.1 -5 0.2 -1.6-3.4 -5.4-0.4 -2.5-0.8 -1.7-3.2 7.1-1.1 5.4 0.4 2.8-0.4 -5.9-1.9 -6.2 0.5 -4.4-0.2 -2.2-1.7 1.2-0.9 5.7-1.2 0.8-0.9 -5.9 0.8 -0.1-1.3 -3.1-0.2 -0.2-1.5 2-1.5 -0.7-0.8 3.4-2.6 7.3-2.4 1.3 0.5 -1 3.6ZM167.4 22.2l3.3-0.7 3.8 0.4 4.6 3 0.2 0.9 -9.7 4 -3.4 2.5 -1.3 3.6 -3.1 0.4 -3 1.7 -3.3-2.9 -5.1-1.6 2.4-3.2 0.4-2.5 2.9-3.8 -2.5-3.1 8.2-1.1 6.1 1.7 -0.5 0.7ZM345.9 121.9l-1.5 0.8 0.6 1.1 -2.5 3.5 -0.3 1.6 1.6-1.7 2 0.3 -1.6 2 2.4-0.1 -0.1 1 2.2-1.2 2.5 1.4 -1.6 1.3 0.2 1.3 2.8-0.8 -2.2 3 0.7 0.5 2.1-1.6 -0.9 1.6 1.4 0.4 -1.2 3.1 -1.4-0.1 0.1-1.5 -1.7 0.8 0.9-1.7 -0.9-1.7 -1.1 1.7 -2.1 1.7 -1.3 0.1 2.6-2.5 -2.8 0.2 0-1.1 -3 0.9 -3.8-0.4 -2.2 0.4 -0.4-1.5 2.6-1.9 -1.1-0.2 3.9-7.6 1.6-2.1 2-1.1 1.5 0.1ZM416.8 -32.2l11.1 0 -0.6 0 -16.2 0 13.9 0 5.2 0 1.8 0.8 5.4 0.7 2.8 1.3 -2.6 1.4 -3.9 0.7 -15.9 0.8 -0.6 1.4 5.5-0.6 7.4 0.3 2.4 2 3.3-2.1 4.9-0.3 0.3 3.1 -5.1 4.4 3.2-0.8 5.3-3.4 7.1 1.1 5.3-2.9 8.7 1 2.8 1.4 -5.7 2.9 -2.8 0.4 -0.1 1.4 -6.3 1.2 2.3 0.9 -2.6 1.5 -7.1-0.4 -1.9 2.9 2.3 0.8 0.6 3.3 -5.2 3.6 -2.2 4.6 2.4-0.7 3.9 1.2 -3.3 0.6 1.2 1.5 5.3 0.9 -0.5 2.5 -4.3-0.9 -2.5 0.3 -2.6 1.8 1.3 1.8 3.7 0.2 2 4.7 -1.2 1.3 -1.9-0.8 -1.4 1.3 1 1.9 1.8-1.4 2.1 2.8 -0.4 1.1 -4.9 0.9 -3.3-1 0.9 1.8 4.5 0.6 -0.4 1.9 -4.6 1.2 -2.3-0.4 -3.2-2.2 -1.8 1.3 -5.4 2.1 6-1.6 1.9 0.1 5.2 2.6 -0.7 4.2 -5-2 -1.5-2.8 -5.6 1.7 5.2-0.8 0.3 2.2 7.5 3.6 -1.5 1.3 2.1 0.1 0.6 4.8 -3.2 0.5 -3.6-1.1 -1.6-2.9 -3.7-1.8 0.4 2 -2.7 1.2 -4.4-0.3 0.4 1.8 -2.5 0.9 7.1 0.4 -3 1.3 5.7-1.1 5.2 1.1 3.8 0 -2 1.6 -7.1 3.7 -2.6 1.8 -11.4 2.7 -2.3 0 -2.5-1.5 0.5 2.1 -2.8 1.8 -2.6 4.2 -6.4 4.1 -4.5 0.6 2-2.8 -1.3 0.2 -2.4 3 -4.3 0.4 1.7 0.9 -1.9 1.3 -2.3-0.3 2.5 2.8 -1.7 1.2 0.7 2.2 -4.2 4.5 -1.9 8.2 -1.6 1.4 0.5 1.6 -2.7 0.9 -3.6-1.5 -1.8-1.7 0.5-2.4 -2.8 1.5 -3.7-0.2 -2-1.7 -1.7-4.1 -2.2-1 -0.2-1.6 -3-3.5 0.2-4.4 -1.4 1.8 -1.2-5.6 -2.4-0.6 0.8-3 -1.9 0.4 1.6-3.1 -2.4-1.4 0.3-1.4 3.1-1.5 4.1 0.5 0.6-0.8 -3.8-0.1 -3.9 1.3 1.7-3.1 4.3 0.7 1.1-1.3 -2.8 0.5 -3.3-0.3 1-1.5 3.9 0.3 1-1 1.5-4.8 1.2-1.4 -5.5-0.2 -4.8-1.9 -0.5-2 3.8 0.4 3.6 1.6 0.4-3.5 -4.5-0.3 0.7-1.6 -1.9-0.4 -3.5 1.1 -2.5-1 0.7-2.9 -0.7-1.8 2.4-2.2 -2.7-1.2 1.1-0.8 -2.2-1.6 0.4-1.8 -2.1-1.8 1.2-1.7 -6.5-4.7 0.3-1.8 -8-2.7 -5.7-1 -5.6 1.2 -4.5-0.1 1.1 1 -4.1-0.5 -3.5-2.1 3.3-1.4 -6.2-0.8 -1.1-2.1 5.2-0.1 1.1-0.9 6.1 0.4 -0.9-2.4 -7.3 1.3 -7.6-2.8 -2-1.3 1.1-2.1 9.5-2.2 4.5-1.6 3.9-0.1 1.5-1.3 2.4-5 -3.5 0.7 -3.5-0.6 1.3-2.6 5.8-3.1 4 0.8 0.2-2.1 4.3 0.5 0.6-3.7 3.7-1.6 8.5 3.1 -6.7-3.6 1.5-0.6 11.1-1.8 3.2 2 -0.1 2.6 1.6-1.3 0-3.1 5.9 2.9 3.8-0.1 -4-3.7 5.9 0.4 6.2 2.1 3.7 1.8 2.1-0.2 0.8-3.5 -3.6-2.4 1.3-0.4 10.1 0 -9.2-0.7 -3.9 0.2 8.2-1 5.3 0 2.6 0 5.8 0 0.8 0 -2.1 0 2.5 0 13.5 0 8.4 0ZM0 325.5l0 0.2 0-0.1 0-0.1Z"/><path class="j-dots" d="M186 2h6.1M234 2h6.1M258 2h24.1M306 2h132.1M450 2h0.1M546 2h0.1M564 2h0.1M165 8h12.1M219 8h0.1M237 8h0.1M249 8h30.1M315 8h120.1M687 8h0.1M783 8h24.1M180 14h6.1M198 14h6.1M216 14h0.1M228 14h0.1M246 14h0.1M264 14h12.1M342 14h102.1M666 14h6.1M756 14h54.1M882 14h18.1M189 20h0.1M255 20h0.1M273 20h0.1M345 20h96.1M657 20h6.1M741 20h66.1M156 26h18.1M222 26h6.1M240 26h6.1M258 26h0.1M270 26h12.1M348 26h90.1M654 26h0.1M696 26h0.1M726 26h66.1M804 26h24.1M846 26h0.1M894 26h0.1M153 32h12.1M177 32h30.1M225 32h12.1M255 32h0.1M267 32h24.1M351 32h78.1M651 32h0.1M693 32h6.1M717 32h0.1M729 32h126.1M891 32h6.1M909 32h0.1M0 38h6.1M66 38h0.1M174 38h30.1M234 38h6.1M258 38h0.1M270 38h30.1M360 38h66.1M438 38h0.1M654 38h0.1M690 38h6.1M708 38h150.1M870 38h48.1M51 44h48.1M135 44h0.1M147 44h6.1M177 44h42.1M237 44h6.1M279 44h30.1M351 44h0.1M363 44h72.1M561 44h18.1M687 44h252.1M969 44h6.1M0 50h0.1M42 50h150.1M204 50h0.1M216 50h0.1M228 50h0.1M240 50h12.1M264 50h6.1M294 50h12.1M354 50h72.1M540 50h0.1M552 50h48.1M648 50h0.1M660 50h0.1M672 50h12.1M696 50h12.1M720 50h276.1M3 56h6.1M45 56h228.1M303 56h18.1M351 56h54.1M543 56h66.1M639 56h60.1M711 56h288.1M0 62h24.1M42 62h0.1M54 62h204.1M294 62h30.1M354 62h42.1M438 62h0.1M450 62h6.1M540 62h54.1M606 62h0.1M618 62h378.1M15 68h0.1M39 68h228.1M285 68h30.1M357 68h30.1M435 68h24.1M537 68h18.1M573 68h18.1M603 68h0.1M615 68h372.1M24 74h0.1M54 74h192.1M264 74h0.1M306 74h0.1M318 74h0.1M360 74h24.1M534 74h18.1M564 74h432.1M45 80h192.1M279 80h18.1M315 80h0.1M363 80h18.1M519 80h24.1M561 80h420.1M42 86h30.1M84 86h0.1M96 86h138.1M288 86h18.1M372 86h6.1M516 86h30.1M564 86h366.1M954 86h18.1M51 92h18.1M117 92h114.1M285 92h18.1M321 92h0.1M519 92h30.1M567 92h324.1M927 92h0.1M945 92h6.1M66 98h0.1M126 98h114.1M288 98h36.1M486 98h0.1M534 98h18.1M570 98h318.1M936 98h12.1M57 104h0.1M129 104h126.1M279 104h0.1M291 104h36.1M489 104h0.1M525 104h0.1M537 104h6.1M561 104h318.1M933 104h18.1M144 110h126.1M282 110h54.1M480 110h0.1M492 110h0.1M552 110h324.1M936 110h12.1M966 110h0.1M141 116h132.1M285 116h54.1M477 116h18.1M519 116h378.1M939 116h0.1M150 122h192.1M474 122h0.1M498 122h0.1M510 122h378.1M936 122h0.1M159 128h150.1M321 128h0.1M345 128h0.1M507 128h378.1M897 128h0.1M162 134h138.1M312 134h6.1M342 134h6.1M492 134h396.1M159 140h156.1M501 140h96.1M609 140h24.1M651 140h228.1M156 146h168.1M498 146h78.1M594 146h0.1M606 146h24.1M648 146h228.1M894 146h0.1M159 152h144.1M477 152h30.1M531 152h6.1M549 152h24.1M615 152h12.1M645 152h216.1M891 152h6.1M156 158h138.1M480 158h24.1M540 158h6.1M558 158h42.1M618 158h18.1M654 158h204.1M159 164h132.1M477 164h18.1M525 164h0.1M561 164h0.1M573 164h60.1M651 164h180.1M849 164h0.1M891 164h0.1M162 170h126.1M480 170h12.1M540 170h0.1M564 170h0.1M576 170h60.1M654 170h180.1M852 170h6.1M888 170h0.1M165 176h120.1M501 176h24.1M603 176h228.1M855 176h0.1M879 176h6.1M174 182h102.1M480 182h48.1M600 182h234.1M870 182h6.1M177 188h96.1M477 188h60.1M561 188h6.1M597 188h240.1M180 194h0.1M192 194h54.1M264 194h6.1M474 194h156.1M642 194h192.1M183 200h0.1M195 200h30.1M273 200h0.1M465 200h126.1M603 200h30.1M645 200h186.1M198 206h30.1M276 206h0.1M462 206h132.1M606 206h36.1M660 206h168.1M195 212h0.1M207 212h18.1M459 212h138.1M609 212h48.1M693 212h132.1M837 212h0.1M210 218h18.1M270 218h0.1M282 218h0.1M456 218h144.1M612 218h48.1M696 218h42.1M756 218h54.1M69 224h0.1M213 224h18.1M249 224h6.1M297 224h6.1M459 224h144.1M615 224h42.1M705 224h30.1M765 224h24.1M807 224h0.1M222 230h30.1M456 230h150.1M618 230h30.1M708 230h18.1M768 230h24.1M243 236h24.1M459 236h150.1M621 236h18.1M711 236h6.1M777 236h24.1M837 236h0.1M258 242h6.1M456 242h156.1M624 242h0.1M708 242h12.1M774 242h0.1M786 242h12.1M267 248h0.1M297 248h0.1M309 248h0.1M459 248h156.1M639 248h0.1M711 248h6.1M789 248h12.1M270 254h0.1M282 254h0.1M294 254h36.1M468 254h168.1M714 254h0.1M774 254h0.1M792 254h0.1M828 254h0.1M285 260h48.1M471 260h162.1M723 260h0.1M777 260h0.1M288 266h66.1M480 266h0.1M516 266h114.1M768 266h0.1M780 266h6.1M822 266h6.1M285 272h72.1M531 272h96.1M777 272h6.1M813 272h12.1M282 278h78.1M528 278h90.1M780 278h6.1M804 278h18.1M834 278h0.1M279 284h78.1M369 284h6.1M531 284h84.1M783 284h6.1M807 284h12.1M837 284h0.1M867 284h0.1M276 290h114.1M534 290h72.1M786 290h6.1M834 290h6.1M870 290h30.1M924 290h0.1M279 296h120.1M537 296h72.1M795 296h0.1M885 296h30.1M282 302h120.1M540 302h66.1M810 302h6.1M828 302h0.1M846 302h0.1M864 302h0.1M894 302h0.1M906 302h0.1M285 308h114.1M543 308h66.1M915 308h0.1M288 314h102.1M540 314h72.1M636 314h0.1M864 314h12.1M894 314h0.1M291 320h96.1M537 320h72.1M633 320h6.1M849 320h24.1M897 320h0.1M300 326h90.1M534 326h72.1M624 326h12.1M846 326h36.1M894 326h6.1M309 332h78.1M537 332h60.1M627 332h6.1M843 332h60.1M306 338h78.1M540 338h54.1M624 338h6.1M828 338h84.1M309 344h72.1M543 344h54.1M621 344h6.1M819 344h96.1M306 350h60.1M546 350h48.1M624 350h6.1M816 350h102.1M309 356h54.1M543 356h48.1M819 356h102.1M306 362h54.1M552 362h36.1M822 362h102.1M303 368h54.1M549 368h30.1M825 368h96.1M306 374h48.1M552 374h24.1M822 374h24.1M876 374h42.1M303 380h30.1M345 380h0.1M825 380h0.1M885 380h30.1M981 380h0.1M300 386h42.1M894 386h18.1M297 392h36.1M897 392h0.1M987 392h6.1M300 398h24.1M912 398h0.1M990 398h0.1M303 404h12.1M909 404h0.1M981 404h0.1M300 410h18.1M972 410h0.1M297 416h12.1M969 416h0.1M294 422h18.1M297 428h12.1M294 434h12.1M297 440h6.1M300 446h12.1M396 446h0.1"/>
-          <path class="j-arc" pathLength="1" d="M723 242.8Q719.2 239.8 715.5 243.1"/><path class="j-arc" pathLength="1" d="M715.5 243.1Q486.1 74.4 256.6 155.7"/><path class="j-arc" pathLength="1" d="M256.6 155.7Q208.2 121.4 159.9 169.2"/><path class="j-arc" pathLength="1" d="M159.9 169.2Q229.0 104.3 298.1 156.1"/><path class="j-arc" pathLength="1" d="M298.1 156.1Q398.9 53.2 499.6 122"/><path class="j-arc" pathLength="1" d="M499.6 122Q503.1 121.8 506.5 131.6"/><path class="j-arc" pathLength="1" d="M506.5 131.6Q647.5 78.6 788.4 275.6"/><path class="j-arc" pathLength="1" d="M788.4 275.6Q752.0 225.8 715.5 243.1"/><path class="j-arc" pathLength="1" d="M715.5 243.1Q473.3 89.0 231.1 184.9"/><g class="j-pin" data-k="chennai" transform="translate(723 242.8) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Chennai</text></g><g class="j-pin" data-k="bengaluru" transform="translate(715.5 243.1) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Bengaluru</text></g><g class="j-pin" data-k="chicago" transform="translate(256.6 155.7) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Chicago</text></g><g class="j-pin" data-k="sf" transform="translate(159.9 169.2) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">San Francisco</text></g><g class="j-pin" data-k="hartford" transform="translate(298.1 156.1) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Hartford</text></g><g class="j-pin" data-k="london" transform="translate(499.6 122) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">London</text></g><g class="j-pin" data-k="paris" transform="translate(506.5 131.6) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Paris</text></g><g class="j-pin" data-k="singapore" transform="translate(788.4 275.6) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Singapore</text></g><g class="j-pin" data-k="dallas" transform="translate(231.1 184.9) scale(.62)"><circle class="halo" r="9"/><circle class="core" r="4"/><text class="city" y="-16">Dallas–Fort Worth</text></g><g class="j-ctry" transform="translate(231.1 184.9) scale(.62)"><text x="0" y="28" style="text-anchor:middle">United States</text></g><g class="j-ctry" transform="translate(499.6 122) scale(.62)"><text x="-8" y="-10" style="text-anchor:end">United Kingdom</text></g><g class="j-ctry" transform="translate(506.5 131.6) scale(.62)"><text x="12" y="18" style="text-anchor:start">France</text></g><g class="j-ctry" transform="translate(723 242.8) scale(.62)"><text x="-4" y="28" style="text-anchor:middle">India</text></g><g class="j-ctry" transform="translate(788.4 275.6) scale(.62)"><text x="12" y="28" style="text-anchor:end">Singapore</text></g><g class="j-plane"><path d="M11 0L3-2-2-10H-5L-2-2-7-1.500-9-4H-11L-10 0-11 4H-9L-7 1.500-2 2-5 10H-2L3 2Z"/></g>
-        </svg>
-        <span class="j-title">The journey</span>
-      </div>
-      <figcaption class="j-cap">
-        <div class="j-when">1999 – today<small>Chennai to Dallas</small></div>
-        <div><h3>Five countries lived in. More than forty visited.</h3><p>India, the United States, the United Kingdom, France and Singapore: the places that shaped how I think about security, risk and people.</p></div>
-        <button type="button" class="j-play">Play</button>
-      </figcaption>
-      <ol class="j-stops"><li><button type="button" class="j-stop" aria-label="Chennai, India, 1999 – 2005"><i></i><span>Chennai</span></button></li><li><button type="button" class="j-stop" aria-label="Bengaluru, India, 2005 – 2007"><i></i><span>Bengaluru</span></button></li><li><button type="button" class="j-stop" aria-label="Chicago, United States, 2007"><i></i><span>Chicago</span></button></li><li><button type="button" class="j-stop" aria-label="San Francisco, United States, 2007"><i></i><span>San Francisco</span></button></li><li><button type="button" class="j-stop" aria-label="Hartford, United States, 2007 – 2008"><i></i><span>Hartford</span></button></li><li><button type="button" class="j-stop" aria-label="London, United Kingdom, 2008 – 2011"><i></i><span>London</span></button></li><li><button type="button" class="j-stop" aria-label="Paris, France, 2008 – 2011"><i></i><span>Paris</span></button></li><li><button type="button" class="j-stop" aria-label="Singapore, Singapore, 2011 – 2013"><i></i><span>Singapore</span></button></li><li><button type="button" class="j-stop" aria-label="Bengaluru, India, 2013 – 2016"><i></i><span>Bengaluru</span></button></li><li><button type="button" class="j-stop" aria-label="Dallas–Fort Worth, United States, 2016 – Present"><i></i><span>Dallas–Fort Worth</span></button></li></ol>
-    </figure>
-    <ul class="records">
-      <li><span class="when">2021 – Present</span><div><h3>Cybersecurity &amp; AI Strategist (Senior Digital Solution Engineer, Security) · Microsoft</h3><p>Dallas, Texas. Advises enterprise customers and CISOs on security architecture, SOC modernization and threat protection, with a current focus on securing AI adoption and AI agents. Delivers workshops, demonstrations and architecture sessions, and works with partners to shape security service offerings.</p></div></li>
-      <li><span class="when">2019 – 2021</span><div><h3>Security Sales Director · HCL Technologies</h3><p>Frisco, Texas. Led cybersecurity engagements across healthcare and life sciences, from enterprise security, cloud and infrastructure outsourcing solutions to executive workshops and major RFPs.</p></div></li>
-      <li><span class="when">2016 – 2019</span><div><h3>Senior Director, Cybersecurity · NTT Data (formerly Dell Services)</h3><p>Plano, Texas. Architected enterprise security solutions for global customers in healthcare, banking, financial services, insurance and retail, covering SOC, SIEM, SOAR, endpoint, identity and GRC, and helped establish security operating models with global delivery teams.</p></div></li>
-      <li><span class="when">2014 – 2016</span><div><h3>Security Sales Architect · Dell</h3><p>Bengaluru, India. Designed cybersecurity solutions and provided security architecture and technical presales expertise for enterprise customers.</p></div></li>
-      <li><span class="when">2013 – 2014</span><div><h3>Senior Delivery Manager · Capgemini</h3><p>Bengaluru, India. Managed 40 engineers supporting Société Générale, with more than 1,500 network and security devices and 24/7 incident, request and change management across EMEA, New York, Asia-Pacific and the Gulf.</p></div></li>
-      <li><span class="when">2007 – 2013</span><div><h3>Network security delivery and architecture · Wipro</h3><p>United States, United Kingdom, Singapore and India. Led network and security teams of up to 20 engineers and oversaw service delivery for Pitney Bowes, Crédit Agricole and Motorola, including a network security architect assignment in London and Paris and a delivery management role in Singapore.</p></div></li>
-      <li><span class="when">2005 – 2007</span><div><h3>Senior Network Security Engineer · vMoksha Technologies</h3><p>Bengaluru, India. Oversaw a multinational client’s network spanning 60 countries.</p></div></li>
-      <li><span class="when">2003 – 2005</span><div><h3>Network Security Engineer · The Hindu</h3><p>Chennai, India. Administered firewalls, wide-area links and a head-office network of more than 2,000 nodes.</p></div></li>
-      <li><span class="when">1999 – 2003</span><div><h3>Bachelor of Engineering, Electronics and Communications</h3><p>University of Madras, India.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<section id="reach">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Industries and global reach</p>
-      <h2>Security leadership across sectors, regions and scale.</h2>
-      <p class="lead">Twenty-three years is the span. This is what it contains: the industries I have served, the scale I have operated at, and the regions I have delivered in.</p>
-    </div>
-    <dl class="nums">
-      <div><dt>23</dt><dd>years in enterprise security, since 2003</dd></div>
-      <div><dt>60</dt><dd>countries on one client network, overseen from Bengaluru</dd></div>
-      <div><dt>1,500+</dt><dd>network and security devices run around the clock for Société Générale</dd></div>
-      <div><dt>40</dt><dd>engineers led, supporting EMEA, New York, Asia-Pacific and the Gulf</dd></div>
-    </dl>
-    <div class="grid g3" style="margin-top:20px">
-      <article class="card"><span class="status">Banking and financial services</span><h3>Société Générale, Crédit Agricole</h3><p>Delivery and architecture for international banks, including a delivery management role in Singapore, an architecture assignment in London and Paris, and a captive centre in Bengaluru.</p></article>
-      <article class="card"><span class="status">Healthcare and life sciences</span><h3>Executive security engagements</h3><p>Led cybersecurity sales and executive CISO workshops across healthcare and life sciences, covering threat protection, identity, cloud and governance, risk and compliance.</p></article>
-      <article class="card"><span class="status">Insurance, retail and enterprise</span><h3>SOC, SIEM, SOAR and GRC programs</h3><p>Architected security operating models and RFP responses for global customers in insurance, retail and banking, including work with Pitney Bowes and Motorola.</p></article>
-      <article class="card"><span class="status">Technology and manufacturing</span><h3>Security and AI at enterprise scale</h3><p>Advise technology and industrial customers on SOC modernization, Zero Trust and the secure adoption of AI agents.</p></article>
-      <article class="card"><span class="status">Media and publishing</span><h3>Where it began</h3><p>Started in 2003 securing the network of a national newspaper publisher in Chennai.</p></article>
-      <article class="card"><span class="status">Regions</span><h3>India, USA, UK, France, Singapore</h3><p>Lived and worked in five countries, and served customers across EMEA, North America, Asia-Pacific and the Gulf.</p></article>
-    </div>
-  </div>
-</section>
-<section id="work" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Work with me</p>
-      <h2>Ways to engage.</h2>
-      <p class="lead">Independent perspective on securing and governing AI, drawn from two decades of running, designing and selling enterprise security.</p>
-    </div>
-    <div class="grid g3">
-      <article class="card"><span class="status">Advisory</span><h3>AI security and governance briefing</h3><p>A focused session for executives and security leaders on where AI agents create exposure, who owns the risk, and the first controls to put in place.</p></article>
-      <article class="card"><span class="status">Workshop</span><h3>Human-involved AI framework</h3><p>Apply the seven-pillar framework to your own agents and workflows, with the approval points and evidence each one needs.</p></article>
-      <article class="card"><span class="status">Speaking</span><h3>Keynotes, panels and training</h3><p>Conferences, chapters and academic programs. Topics include securing AI agents, human oversight in the SOC, and incident evidence.</p></article>
-    </div>
-    <div class="work-grid"><form id="cform" style="margin-top:32px;display:grid;gap:12px;max-width:640px" aria-label="Contact form">
+<section id="author" class="alt"><div class="wrap author">
+  <figure class="ph tall"><img src="summit-speaking.jpg" width="1000" height="667" loading="lazy" alt="Surya Radhakrishnan addressing the audience during his session"><figcaption>Official Cybersecurity Summit, Dallas, October 2026. Photograph courtesy of J.D. Miller, CyberRisk Alliance.</figcaption></figure>
+  <div><p class="eyebrow">About the author</p><h2 style="margin:12px 0 18px">Research shaped by 23 years of running security.</h2><p style="color:var(--muted)">Surya Radhakrishnan started out administering firewalls in 2003. He has since led security operations, designed them for global enterprises and advised the executives who depend on them. The questions on this site come from that work.</p>
+  <dl class="nums"><div><dt>23</dt><dd>years in enterprise security</dd></div><div><dt>5</dt><dd>countries lived and worked in</dd></div><div><dt>1,500+</dt><dd>devices run around the clock for one bank</dd></div></dl>
+  <p style="margin-top:28px"><a class="btn dark" href="about.html">Career, judging, awards and biography</a></p></div>
+</div></section>
+<section id="contact"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Contact</p><h2>Research, speaking and collaboration.</h2><p class="lead">For joint research, framework evaluations, speaking invitations, and editorial or review requests. You can also write to <a href="mailto:suryais@gmail.com">suryais@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a>.</p></div>
+  <div class="work-grid"><form id="cform" style="margin-top:32px;display:grid;gap:12px;max-width:640px" aria-label="Contact form">
       <label>Your name<input id="cf-name" required style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></label>
       <label>Organization<input id="cf-org" style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></label>
       <label>Interest
         <select id="cf-type" style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit">
-          <option>Advisory briefing</option><option>Workshop</option><option>Speaking invitation</option><option>Review or editorial request</option><option>Other</option>
+          <option>Research collaboration</option><option>Framework evaluation</option><option>Speaking invitation</option><option>Review or editorial request</option><option>Other</option>
         </select></label>
       <label>Message<textarea id="cf-msg" rows="5" required style="display:block;width:100%;padding:10px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit"></textarea></label>
       <div><button class="btn primary" type="submit">Prepare email</button></div>
       <p style="color:var(--muted);font-size:.9rem;margin:0">This opens your email app with the message ready to send to suryais@gmail.com.</p>
-    </form><figure class="ph"><img src="summit-panel-stage.jpg" width="1200" height="800" loading="lazy" alt="Surya Radhakrishnan standing on stage beside the Official Cybersecurity Summit podium"><figcaption>Available for keynotes, panels, workshops and executive briefings, in person in the United States and virtually anywhere. Photograph courtesy of J.D. Miller, CyberRisk Alliance.</figcaption></figure></div>
-  </div>
-</section>
-<section id="contact" class="contact">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2 style="margin-top:12px">Discuss a briefing, session or collaboration.</h2>
-    <p class="lead">For speaking invitations, executive briefings, editorial or review requests, please reach out directly.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:suryais@gmail.com?subject=Briefing%20request">Email</a>
-      <a class="btn outline" href="https://www.linkedin.com/in/surya-radhakrishnan-52a32330/" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
+    </form><figure class="ph"><img src="summit-panel-stage.jpg" width="1200" height="800" loading="lazy" alt="Surya Radhakrishnan standing on stage beside the Official Cybersecurity Summit podium"><figcaption>Available to speak in person in the United States and virtually anywhere. Photograph courtesy of J.D. Miller, CyberRisk Alliance.</figcaption></figure></div>
+</div></section>
 
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Surya Radhakrishnan</span>
-    <span>Views expressed are my own.</span>
-  </div>
-</footer>
-
+<footer><div class="wrap"><span>© 2026 Surya Radhakrishnan</span><span>Personal research. Views are my own, not those of my employer.</span></div></footer>
 <script>
 (function(){
   var btn=document.querySelector('.menu-btn'), list=document.getElementById('navlist');
   btn.addEventListener('click',function(){var o=list.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
   list.addEventListener('click',function(e){if(e.target.tagName==='A'){list.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
-  var links=[].slice.call(document.querySelectorAll('.nav a.link')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});map.about=map.reach=map.career;map.evidence=map.idea;
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}
-    });},{rootMargin:'-40% 0px -55% 0px'});
-    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
-  }
 })();
-(function(){
-  var S=[["chennai",723,242.8,"Chennai","India","1999 – 2005","Where it began","Bachelor of Engineering in Electronics and Communications, University of Madras. A first role in network security followed in 2003.",250],["bengaluru",715.5,243.1,"Bengaluru","India","2005 – 2007","A network across 60 countries","Senior network security engineer, overseeing a multinational client’s global network.",200],["chicago",256.6,155.7,"Chicago","United States","2007","The first assignment abroad","Network security consultant, and the start of a career across borders.",260],["sf",159.9,169.2,"San Francisco","United States","2007","West to the Bay Area","Network security consultant to a technology manufacturer.",260],["hartford",298.1,156.1,"Hartford","United States","2007 – 2008","Coast to coast","Network security consultant in Connecticut.",240],["london",499.6,122,"London","United Kingdom","2008 – 2011","Across the Atlantic","Network security architect, working between London and Paris.",170],["paris",506.5,131.6,"Paris","France","2008 – 2011","Two capitals, one role","The same architecture role, on the other side of the Channel.",170],["singapore",788.4,275.6,"Singapore","Singapore","2011 – 2013","Leading in Asia’s financial hub","Delivery manager for security and network teams at an investment bank.",250],["bengaluru",715.5,243.1,"Bengaluru","India","2013 – 2016","Return to India","Led a team of more than 40 supporting an international bank across four regions, then designed security solutions for enterprise customers.",220],["dallas",231.1,184.9,"Dallas–Fort Worth","United States","2016 – Present","Home base","Solution architecture, security leadership and, today, securing AI agents.",260]];
-  var J=document.getElementById('journey'),svg=J.querySelector('svg'),q=function(s){return [].slice.call(J.querySelectorAll(s));},
-      arcs=q('.j-arc'),pins=q('.j-pin'),ctry=q('.j-ctry'),stops=q('.j-stop'),plane=J.querySelector('.j-plane'),play=J.querySelector('.j-play'),
-      when=J.querySelector('.j-when'),h3=J.querySelector('.j-cap h3'),p=J.querySelector('.j-cap p'),intro=[when.innerHTML,h3.textContent,p.textContent],
-      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
-      cam={x:475,y:180,w:0},cur=-1,playing=false,visible=false,touched=false,token=0,clock=0,last=0,anim=null,wait=0;
-  function size(){var r=svg.getBoundingClientRect();return {w:r.width||1,a:(r.height/r.width)||.46};}
-  function full(){var s=size();return {x:s.a>.8?474:475,y:s.a>.8?200:180,w:730};}
-  function draw(){
-    var s=size(),h=cam.w*s.a,k=cam.w/s.w;
-    svg.setAttribute('viewBox',(cam.x-cam.w/2)+' '+(cam.y-h/2)+' '+cam.w+' '+h);
-    pins.concat(ctry).forEach(function(g){g.setAttribute('transform',g.getAttribute('transform').replace(/scale\([^)]*\)/,'scale('+k+')'));});
-    arcs.forEach(function(a){a.style.strokeWidth=2*k;});
-    return k;
-  }
-  function arcTo(i,f){arcs.forEach(function(a,n){var v=n<i-1?1:n===i-1?f:0;a.style.strokeDasharray=v+' 2';a.style.opacity=v?(n===i-1?1:.45):0;});}
-  function pin(i){pins.forEach(function(g){var k=g.getAttribute('data-k'),seen=S.slice(0,i+1).some(function(s){return s[0]===k;});g.style.opacity=seen?1:0;g.classList.toggle('now',i<S.length&&i>=0&&S[i][0]===k);});}
-  function caption(i){
-    if(i<0){when.innerHTML=intro[0];h3.textContent=intro[1];p.textContent=intro[2];}
-    else{var s=S[i];when.textContent=s[5];var m=document.createElement('small');m.textContent=s[3]===s[4]?s[3]:s[3]+', '+s[4];when.appendChild(m);h3.textContent=s[6];p.textContent=s[7];}
-    stops.forEach(function(b,n){b.classList.toggle('past',i<0||n<i);if(n===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  }
-  function label(){play.textContent=playing?'Pause':(cur<0||cur>=S.length-1&&!anim?(touched?'Replay':'Play'):'Resume');}
-  function overview(){
-    J.classList.remove('j-run');plane.classList.remove('fly');cur=-1;caption(-1);
-    arcs.forEach(function(a){a.style.strokeDasharray='';a.style.opacity=1;});
-    pins.forEach(function(g){g.style.opacity=1;g.classList.remove('now');});
-  }
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-  function go(i,fly){
-    var s=S[i],from={x:cam.x,y:cam.y,w:cam.w},narrow=size().w<600,to={x:s[1],y:s[2],w:s[8]*(narrow?.62:1)};
-    J.classList.add('j-run');
-    if(calm){cam=to;cur=i;caption(i);pin(i);arcTo(i,1);anim=null;draw();return;}
-    var d=Math.hypot(to.x-from.x,to.y-from.y),bump=Math.max(0,Math.min(730,d*1.45)-(from.w+to.w)/2);
-    if(fly){pins.forEach(function(g){g.classList.remove('now');});arcTo(i,0);plane.classList.add('fly');}else{arcTo(i,1);pin(i);caption(i);plane.classList.remove('fly');}
-    anim={t:0,d:fly?1500+Math.min(900,d*2.2):900,i:i,step:function(t){
-      var e=ease(t);cam={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,w:from.w+(to.w-from.w)*e+Math.sin(Math.PI*e)*bump};
-      var k=draw();
-      if(fly){arcTo(i,e);var a=arcs[i-1],L=a.getTotalLength(),A=a.getPointAtLength(L*e),b0=Math.max(0,e-.01),B=a.getPointAtLength(L*b0),C=a.getPointAtLength(L*Math.min(1,b0+.02));
-        plane.setAttribute('transform','translate('+A.x+' '+A.y+') rotate('+Math.atan2(C.y-B.y,C.x-B.x)*180/Math.PI+') scale('+k*1.5+')');}
-    },end:function(){plane.classList.remove('fly');pin(i);caption(i);arcTo(i,1);wait=2600;}};
-    cur=i;
-  }
-  function home(){
-    var from={x:cam.x,y:cam.y,w:cam.w},to=full();
-    if(calm){cam=to;overview();draw();return;}
-    overview();anim={t:0,d:1800,step:function(t){var e=ease(t);cam={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,w:from.w+(to.w-from.w)*e};draw();},end:function(){playing=false;label();}};
-  }
-  function tick(now){
-    var dt=Math.min(50,now-last);last=now;
-    if(visible||!playing){
-      if(anim){anim.t+=dt;var a=anim,t=Math.min(1,a.t/a.d);a.step(t);if(t===1){anim=null;a.end();label();}}
-      else if(playing){wait-=dt;if(wait<=0){if(cur>=S.length-1)home();else go(cur+1,cur>=0);}}
-    }
-    if(playing||anim)requestAnimationFrame(tick);else token=0;
-  }
-  function run(){if(!token){token=1;last=performance.now();requestAnimationFrame(tick);}}
-  play.addEventListener('click',function(){
-    touched=true;
-    if(calm){if(cur>=S.length-1)home();else go(cur+1);play.textContent=cur<0?'Start':'Next stop';return;}
-    playing=!playing;if(playing&&!anim){if(cur>=S.length-1)cur=-1;if(cur<0)wait=0;}
-    label();run();
-  });
-  stops.forEach(function(b,i){b.addEventListener('click',function(){touched=true;playing=false;anim=null;go(i,false);if(calm)play.textContent='Next stop';else{label();run();}});});
-  cam=full();draw();
-  if(calm)play.textContent='Start';
-  if('ResizeObserver' in window)new ResizeObserver(function(){if(cur<0&&!anim)cam=full();draw();}).observe(svg);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){
-    visible=es[es.length-1].isIntersecting;
-    if(visible&&!touched&&!calm){touched=true;playing=true;wait=900;label();run();}
-  },{threshold:.5}).observe(J.querySelector('.j-map'));
-})();
-</script>
-<script>
-document.getElementById('cform').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};var body='Name: '+g('cf-name')+'\nOrganization: '+g('cf-org')+'\n\n'+g('cf-msg');location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent(g('cf-type')+' - '+g('cf-name'))+'&body='+encodeURIComponent(body)});
-</script>
-<script>
+(function(){var h=location.hash,A={'#adoption':'contribute.html','#judging':'about.html','#awards':'about.html','#memberships':'about.html','#career':'about.html','#reach':'about.html','#about':'about.html','#journey':'about.html'};
+  if(A[h])location.replace(A[h]+location.search+h);if(h==='#work')location.hash='contact';})();
 (function(){
   var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
   var B={fw:'@misc{radhakrishnan2026securing,\n  author = {Radhakrishnan, Surya},\n  title = {{Securing AI Today: Human Involved}},\n  year = {2026},\n  month = dec,\n  note = {Version 1.0},\n  url = {https://suryaradha.github.io/framework.html}\n}',
@@ -957,11 +266,11 @@ document.getElementById('cform').addEventListener('submit',function(e){e.prevent
   [].forEach.call(document.querySelectorAll('[data-copy],[data-bib]'),function(b){b.addEventListener('click',function(){
     var c=b.getAttribute('data-copy');copy(c?$(c).textContent:B[b.getAttribute('data-bib')],$('cite-msg'),c?'Citation copied.':'BibTeX copied.');});});
   var od=function(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}};addEventListener('hashchange',od);od();
-  var w=new URLSearchParams(location.search).get('work');if(B[w])$('a-work').value=w;
-  function note(){var s=$('a-work');return 'Work: '+s.options[s.selectedIndex].text+'\nName: '+v('a-name')+'\nRole: '+v('a-role')+'\nOrganization: '+v('a-org')+'\nIndustry and country: '+v('a-ind')+'\nConnection to the author: '+v('a-rel')+'\n\nHow it was applied:\n'+v('a-how')+'\n\nWhat changed and how useful it was:\n'+v('a-use')+'\n\nPublication: '+v('a-pub')+'\nConfirmed: my own experience, nothing received in return, permitted to share, no confidential information.';}
-  $('aform').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent('Adoption note - '+v('a-org'))+'&body='+encodeURIComponent(note().replace(/\n/g,'\r\n'));});
-  $('a-copy').addEventListener('click',function(){if($('aform').reportValidity())copy(note(),$('a-msg'),'Note copied. Paste it into an email to suryais@gmail.com.');});
 })();
+
+document.getElementById('cform').addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};var body='Name: '+g('cf-name')+'\nOrganization: '+g('cf-org')+'\n\n'+g('cf-msg');location.href='mailto:suryais@gmail.com?subject='+encodeURIComponent(g('cf-type')+' - '+g('cf-name'))+'&body='+encodeURIComponent(body)});
+</script>
+<script>
 
 (function(){
   var I=document.getElementById('idea'),b=document.getElementById('idea-pause'),off=false,seen=true;
@@ -973,5 +282,6 @@ document.getElementById('cform').addEventListener('submit',function(e){e.prevent
   var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('wait');o.unobserve(e.target);}});},{threshold:.35});
   [].forEach.call(document.querySelectorAll('.pic'),function(p){p.classList.add('wait');o.observe(p);});
 })();
-</script></body>
+</script>
+</body>
 </html>
