@@ -1,0 +1,20 @@
+# Evidence 2: people and agents compared. Rules written before any result was seen (26 December 2026)
+Question: within the same public project and month, is a formal approval on record as often for changes opened by AI agents as for changes opened by people?
+Why: Evidence 1 had no comparison with people, so it could not say whether agents are handled differently.
+Known when writing this: the Evidence 1 results, including agent approval counts. Not known: any figure for people.
+Projects: the same 89 projects as Evidence 1 (a random sample, stratified by agent, 10+ stars). No project is added.
+Changes: pull requests created 1-30 November 2026 and merged.
+ Agent group: opened by any of the four agent accounts.
+ People group: opened by any account that is not a known automation account (list in run.py). Counted as people, though they may have used AI tools.
+Included: projects with at least 5 merged changes in EACH group. Projects below that are reported as a count.
+Main measure: for each project, agent approval share minus people approval share. Report the median difference, how many projects are higher for people, higher for agents or equal, and a 95% bootstrap interval of the mean difference (10,000 resamples of projects, seed 20261226). Exact sign test on the non-equal projects.
+Second measure: the same with "no review of any kind recorded".
+Checks: (a) minimum of 1 and of 10 changes per group; (b) only projects where at least one people change was approved, i.e. where approval is used at all.
+Any outcome is published, including no difference or agents approved MORE often.
+Limits known in advance: a person cannot formally approve their own change, but can approve an agent's change they asked for, which can push agents' figure up; size and risk of changes are not compared; an approval may come from a bot; "people" may use AI tools; public projects only.
+
+## Revision 1, still before any result was seen
+Every merged change in the 89 projects is listed, instead of only counted, so automation accounts are recognised by GitHub's own account type, not by a fixed list.
+ Automation (left out of the people group) = account type Bot, or a login ending in "bot" or containing -bot-, -ci, automation.
+ Extra check (c): people group limited to project insiders (owner, member, collaborator), because changes from outsiders may be reviewed more strictly.
+Projects with more than 1,000 merged changes are read in shorter date ranges so nothing is cut off.
