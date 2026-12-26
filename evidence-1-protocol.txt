@@ -1,0 +1,31 @@
+# Evidence 1: first look. Rules written before any result was seen
+Question: from the public record of a change made by an AI coding agent, can a named person be reached?
+Frame: public GitHub pull requests opened by an agent's own bot account, created 1-30 November 2026 and merged.
+Agents: four bot accounts that open pull requests under their own identity. Reported as Agents A-D.
+Sample: 25 per agent. Random one-hour windows (seed 20261226); one random item from the first results page of each window; repository has at least 10 stars, is not a fork, and is used once only.
+Links checked (yes/no), from the pull request, its commits and its reviews:
+ L1 started: a person is named as the one who asked for the work (explicit "requested by", assignee who is a person, or a person as co-author on a commit)
+   L1a explicit statement in the text; L1b only inferred from assignee or co-author
+ L2 approved: a person submitted a formal approval before the merge
+ L3 accepted: the account that merged it is a person's
+ L4 independent: the person who approved or merged is not the person in L1
+Bot = GitHub type Bot, login ending [bot], or a known agent login. An account of type User is counted as a person; this can be wrong.
+Privacy: only counts are kept in the results. No person or repository is named.
+Limits known in advance: small sample; four agents; public projects only; the public record can miss what a private system holds.
+Change made before any result was seen: windows are six hours, not one, because one-hour windows held too few eligible projects. Nothing else changed.
+Up to three projects are taken from each window (was one), for the same reason.
+
+## Revision 2, still before any result was seen
+Project pages, commits and individual reviews cannot be opened from this workspace. Only public search is available. So:
+ Part 1 (all merged changes, 1-30 Nov 2026, no star limit): counts of how many have a formal approval on record, no review at all, and nobody assigned.
+ Part 2 (random sample, 25 per agent, projects with 10+ stars, one per project): does the description name a person who asked for the work (explicit), or is a person assigned (inferred), or neither.
+Dropped, because they cannot be seen from search: L3 (who merged), L4 (independence), and co-authors on commits.
+Extra limits: an approval in search can come from a bot; an assignee is not proof that the person asked for the work.
+Agent D had too few eligible projects in 22 windows, so its sample continues over the whole month in random order until 25 or no more.
+
+## Revision 3, made AFTER seeing part of the sample
+Agent C named nobody in most descriptions. To be fair to it, the merged commit message (found through public commit search) is now also read for a person credited as author or co-author, for all four agents.
+Also settled after seeing part of the sample:
+ - The phrases that count as naming a person: "requested by @", "started by @", "created from a Slack conversation with @".
+ - A count of formal approvals within the same sample, so it can be compared with the count of all changes.
+Final sample: agents A, B and C 25 each, agent D 14, total 89.
