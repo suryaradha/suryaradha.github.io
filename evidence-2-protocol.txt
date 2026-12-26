@@ -18,3 +18,7 @@ Every merged change in the 89 projects is listed, instead of only counted, so au
  Automation (left out of the people group) = account type Bot, or a login ending in "bot" or containing -bot-, -ci, automation.
  Extra check (c): people group limited to project insiders (owner, member, collaborator), because changes from outsiders may be reviewed more strictly.
 Projects with more than 1,000 merged changes are read in shorter date ranges so nothing is cut off.
+
+## Revision 2, made AFTER publication (26 December 2026)
+Reason: the platform now lets its own AI reviewer give formal approvals (announced 1 September 2026, off by default). An approval may therefore not come from a person.
+Added check: among approved changes, how many were also reviewed by a known AI reviewer account? Search shows that the account reviewed the change, not that it approved it, so this is an upper limit. The main comparison is repeated after removing every such approval.
