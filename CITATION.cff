@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Cite the individual page when you use one study or article."
+title: "Accountable AI Agents: research, framework and data"
+type: dataset
+authors:
+  - family-names: Radhakrishnan
+    given-names: Surya
+    orcid: "https://orcid.org/0009-0002-6638-6869"
+url: "https://suryaradha.github.io/"
+repository-code: "https://github.com/suryaradha/suryaradha.github.io"
+date-released: "2026-12-30"
