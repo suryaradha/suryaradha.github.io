@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somebody Has to Be Awake: Building a 24x7 SOC | Surya Radhakrishnan</title>
+<meta name="description" content="How to build a 24x7 security operations center: service hours, shift math, tiers, tools, cross-border rules, change reviews, severity targets and who decides at 3 a.m."><link rel="canonical" href="https://suryaradha.github.io/soc.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Somebody Has to Be Awake"><meta property="og:description" content="How to build a 24x7 security operations center: service hours, shift math, tiers, tools, cross-border rules, change reviews, severity targets and who decides at 3 a.m."><meta property="og:url" content="https://suryaradha.github.io/soc.html"><meta property="og:image" content="https://suryaradha.github.io/soc/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation"><meta name="citation_author" content="Radhakrishnan, Surya"><meta name="citation_author_orcid" content="https://orcid.org/0009-0002-6638-6869"><meta name="citation_publication_date" content="2026/12/30"><meta name="citation_language" content="en"><meta name="citation_pdf_url" content="https://suryaradha.github.io/soc.pdf">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Somebody Has to Be Awake", "alternativeHeadline": "Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation", "description": "How to build a 24x7 security operations center: service hours, shift math, tiers, tools, cross-border rules, change reviews, severity targets and who decides at 3 a.m.", "author": {"@type": "Person", "name": "Surya Radhakrishnan", "@id": "https://orcid.org/0009-0002-6638-6869"}, "datePublished": "2026-12-30", "image": "https://suryaradha.github.io/soc/share.jpg", "url": "https://suryaradha.github.io/soc.html", "inLanguage": "en"}</script>
+<style>
+@font-face{font-family:Hedvig;src:url(fonts/hedvig.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* The page is one night shift: it opens at 11 p.m. and ends at sunrise. */
+:root{--lamp:#ffc069;--serif:Hedvig,Georgia,serif;--sans:Hanken,system-ui,sans-serif;--ink:#d3dbe9;--head:#f5f1e6;--quiet:#9dabc3;--line:rgba(185,203,240,.2);--card:rgba(150,180,240,.08);--mark:#ffc069}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:#070d1c;color:var(--ink);font:400 18.5px/1.68 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--head);line-height:1.13;letter-spacing:-.012em;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--mark);text-decoration-thickness:1.5px;text-underline-offset:4px}a:hover{color:var(--mark)}
+:focus-visible{outline:2px solid var(--mark);outline-offset:4px;border-radius:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:14px;top:14px;z-index:9;background:#ffc069;color:#1c1204;padding:10px 16px}
+.w{width:min(1180px,100% - 2*clamp(20px,4.5vw,56px));margin-inline:auto}
+#top>header{position:sticky;top:0;z-index:5;background:#070d1c;border-bottom:1px solid var(--line)}
+#top>header .w{display:flex;align-items:center;gap:22px;height:66px}.brand{font:400 1.18rem/1 var(--serif);color:#f5f1e6;text-decoration:none;margin-right:auto;white-space:nowrap}
+#top>header a.l{text-decoration:none;font-size:.96rem;color:#d3dbe9;padding:10px 0}
+#clock{font:600 .96rem/1 var(--sans);color:#ffc069;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.6em;text-align:right}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;background:#ffc069;width:100%;transform-origin:0 0;transform:scaleX(0)}
+.hero{position:relative;min-height:min(820px,calc(100svh - 66px));display:flex;align-items:center;overflow:hidden;background:#04091a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 45%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,26,.93) 0,rgba(4,9,26,.72) 34%,transparent 62%),linear-gradient(transparent 78%,#070d1c)}
+.hero .w{position:relative;z-index:1;padding-block:60px}.hero .in{max-width:620px}.hero h1{font-size:clamp(2.9rem,6.2vw,5.2rem);line-height:1}.hero .sub{font-size:1.28rem;line-height:1.42;color:#f5f1e6;margin:26px 0 22px;max-width:27em}.hero .by{color:#c0cbde;font-size:1rem;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{display:inline-block;padding:12px 24px;border:1px solid currentColor;border-radius:99px;font-weight:600;font-size:1rem;text-decoration:none}.btn.p{background:#ffc069;border-color:#ffc069;color:#211403}.btn.p:hover{background:#ffd292;color:#211403}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding:44px 0;border-bottom:1px solid var(--line)}.toc b{display:block;font:400 1.35rem/1.2 var(--serif);color:var(--head);margin-bottom:8px}.toc a{display:block;text-decoration:none;padding:5px 0;font-size:1rem}
+section{color:var(--ink);padding:clamp(56px,7vw,96px) 0}.open{padding-top:56px}
+.t{width:min(1080px,100% - 2*clamp(20px,4.5vw,56px));margin-inline:auto}
+.t>*{max-width:700px;margin-inline:auto}.t p{margin-block:0 1.15em;text-wrap:pretty}
+.t>h2{font-size:clamp(2rem,3.9vw,2.9rem);margin-block:2.1em .7em}.t>h2:first-child{margin-top:0}.t>h3{font-size:clamp(1.5rem,2.6vw,1.9rem);margin-block:1.9em .7em}
+.t ul,.t ol{padding-left:1.25em;margin-block:0 1.4em}.t li{margin-bottom:.72em;padding-left:.25em}.t li::marker{color:var(--mark);font-weight:600}
+.t strong{color:var(--head);font-weight:680}
+.open .t>p:first-child{font:400 clamp(1.45rem,2.7vw,1.95rem)/1.36 var(--serif);color:var(--head);max-width:760px}
+.act{max-width:none!important;padding-bottom:clamp(34px,5vw,60px)}.act h2{font-size:clamp(3rem,8vw,6rem);line-height:1}.act p:first-child{color:var(--mark);font-weight:600;margin:0 0 10px}.act p:last-child{font-size:1.3rem;line-height:1.45;margin:18px 0 0;max-width:30em}
+.act1{background:#0a1226}.act2{background:#10204a}.act3{background:#2b2452;--quiet:#b9b2d8;--line:rgba(215,205,255,.24)}
+.dawn{background:linear-gradient(#ffd9b0,#ffe9cf);--ink:#33283d;--head:#1d1530;--quiet:#66566c;--line:rgba(60,35,70,.25);--mark:#a4470f}
+.end{background:#fff8ee;--ink:#3a3142;--head:#1d1530;--quiet:#66566c;--line:rgba(60,35,70,.2);--mark:#a4470f;font-size:1rem}.end .t>h2{font-size:1.9rem}
+.short{max-width:none!important;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(24px,4vw,44px);margin-top:44px}.short h2{font-size:1.9rem;margin-bottom:22px}.short ul{columns:2;column-gap:52px;margin:0}.short li{break-inside:avoid}
+figure{max-width:none!important;margin:44px 0!important}figure img{display:block;width:100%;height:auto;border-radius:10px}figure.team,figure.part-2{max-width:880px!important;margin-inline:auto!important}figcaption{color:var(--quiet);font-size:.98rem;margin-top:12px;max-width:62ch}
+table{width:100%;max-width:940px!important;border-collapse:collapse;margin-block:34px 40px;font-size:1.02rem;line-height:1.48}th{text-align:left;color:var(--head);font-weight:680;padding:0 18px 12px 0;border-bottom:2px solid var(--mark);vertical-align:bottom}td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}.c2 td:first-child{width:46%}.c4 td:first-child,.c5 td:first-child{white-space:nowrap}
+.calc{max-width:880px!important;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,40px);margin-block:40px 48px!important}.calc h3{font-size:1.75rem}.calc>p{margin:6px 0 22px}.rows>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.st{display:flex;align-items:center;gap:6px;flex:none}.st button{width:46px;height:46px;border-radius:50%;border:1px solid var(--quiet);background:none;color:var(--head);font:500 1.4rem/1 var(--sans);cursor:pointer}.st button:hover{border-color:var(--lamp);color:var(--lamp)}.st output{width:2.1em;text-align:center;font:400 1.7rem/1 var(--serif);color:var(--head)}
+.ans{display:flex;flex-wrap:wrap;gap:6px 48px;align-items:baseline;border-top:1px solid var(--line);padding-top:22px}.ans p{margin:0}.ans b{font:400 3.6rem/1 var(--serif);color:var(--lamp);margin-right:6px}.ans p+p b{font-size:1.9rem;color:var(--head)}.calc .msg{margin:16px 0 0;min-height:1.7em;color:var(--head)}
+.last{font:400 clamp(2.2rem,5vw,3.7rem)/1.1 var(--serif);color:var(--head);max-width:900px!important;margin-top:60px!important}
+.cite{border-top:1px solid var(--line);padding-top:28px;margin-top:40px!important}
+footer{background:#070d1c;color:#a9b6cc;font-size:.94rem}footer .w{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;padding-block:26px}
+@media(max-width:860px){.toc{grid-template-columns:minmax(0,1fr)}.short ul{columns:1}.hero{align-items:flex-end;min-height:min(760px,calc(100svh - 66px))}.hero img{object-position:77% 0;height:62%}.hero::after{background:linear-gradient(transparent 18%,#070d1c 60%)}.hero .w{padding-block:250px 40px}#top>header a.l{display:none}#top>header a.l.k{display:block}}
+@media(max-width:520px){#top>header a.l.k{display:none}}
+@media(max-width:640px){body{font-size:17.5px}thead{display:none}table,tbody,tr,td{display:block;width:100%!important}tr{padding:16px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0;white-space:normal!important}td:first-child{font-size:1.1rem;padding-bottom:6px}td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--quiet)}.c2 td:not(:first-child)::before{content:none}figure.signals,figure.borders,figure.week,figure.stages{overflow-x:auto}figure.signals img,figure.borders img,figure.week img,figure.stages img{width:680px;max-width:none}figure figcaption{position:sticky;left:0;max-width:calc(100vw - 40px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{#top>header,.toc,.calc,.skip,.btns{display:none}}
+</style>
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="w"><a class="brand" href="./">Accountable AI Agents</a><a class="l" href="research.html">Research</a><a class="l" href="framework.html">Framework</a><a class="l k" href="publications.html">Publications</a><span id="clock" title="Your night shift: 11 p.m. to 7 a.m.">11:00 p.m.</span></div><div id="bar"></div></header>
+<main id="main">
+<div class="hero"><img src="soc/night-house.jpg" alt="A cut-open house at night. Every room is dark except one, where two people are working under a lamp."><div class="w"><div class="in"><h1>Somebody Has to Be Awake</h1><p class="sub">Building a 24x7 Security Operations Center (SOC), from the first hire to the next generation</p><p class="by">By Surya Radhakrishnan, 30 December 2026<br>The Human Shift, Part 1. Not peer-reviewed.</p><div class="btns"><a class="btn p" href="#start">Start the shift</a><a class="btn" href="soc.pdf">Download as PDF</a></div></div></div></div>
+<div class="w"><nav class="toc" aria-label="Contents"><div><b>The people</b><a href="#hours">Service hours</a><a href="#shifts">Shifts and head count</a><a href="#tiers">Tiers</a><a href="#learn">Learning the business</a></div><div><b>The machine</b><a href="#tools">Tools, in order</a><a href="#live">Live signals</a><a href="#law">Borders and the law</a></div><div><b>The test</b><a href="#grow">Growing to next-gen</a><a href="#outage">The day the network went down</a><a href="#kpi">Severity and KPIs</a><a href="#monday">If you start on Monday</a></div></nav></div>
+<section class="open" id="start"><div class="t"><p>The first security operations center (SOC) I built didn’t watch computers. It listened to vehicles out on the road, for a US public safety customer.</p>
+<p>Every vehicle had equipment and devices, and all of them sent signals. Those signals came into one center, where people watched them. Somebody out there was depending on somebody in here.</p>
+<p>I have worked in this field for 23 years, the first ten of them in SOC operations, and I have built four security operations centers from scratch. I was the owner, the technical architect and the manager. The teams were between 15 and 30 people. The customers were in public safety, in banking, and in a business with offices around the world.</p>
+<p>This paper is what I would want in my hands if I had to build the fifth one tomorrow.</p>
+<p>My earlier papers, on <a href="siem.html">SIEM and SOAR</a> and on <a href="xdr.html">XDR</a>, were about the tools that collect the clues and act on them. This one is about the people who are awake to read them.</p>
+<aside class="short"><h2>The short version</h2>
+<ul>
+<li>Start with the service hours. Two people on every shift, day and night, need 8 to 9 people on paper, and 10 to 11 in real life.</li>
+<li>Nights and weekends can have fewer people. They can’t have less authority, because that is when attackers prefer to strike.</li>
+<li>Learning the business takes longer than installing the tools. Plan for 8 to 26 weeks, depending on your size.</li>
+<li>If part of your SOC sits in another country, check the law before the first shift.</li>
+<li>One small change can stop a company. Review the change itself, not only the form.</li>
+<li>Give every incident two clocks: time to act, and time to resolution.</li>
+<li>Write down who decides, for every shift, before you need it.</li>
+</ul></aside>
+</div></section><section class="act1" id="act1"><div class="t"><header class="act"><p>Act one</p><h2>The people</h2><p>How many, when they work, and how they learn a house that isn’t theirs.</p></header>
+<h2 id="hours">Start with the service hours</h2>
+<p>“How many people do I need?” is usually the first question. I start with a different one: which hours do you have to cover? If somebody must have eyes on glass 24x7, that alone sets the smallest team you can have. Then look at what they will watch.</p>
+<table class="c2">
+<thead>
+<tr class="header">
+<th>What you count</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-l="What you count"><strong>Service hours:</strong> eyes on glass 24x7, or business hours with someone on call</td>
+<td data-l="What it changes">The smallest team you can have</td>
+</tr>
+<tr class="even">
+<td data-l="What you count"><strong>Users</strong> and how they sign in</td>
+<td data-l="What it changes">How many alerts arrive, and when in the day</td>
+</tr>
+<tr class="odd">
+<td data-l="What you count"><strong>Devices:</strong> laptops, servers, network, factory equipment</td>
+<td data-l="What it changes">How many alerts arrive, and how much there is to check in each one</td>
+</tr>
+<tr class="even">
+<td data-l="What you count"><strong>Platforms:</strong> cloud, email, SIEM, business systems</td>
+<td data-l="What it changes">The skills you need, and the engineers who keep the signals coming</td>
+</tr>
+<tr class="odd">
+<td data-l="What you count"><strong>Offices,</strong> time zones and languages</td>
+<td data-l="What it changes">The shape of the shifts, the languages, and the call list</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shifts">Fill the chair, day and night</h2>
+<p>Take shifts of eight hours. That is 3 a day, and 21 a week. With two people on each, you have 42 shifts to fill. One person works five a week, so you need 8.4 people.</p>
+<p>Eight people is the bare minimum, and it works only on paper. They cover 40 of the 42 shifts, and only if nobody takes a holiday, goes to training or stays in bed with the flu. Count those days too, and the half hour to hand over, and you need 10 to 11. <a href="https://www.mitre.org/sites/default/files/2022-04/11-strategies-of-a-world-class-cybersecurity-operations-center.pdf">MITRE’s guide</a> comes to about the same (page 89), and it also recommends at least two analysts at all times. And you don’t have a single specialist yet.</p>
+<p>That is the moment when the customer asks for changes. “From 7 in the morning to 11 at night, we need more people. From 11 to 7 we can run lean. Weekends too.” It is a fair request, because most of the work arrives when the business is awake.</p>
+<figure class="week"><img src="soc/week.jpg" width="1800" height="900" loading="lazy" alt="Seven small houses, one for each day, each with a day, an evening and a night floor. On weekdays, three people work from 7 a.m. to 11 p.m. On weekends there are two. Every night, two Tier 1 analysts run the room, with Tier 2 and Tier 3 on call."><figcaption>Figure 1. One example of that request: three people from 7 a.m. to 11 p.m. on weekdays, and two at night and on weekends.</figcaption></figure>
+<p>Now there are 52 shifts to fill. That is 10.4 people on paper, and about 13 in real life. Three people at every hour would need about 16. So running lean saves three people, and you can use them as engineers or in training.</p><div class="calc" id="calc"><h3>Try it with your own hours</h3><p>How many people do you want awake?</p>
+<div class="rows"><div><span id="l1">Weekdays, 7 a.m. to 11 p.m.</span><div class="st" role="group" aria-labelledby="l1"><button data-k="0" data-d="-1" aria-label="One fewer">−</button><output id="v0">3</output><button data-k="0" data-d="1" aria-label="One more">+</button></div></div>
+<div><span id="l2">Weekends, 7 a.m. to 11 p.m.</span><div class="st" role="group" aria-labelledby="l2"><button data-k="1" data-d="-1" aria-label="One fewer">−</button><output id="v1">2</output><button data-k="1" data-d="1" aria-label="One more">+</button></div></div>
+<div><span id="l3">Every night, 11 p.m. to 7 a.m.</span><div class="st" role="group" aria-labelledby="l3"><button data-k="2" data-d="-1" aria-label="One fewer">−</button><output id="v2">2</output><button data-k="2" data-d="1" aria-label="One more">+</button></div></div></div>
+<div class="ans" aria-live="polite"><p><b id="rl">13</b> people in real life</p><p><b id="pp">10.4</b> on paper, for <span id="sh">52</span> shifts a week</p></div><p class="msg" id="msg"></p></div>
+<h3>Then check it against the work</h3>
+<p>The shifts tell you how many people must be there. They don’t tell you if those people can handle the work. So count that too.</p>
+<ol type="1">
+<li><strong>Count the alerts that need a person.</strong> Not all alerts, only the ones somebody has to open. If you have no history, connect your main platforms and count for two weeks.</li>
+<li><strong>Multiply by the minutes each one takes.</strong> Do it for the day, the evening and the night. That is the work.</li>
+<li><strong>Divide by the useful minutes in a shift.</strong> I take six hours out of eight, because people also eat, talk and hand over. If the work needs more than two chairs, add them at the busy hours.</li>
+<li><strong>Add the people who are not on shifts:</strong> a manager, someone for the hard cases, and engineers. The more platforms you have, the more engineers you need.</li>
+</ol>
+<p>There are <a href="https://nhimg.org/soc-capacity-planning-guide">public guides</a> and calculators that go deeper, and I would use one to check the result. But a calculator only knows what you type into it. The counting is your job.</p>
+<p>Sometimes the answer is a partner. In the <a href="https://www.elastic.co/pdf/sans-soc-survey-2025.pdf">2025 SANS survey</a>, the most common SOC size was 2 to 10 people, and two chairs filled day and night already need about eleven. If you can’t support that, please don’t build a night shift. You will have one tired person sitting alone at 3 a.m.</p>
+<p>Whatever you choose, the decision stays in your own house. You can pay someone to watch. You can’t pay someone to be responsible for your business.</p>
+<h3>Lean at night doesn’t mean weak at night</h3>
+<p>Here I want to be careful. Your quiet hours are the attacker’s working hours.</p>
+<p>In the 661 cases that <a href="https://www.sophos.com/en-us/press/press-releases/sophos-active-adversary-report-2026-identity-attacks-dominate-as-threat-groups-proliferate">Sophos studied for its 2026 report</a>, 88 percent of ransomware was launched outside business hours. In a <a href="https://www.helpnetsecurity.com/2025/12/01/semperis-ransomware-risk-trends-report/">2025 survey by Semperis</a>, 78 percent of organizations said they cut their SOC by half or more on weekends and holidays. You can see the problem.</p>
+<p>I still believe nights and weekends can be lean. But only with these six rules.</p>
+<ol type="1">
+<li><strong>Never one person alone.</strong> Two people can check each other. One can go for coffee.</li>
+<li><strong>One of the two must be an experienced Tier 1.</strong> Don’t leave the night to the two newest people.</li>
+<li><strong>Give the night names to call.</strong> One from Tier 2 and one from Tier 3, who will pick up.</li>
+<li><strong>Decide by day what the night may do.</strong> Write down which accounts and machines they may shut off without asking anybody.</li>
+<li><strong>Hand over properly.</strong> Half an hour, face to face or on a call. What is open, what is strange, what we are waiting for.</li>
+<li><strong>Add people before the holidays, not after.</strong> Long weekends, big launches and company mergers need a stronger shift.</li>
+</ol>
+<p>And look after the night people. Move them between day and night, and tell them how the story ended.</p>
+<h2 id="tiers">Build the team in tiers</h2>
+<p>People think you build a security operations center by buying tools. You start with people.</p>
+<p>Tier 1 never leaves the room. Those are your eyes on glass, at every hour, so Tier 1 is always the largest group. From 11 at night to 7 in the morning, Tier 1 can run the room, with Tier 2 and Tier 3 on call. On call means they pick up within 15 minutes when it is serious, so that Tier 1 is never left alone with a problem that is too big.</p>
+<table class="c2">
+<thead>
+<tr class="header">
+<th>Who</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-l="Who"><strong>Tier 1:</strong> the most people</td>
+<td data-l="What they do">Watch the screens at all times, handle the known cases, and pass on the rest</td>
+</tr>
+<tr class="even">
+<td data-l="Who"><strong>Tier 2:</strong> fewer</td>
+<td data-l="What they do">Help Tier 1 troubleshoot, carry out difficult change requests, and take over escalated cases</td>
+</tr>
+<tr class="odd">
+<td data-l="Who"><strong>Tier 3:</strong> one or two experts</td>
+<td data-l="What they do">Advanced troubleshooting and strategic decisions</td>
+</tr>
+<tr class="even">
+<td data-l="Who"><strong>Team leader or SOC manager:</strong> one</td>
+<td data-l="What they do">Works closely with Tier 3, runs the team and the shifts, and speaks with the customer</td>
+</tr>
+</tbody>
+</table>
+<p>On paper this looks like a ladder. On a bad night it is a chain of help, and everybody must know who the next person is.</p>
+<figure class="team"><img src="soc/team.jpg" width="1800" height="1620" loading="lazy" alt="A miniature house at dusk, cut open. One Tier 3 expert on the top floor, four Tier 2 analysts below, nine Tier 1 analysts under them, and one engineer beside the servers. The manager stands on the street in front."><figcaption>Figure 2. The same example, floor by floor.</figcaption></figure>
+<p>Three things I would tell anyone who is hiring.</p>
+<p><strong>Hire for the customer, not only for the skill.</strong> When I built a SOC for an international bank, about 30 percent of the team had to speak the customer’s own language, and it wasn’t English. We looked for them across the world. A brilliant analyst who can’t be understood on a bad night is not much help.</p>
+<p><strong>Hire the lead and Tier 3 first.</strong> They will teach the others, and they will write the procedures. If they arrive last, the team learns habits you will have to undo.</p>
+<p><strong>Show people the way up.</strong> Tier 1 should know what it takes to become Tier 2. In the <a href="https://www.sans.org/research/security-operations-report">2026 SANS survey</a>, meaningful work and a career path came before pay as reasons to stay, for the third year in a row.</p>
+<p>Before the first shift, write four things: the <strong>procedures</strong>, the <strong>life of an incident</strong> with an owner at every step, the <strong>change rules</strong> (who can change what, who must say yes, and who may undo it), and the <strong>call list</strong>. Then ask the CEO or CIO to sign one page that says what the SOC is allowed to do. MITRE calls it a charter. I call it the page that saves you an argument at 3 a.m.</p>
+<h2 id="learn">Learn the stranger’s house</h2>
+<p>The team was hard. The shifts were hard. But the hardest part was learning.</p>
+<p>The whole network. Every security tool. Every device. The way that company did things. These were big enterprises, and my team and I had about six months.</p>
+<p>Think about being asked to guard a stranger’s house. You can stand at the door on the first day. But you don’t know which window never closes, or whose car belongs in the driveway. Until you learn that, everything looks suspicious, or nothing does.</p>
+<p>So we sat down with the people who knew: the customer’s Tier 3 engineers and their managers. They had been doing this for years. You ask, “What do you do when this happens?” And they tell you.</p>
+<p>Then comes the harder job. You can’t simply copy what they did. What works for a few experts who know everything has to work for a new team, on every shift, including the person who started last month. So we took it apart and built it again for the new SOC.</p>
+<h3>How long should it take?</h3>
+<p>Six months is right for a big enterprise. A smaller company has fewer sites, fewer systems and fewer people to learn from. I would plan about 8 weeks for a small one, 16 for a medium one, and 26 for a large one. The steps are always the same.</p>
+<ol type="1">
+<li><strong>Learn.</strong> Sit with the experts until you can name what the business can’t live without.</li>
+<li><strong>Connect.</strong> Bring in the first live signals, and know when they stop.</li>
+<li><strong>Write.</strong> Procedures that someone new can follow without help.</li>
+<li><strong>Watch.</strong> The old team decides, and the new team watches.</li>
+<li><strong>Change places.</strong> The new team decides, and the old team watches.</li>
+<li><strong>Run alone,</strong> with the old team on call, after you have practiced a bad night.</li>
+</ol>
+<p>But whatever your size, please don’t let anyone cut steps 4 and 5. On paper it looks like you are paying two teams for one job. That is the time when the new team learns what nobody wrote down.</p>
+</div></section><section class="act2" id="act2"><div class="t"><header class="act"><p>Act two</p><h2>The machine</h2><p>What to buy, how the signals arrive, and what happens when they cross a border.</p></header>
+<h2 id="tools">Buy the tools after the people, and in order</h2>
+<p>Yes, there were TV screens on the wall. But a screen only shows you that something happened. It doesn’t tell you what it means.</p>
+<p>So before you talk to a single seller, do two things. List every security tool you already own, and who looks at it today. Then write ten questions your SOC must be able to answer. “Who signed in to this server last night?” is a good one. These ten questions will choose your tools better than any brochure.</p>
+<p>Then buy in this order.</p>
+<ol type="1">
+<li><strong>A case system,</strong> so every incident has one owner and one story.</li>
+<li><strong>Health monitoring,</strong> so you know in the first hour if an outage is a failure or an attack.</li>
+<li><strong>Protection on devices and sign-ins,</strong> the places attackers use most.</li>
+<li><strong>SIEM</strong> (security information and event management), when there is something worth bringing together and people to read it.</li>
+<li><strong>SOAR</strong> (security orchestration, automation and response), to automate the steps your people already do well by hand. <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance">Guidance led by Australia’s cyber agency</a> also says to get the SIEM working well first, because a badly tuned automatic response can stop your own services.</li>
+<li><strong>AI agents,</strong> only when the steps, the records and the approvals are in place.</li>
+</ol>
+<p>Let your own analysts test two or three suppliers for a few weeks, with your real data and your ten questions. Look at how well each one works with what you already own, what it costs in a bad month, and how you can leave. Everybody asks how to start. Few ask how to leave, and that is where the bill hides.</p>
+<h2 id="live">Bring the live signals in</h2>
+<p>You don’t have to throw away what you own. Most of a SOC’s signals come from tools the company bought years ago. The work is to connect them, and to make sure they are still speaking tomorrow.</p>
+<figure class="signals"><img src="soc/signals.jpg" width="1800" height="1080" loading="lazy" alt="A model railway. Six colored lines, from sign-ins to business systems, pass three gates called Collect, Check and SIEM, and end at a person who decides. A side track leads to a long-term store. A dotted line goes back."><figcaption>Figure 3. How the tools you already own feed the SOC. A copy of every signal goes to the long-term store.</figcaption></figure>
+<p>Connect a few sources at a time, the most important first. For every source, ask the same five questions. If you can’t answer all five, it isn’t connected yet.</p>
+<ol type="1">
+<li><strong>Who owns it?</strong> A name, not a department.</li>
+<li><strong>How does it reach us?</strong> And what happens if that line breaks?</li>
+<li><strong>Is the clock right?</strong> If two systems disagree on the time, you can’t tell the story in order.</li>
+<li><strong>Will we know when it goes quiet?</strong> A silent source looks exactly like a peaceful night.</li>
+<li><strong>Have we seen it work?</strong> Do something harmless, such as a wrong password. Then count the minutes until an analyst sees it on the screen.</li>
+</ol>
+<h2 id="law">When your SOC crosses a border</h2>
+<p>I have built a security operations center in one country for a customer in another. So I understand why companies do it. You find good people, you share the cost, and somebody is awake while the others sleep.</p>
+<p>But an alert can carry a name, an email address, sometimes a health or a bank detail. When your night shift sits in another country, four things can cross the border: the <strong>record</strong> that is copied, the <strong>screen</strong> that someone abroad looks at, the <strong>person</strong> who does the work, and the <strong>command</strong> that shuts off a system at home.</p>
+<p>Most companies think about the first and forget the second. In Europe, letting a separate company abroad look at personal data on a screen can count as a transfer, even if nothing is copied. That includes a sister company in your own group (<a href="https://edpb.europa.eu/system/files/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf">European Data Protection Board</a>). In China, <a href="https://china.trw.co/practices/data-ai/cross-border-data-transfer/">a look from abroad counts as an export too</a>.</p>
+<figure class="borders"><img src="soc/borders.jpg" width="1800" height="1245" loading="lazy" alt="A raised world map with locks on the United States, the European Union, China, India and Japan. Envelopes with hidden names travel to two people in one SOC. China has its own team."><figcaption>Figure 4. A careful starting design. The map is simplified and takes no position on borders. The law in each country has the last word.</figcaption></figure>
+<h3>What each region asks of you</h3>
+<p>This is a map for your first meeting with a lawyer, not legal advice. I checked it on December 27, 2026, and these rules move quickly.</p>
+<ul>
+<li><strong>United States.</strong> No single national law keeps all data at home. But a <a href="https://www.privacylawnetwork.com/news/doj-bulk-sensitive-data-rule.html">Justice Department rule</a> limits access to large sets of Americans’ sensitive data by people tied to China, Cuba, Iran, North Korea, Russia and Venezuela, jobs and supplier contracts included. It asks for a yearly independent audit and records kept for 10 years. Defense and government work has stricter rules. <em>Clock:</em> public companies have <a href="https://www.sec.gov/newsroom/press-releases/2023-139">four business days</a> after deciding an incident is material.</li>
+<li><strong>European Union.</strong> Every transfer of personal data outside the area needs a legal basis. Banks and insurers need contracts that <a href="https://streamlex.eu/articles/dora-en-art-30/">name the countries</a> where work is done and data is kept. <em>Clock:</em> important sectors warn in 24 hours and report in 72. Banks and insurers have <a href="https://ceoeconomy.com/article/nis2-dora-requirements-companies-eu">4 hours</a> after calling it major, and at most 24 hours after knowing. For personal data it is 72 hours.</li>
+<li><strong>China.</strong> Critical infrastructure operators must keep personal and important data in China. Others need <a href="https://china.trw.co/practices/data-ai/cross-border-data-transfer/">an approval, a contract or a certificate</a> above certain numbers of people. Giving records stored there to a foreign court or police needs Chinese approval first. <em>Clock:</em> for serious incidents, <a href="https://www.lw.com/en/insights/china-cac-announces-new-cybersecurity-incident-reporting-measures">1 hour</a> for critical infrastructure and 4 hours for most others.</li>
+<li><strong>India.</strong> System records must be kept for 180 days, with <a href="https://www.azbpartners.com/bank/cert-in-directions/">a copy in India</a>. Lawyers don’t all read this the same way, so keep the copy. <em>Clock:</em> 6 hours after noticing.</li>
+</ul>
+<p><a href="https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/the-transfer-limitation-obligation---ch-19-(270717).pdf">Singapore</a> and <a href="https://chambers.com/practice-guides/guides/data-protection-privacy-2026/japan/law-and-practice">Japan</a> also set conditions before personal data may leave. Ask your lawyer about both, and about their reporting clocks.</p>
+<p>One attack on one company can start all of these clocks on the same night. The first can end after one hour, while your legal team is asleep in another country.</p>
+<p>For most large companies I would keep the records at home, let alerts travel with the names hidden, and give China its own team and its own store. Before the first shift abroad, settle who may open a real name, who may shut something off, who reports in each country, and where your AI agent sends what it reads. Then practice the audit: pick one case, and show who looked at it, from which country, and with whose permission.</p>
+</div></section><section class="act3" id="act3"><div class="t"><header class="act"><p>Act three</p><h2>The test</h2><p>The center grows, the network goes down, and somebody has to decide.</p></header>
+<h2 id="grow">Let it grow: from your building, to the cloud, to the next-gen SOC</h2>
+<p><strong>Stage 1: in your own building.</strong> The records stay inside your walls, and for some organizations that still matters. But your engineers spend their days feeding the machine, and when an attack makes everything louder, the machine is slowest.</p>
+<p><strong>Stage 2: in the cloud.</strong> Somebody else looks after the servers, and your engineers can finally work on finding attackers. Now you pay for what you send, so watch the bill every week. And your night shift depends on an internet line, so have a second one. During the move your shifts watch two systems, so plan extra people.</p>
+<p><strong>Stage 3: the next-gen SOC.</strong> Now the machine does more than collect. It gathers the facts, suggests an answer, and sometimes acts. Tier 1 changes the most. The job moves from sorting alerts to checking the agent’s work. That needs more judgment, not less.</p>
+<figure class="stages"><img src="soc/stages.jpg" width="1800" height="1116" loading="lazy" alt="Three steps rising from night to sunrise: a building full of servers, a smaller house under a cloud, and a glass dome where people and AI agents work together. Gates A and B stand between the steps."><figcaption>Figure 5. The three stages, with a gate before each move.</figcaption></figure>
+<p><strong>Gate A, before the cloud.</strong> Every source has an owner. You have sorted the old rules: keep, rebuild or retire. You know where your records may legally live. You have priced a bad month.</p>
+<p><strong>Gate B, before the agents.</strong> Your people already do the steps well by hand. Each agent has its own identity and limits. A named person approves serious actions. You have practiced switching it off.</p>
+<h2 id="outage">The day the network went down</h2>
+<p>In my years in operations I saw more than one severity one outage. Here is one of them.</p>
+<p>It began with a firewall change at a bank. It was not a secret, and nobody took a shortcut. The change board had approved it. Early in the morning, a Tier 2 engineer on my team made the change, ran the tests, and finished the job.</p>
+<p>At 9 a.m. we realized that parts of the bank’s network were down.</p>
+<p>Our experts were on it. The customer’s experts were on it, in two countries. Good people, all of them working hard. And nobody could see the whole problem. It took six hours to find the cause: a configuration error in that one approved change.</p>
+<p>Think about that. There was no attacker. The right people had said yes, the engineer followed the process, and the tests were done. An approval tells you that a change is allowed. It doesn’t tell you that it is right.</p>
+<h3>One small change is enough</h3>
+<p>In a big company, this work never stops. Every weekend, and on most nights, people carry out service requests and change requests while the business sleeps. Most of them go well. It takes only one.</p>
+<p>In another large organization I worked with, a Tier 1 analyst was troubleshooting a network switch and typed a wrong command. There was no attack that time either, only a person trying to fix something. The outage was massive. After three hours, a Tier 3 expert from his own team found the command.</p>
+<p>I don’t blame the analyst. No Tier 1 analyst should be one command away from an outage like that. And look at who found it: the person who knew the network, sitting in the same team.</p>
+<ul>
+<li><strong>Amazon, 2017.</strong> An engineer was looking into a slow billing system. The playbook was right, but one value was typed wrong, and far more servers went offline than planned. A storage service used across the internet <a href="https://aws.amazon.com/message/41926/">was down for about four hours</a>.</li>
+<li><strong>Rogers, Canada, 2022.</strong> During a network upgrade in seven steps, staff removed a filter to tidy up. The first five steps had gone well, so the sixth had been <a href="https://crtc.gc.ca/eng/publications/reports/xona2024.htm">marked as low risk</a>. The core of a national network crashed within minutes, and it took <a href="https://ca.news.yahoo.com/human-error-caused-2022-rogers-185120793.html">about 14 hours</a> before staff could see the records that showed the cause.</li>
+</ul>
+<p>In the Uptime Institute’s 2025 study, a failure in configuration or change management was <a href="https://www.networkworld.com/article/3980366/">the most common cause</a> of major network outages, named in 50 percent of cases. An attack was named in 17 percent.</p>
+<p>So a SOC that watches only for attackers is watching half the door.</p>
+<h3>What a proper review looks like</h3>
+<p>A proper review isn’t one more signature. These are my five rules.</p>
+<ol type="1">
+<li><strong>Read the change, not the form.</strong> Somebody who didn’t write it reads the exact settings, and asks, “What else depends on this?”</li>
+<li><strong>Two people for a dangerous command.</strong> Also during troubleshooting, when everyone is in a hurry. One types, and one reads it aloud before the Enter key. If Tier 1 is typing, the second person is Tier 2 or Tier 3. At night, that person can be on the phone.</li>
+<li><strong>First ask, “What did we change?”</strong> Put last night’s changes on the first page of every handover, and look there before you look for an attacker.</li>
+<li><strong>Test again when the business wakes up.</strong> A test in the quiet early morning can’t show you what thousands of people will do at nine. The change stays open until then.</li>
+<li><strong>Every change needs a way back, and a name.</strong> Before you start, write down how to undo it, and who may say so without another meeting.</li>
+</ol>
+<p>And on a day like that, you need to know who is allowed to say, “Do this. Now.” That person has to say it without knowing everything, and answer for it afterwards. The names are different in every company. The empty box is what gets you into trouble.</p>
+<table class="c3">
+<thead>
+<tr class="header">
+<th>The decision</th>
+<th>Who decides by day</th>
+<th>Who decides at night</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-l="The decision">Block an address, isolate one laptop, reset one account</td>
+<td data-l="Who decides by day">Tier 1, with the procedure</td>
+<td data-l="Who decides at night">Tier 1, with the procedure</td>
+</tr>
+<tr class="even">
+<td data-l="The decision">Isolate a server, or shut off a powerful account</td>
+<td data-l="Who decides by day">Tier 2</td>
+<td data-l="Who decides at night">Tier 2 on call, then tell the lead</td>
+</tr>
+<tr class="odd">
+<td data-l="The decision">Disconnect a site or a customer-facing service</td>
+<td data-l="Who decides by day">SOC manager with the business owner</td>
+<td data-l="Who decides at night">The senior person on call, by name</td>
+</tr>
+<tr class="even">
+<td data-l="The decision">Tell customers, regulators or the police</td>
+<td data-l="Who decides by day">The executive who owns the incident</td>
+<td data-l="Who decides at night">The same person, woken up</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kpi">How do you know it works?</h2>
+<p>Start with two clocks for every incident. <strong>Time to act:</strong> how long until somebody is really working on it? <strong>Time to resolution:</strong> how long until the service is back? For an attack, the second clock stops when the attacker is locked out and can’t go further. Cleaning up can take longer.</p>
+<p>Both clocks start when the signal arrives, not when somebody opens a ticket.</p>
+<table class="c5">
+<thead>
+<tr class="header">
+<th>Severity</th>
+<th>What it means</th>
+<th>Time to act</th>
+<th>Updates</th>
+<th>Time to resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-l="Severity"><strong>Sev 1</strong></td>
+<td data-l="What it means">The business has stopped, or an attack is spreading</td>
+<td data-l="Time to act">15 minutes, day and night</td>
+<td data-l="Updates">Every hour</td>
+<td data-l="Time to resolution">4 hours</td>
+</tr>
+<tr class="even">
+<td data-l="Severity"><strong>Sev 2</strong></td>
+<td data-l="What it means">An important service is badly hurt</td>
+<td data-l="Time to act">1 hour, day and night</td>
+<td data-l="Updates">Every 4 hours</td>
+<td data-l="Time to resolution">8 hours</td>
+</tr>
+<tr class="odd">
+<td data-l="Severity"><strong>Sev 3</strong></td>
+<td data-l="What it means">Some people are affected, and there is a way around it</td>
+<td data-l="Time to act">4 hours</td>
+<td data-l="Updates">Every day</td>
+<td data-l="Time to resolution">3 days</td>
+</tr>
+<tr class="even">
+<td data-l="Severity"><strong>Sev 4</strong></td>
+<td data-l="What it means">A small problem or a question</td>
+<td data-l="Time to act">1 working day</td>
+<td data-l="Updates">When it changes</td>
+<td data-l="Time to resolution">5 working days</td>
+</tr>
+</tbody>
+</table>
+<p>No law or standard fixes these numbers. They are common targets, close to what <a href="https://insight.com/en_US/help/managed-services-service-levels-and-requests.html">one large provider</a> promises and what <a href="https://itsm.byu.edu/incident-toolkit">many</a> <a href="https://sussex.ac.uk/its/about/sla">organizations</a> publish. And they are hard to keep. The bank outage took six hours only to find the cause. So at severity one, Tier 1 calls Tier 2 and Tier 3 in the first minutes, and doesn’t wait to be sure.</p>
+<p><strong>If you run the SOC yourself,</strong> these numbers are an agreement between security and the business, often called an operational level agreement. The business says how long it can live without a service, and security says what that costs. Nobody pays a fine, but both sides sign.</p>
+<p><strong>If a partner runs it,</strong> they belong in the contract as a service level agreement, stricter and with a penalty. Usually that means <a href="https://www.cio.com/article/274740/outsourcing-sla-definitions-and-solutions.html">money back on the bill</a>, and the right to leave if it keeps happening. Be careful what you punish. A partner can click “acknowledged” in one minute and still do nothing, so measure the action, not the click.</p>
+<p>Then put five more numbers on one page, every month:</p>
+<ol type="1">
+<li>Severity one and two incidents solved in time, in percent</li>
+<li>Time to act, day against night</li>
+<li>Changes that caused an incident</li>
+<li>Sources that went silent, and for how long</li>
+<li>Time spent waiting for a decision</li>
+</ol>
+<p>Look at the second one first. If your nights are much slower than your days, the attackers already know when to come.</p>
+<h2 id="monday">If you start on Monday</h2>
+<p>You don’t need a budget for these. You need a few good conversations.</p>
+<ol type="1">
+<li><strong>Ask who decides tonight.</strong> If something happens at 3 a.m., who may shut off a server? If two people give you two names, start there.</li>
+<li><strong>Look at last weekend’s changes.</strong> Who read the exact settings, apart from the person who wrote them?</li>
+<li><strong>Call the on-call number at an odd hour,</strong> and count the minutes until somebody picks up.</li>
+<li><strong>Test one signal.</strong> Do something harmless, and count the minutes until an analyst notices.</li>
+</ol>
+<h2>So, who decides?</h2>
+<p>You can buy the SIEM. You can rent the cloud. You can fill every chair on the plan.</p>
+<p>But a 24x7 security operations center was never about the machine that stays awake. It is a promise. At any hour, somebody here knows your house, sees that something is wrong, and is allowed to do something about it.</p>
+<p>So who decides? A person. By name, on every shift, written down before the bad night comes.</p>
+</div></section><section class="dawn" id="dawn"><div class="t"><h2>There is a new colleague at the door</h2>
+<p>For all these years, that somebody was a person. Now there is a new colleague at the door. It doesn’t get tired in the middle of the night. It can read far more alarms than any of us. And nobody has to hire it.</p>
+<p>Many SOCs have already let it in. In the <a href="https://www.sans.org/research/security-operations-report">2026 SANS survey</a>, 79 percent used AI or machine learning, but only 36 percent had made it part of a defined way of working. In many places, nobody has told the new colleague what its job is.</p>
+<p>My team needed about six months to learn a big customer. What should we ask of an agent before we trust it? How much may it do alone? And when it makes an approved change that turns out to be wrong, who will notice, and who answers?</p>
+<p>That is where Part 2 begins, in the AI-powered next-gen SOC. It is also the question behind my research program, <a href="research.html">Accountable AI Agents</a>. Two of its seven pillars come straight from the nights in this paper: <a href="pillar-101.html">human accountability</a>, and <a href="pillar-106.html">the power to step in and stop it</a>.</p>
+<p>An agent that sees more will find more. Somebody has to teach it, test it, watch it, and stop it when it is wrong. Those are new jobs, and the house has no room for them yet.</p>
+<p>So in Part 2, we build a new floor.</p>
+<figure class="part-2"><img src="soc/part-2.jpg" width="1800" height="1125" loading="lazy" alt="Film poster. At sunrise, the same house has a new bright purple floor where people work with AI agents. Title: The Human Shift, Part 2, The House Gets a New Floor."><figcaption>Part 2 is in preparation.</figcaption></figure><p class="last">AI can watch. Someone must answer.</p>
+</div></section><section class="end"><div class="t"><h2>How I worked out the numbers</h2>
+<p>An invented company, to show the logic. It is not a recommended size.</p>
+<ul>
+<li><strong>Real life:</strong> I count 25 days of holidays, 10 of training and 5 of illness for each person, and half an hour for each handover. So one chair needs 5.3 people, day and night.</li>
+<li><strong>The work:</strong> 5,000 users, 6,000 devices, 8 platforms and 12 offices. On a weekday, 40 alerts need a person by day, 35 in the evening and 10 at night, at 25 minutes each. With 360 useful minutes in a shift, that is 3 chairs by day, 3 in the evening, and at night the rule of two.</li>
+<li><strong>The people:</strong> 13 on shifts, 9 in Tier 1 and 4 in Tier 2. Add one Tier 3 expert, one engineer and one manager, and you have 16.</li>
+</ul>
+<p>The learning times of 8 and 16 weeks are my estimates. The six months for a big enterprise come from my own projects. Check the rota against your local rules on night work and rest.</p>
+<h2 id="sources">Sources</h2>
+<ol type="1">
+<li>MITRE, <a href="https://www.mitre.org/sites/default/files/2022-04/11-strategies-of-a-world-class-cybersecurity-operations-center.pdf">11 Strategies of a World-Class Cybersecurity Operations Center</a>, 2022.</li>
+<li>SANS Institute, <a href="https://www.sans.org/research/security-operations-report">2026 SOC Survey</a> and <a href="https://www.elastic.co/pdf/sans-soc-survey-2025.pdf">2025 SOC Survey</a>.</li>
+<li>Sophos, <a href="https://www.sophos.com/en-us/press/press-releases/sophos-active-adversary-report-2026-identity-attacks-dominate-as-threat-groups-proliferate">Active Adversary Report 2026</a>, 661 cases. Sophos sells round-the-clock monitoring.</li>
+<li>Semperis, 2025 Ransomware Holiday Risk Report, as <a href="https://www.helpnetsecurity.com/2025/12/01/semperis-ransomware-risk-trends-report/">reported by Help Net Security</a>. Semperis sells identity security.</li>
+<li>Australian Signals Directorate and partners, <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance">practitioner guidance on SIEM and SOAR</a>, 2025.</li>
+<li>Uptime Institute, 2025 outage analysis, as <a href="https://www.networkworld.com/article/3980366/">reported by Network World</a>.</li>
+<li>Amazon Web Services, <a href="https://aws.amazon.com/message/41926/">summary of the 2017 disruption</a>.</li>
+<li>CRTC, <a href="https://crtc.gc.ca/eng/publications/reports/xona2024.htm">independent review of the 2022 Rogers outage</a>.</li>
+<li>Insight, <a href="https://insight.com/en_US/help/managed-services-service-levels-and-requests.html">service levels</a>, one example of a provider’s targets.</li>
+</ol>
+<p><strong>For the section on borders,</strong> I checked the links in the text on December 27, 2026. Some lead to official texts, and others to summaries by law firms and specialist sites, so confirm them with counsel.</p>
+<p><em>The stories come from my own work. They are experience, not proof, and no customer is named. I work for a company that sells security products. No product is recommended here, and the views are my own. An AI assistant helped me with research, calculations, drawings and writing.</em></p>
+
+<div class="cite"><p><strong>Cite this paper.</strong> Surya Radhakrishnan (2026). <em>Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation</em>. The Human Shift, Part 1. https://suryaradha.github.io/soc.html</p><p>Did you build one too? I would like to hear what you did differently. Write to <a href="mailto:suryais@gmail.com">suryais@gmail.com</a>.</p><div class="btns"><a class="btn p" href="soc.pdf">Download as PDF</a><a class="btn" href="publications.html">All publications</a></div></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Surya Radhakrishnan</span><a href="https://orcid.org/0009-0002-6638-6869" rel="me noopener">ORCID 0009-0002-6638-6869</a><span>Personal research. Views are my own, not those of my employer.</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// the clock: one eight-hour night shift, from the top of the page to the last line
+const tick=()=>{const e=document.querySelector('.last'),end=e.getBoundingClientRect().bottom+scrollY-innerHeight*.75,p=Math.max(0,Math.min(1,scrollY/end));
+ const m=Math.round(p*96)*5,h=(23+Math.floor(m/60))%24;$('clock').textContent=(h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' a.m.':' p.m.');$('bar').style.transform=`scaleX(${p})`};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+// the shift math from the paper: 5 shifts a week on paper; 1,760 working hours a year and 8.5 hours a shift in real life
+const v=[3,2,2],draw=()=>{const s=v[0]*10+v[1]*4+v[2]*7,real=s*8.5*(365.25/7)/1760;v.forEach((n,i)=>$('v'+i).textContent=n);$('sh').textContent=s;$('pp').textContent=(s/5).toFixed(1).replace('.0','');$('rl').textContent=Math.ceil(real-.15);
+ const lo=Math.min(...v);$('msg').textContent=lo===0?'With nobody in one of these boxes, you don’t have a 24x7 SOC. Somebody has to be on call instead.':lo===1?'One person alone. Nobody to check with, and nobody to go for coffee.':'These are only the chairs. Add the manager, the hard-case expert and the engineers.'};
+document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;v[k]=Math.max(0,Math.min(12,v[k]+ +b.dataset.d));draw()});draw();
+}
+</script>
+</body></html>

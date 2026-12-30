@@ -128,6 +128,7 @@
 
     <p class="sub">Technical articles</p>
     <ul class="records">
+      <li><span class="when">Dec 2026</span><div><h3>Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation</h3><p>A practitioner’s paper on service hours, shift math, tiers, cross-border rules, change reviews, severity targets, and who decides at 3 a.m. Part 1 of The Human Shift.</p><p style="margin-top:8px"><a href="soc.html">Read the paper</a></p></div></li>
       <li><span class="when">Dec 2026</span><div><h3>Attackers Count on You to Forget: The Case for SIEM and SOAR</h3><p>A practitioner’s guide to SIEM and SOAR: the evolution from events per second to SaaS, which logs matter, how to build playbooks, and how they work alongside EDR and XDR.</p><p style="margin-top:8px"><a href="siem.html">Read the article</a></p></div></li>
       <li><span class="when">Dec 2026</span><div><h3>The Clues Were Already in the Building: The Case for XDR</h3><p>A plain-language guide to extended detection and response: what it covers, how it works across industries, and what it is worth.</p><p style="margin-top:8px"><a href="xdr.html">Read the article</a></p></div></li>
     </ul>
@@ -142,6 +143,8 @@
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-fw">Copy citation</button><button type="button" class="btn line" data-bib="fw">Copy BibTeX</button></div>
       </div>
       <div class="cite-item">
+        <p class="cite" id="c-soc">Surya Radhakrishnan (2026). <em>Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation</em>. https://suryaradha.github.io/soc.html</p>
+        <div class="cite-act"><button type="button" class="btn line" data-copy="c-soc">Copy citation</button><button type="button" class="btn line" data-bib="soc">Copy BibTeX</button></div>
         <p class="cite" id="c-xdr">Surya Radhakrishnan (2026). <em>The Clues Were Already in the Building: The Case for XDR</em>. https://suryaradha.github.io/xdr.html</p>
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-xdr">Copy citation</button><button type="button" class="btn line" data-bib="xdr">Copy BibTeX</button></div>
       </div>
@@ -259,6 +262,7 @@
 (function(){
   var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
   var B={fw:'@misc{radhakrishnan2026securing,\n  author = {Radhakrishnan, Surya},\n  title = {{Securing AI Today: Human Involved}},\n  year = {2026},\n  month = dec,\n  note = {Version 1.1},\n  url = {https://suryaradha.github.io/framework.html}\n}',
+    soc:'@misc{radhakrishnan2026awake,\n  author = {Radhakrishnan, Surya},\n  title = {{Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/soc.html}\n}',
     xdr:'@misc{radhakrishnan2026clues,\n  author = {Radhakrishnan, Surya},\n  title = {{The Clues Were Already in the Building: The Case for XDR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/xdr.html}\n}',
     siem:'@misc{radhakrishnan2026attackers,\n  author = {Radhakrishnan, Surya},\n  title = {{Attackers Count on You to Forget: The Case for SIEM and SOAR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/siem.html}\n}'};
   function copy(t,m,ok){
