@@ -450,6 +450,9 @@ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);t
 const v=[3,2,2],draw=()=>{const s=v[0]*10+v[1]*4+v[2]*7,real=s*8.5*(365.25/7)/1760;v.forEach((n,i)=>$('v'+i).textContent=n);$('sh').textContent=s;$('pp').textContent=(s/5).toFixed(1).replace('.0','');$('rl').textContent=Math.ceil(real-.15);
  const lo=Math.min(...v);$('msg').textContent=lo===0?'With nobody in one of these boxes, you don’t have a 24x7 SOC. Somebody has to be on call instead.':lo===1?'One person alone. Nobody to check with, and nobody to go for coffee.':'These are only the chairs. Add the manager, the hard-case expert and the engineers.'};
 document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;v[k]=Math.max(0,Math.min(12,v[k]+ +b.dataset.d));draw()});draw();
+// arriving at a section from another page: settle there once fonts have loaded, unless the reader has moved
+if(location.hash.length>1){let moved=0;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>moved=1,{once:true,passive:true}));
+ addEventListener('load',()=>document.fonts.ready.then(()=>setTimeout(()=>{const t=document.getElementById(location.hash.slice(1));if(t&&!moved)t.scrollIntoView({behavior:'instant',block:'start'})},150)))}
 // reviews: the form prepares a public GitHub post or an email; approved posts are listed on the page
 const R=i=>$('r-'+i),val=i=>R(i).value.trim(),paper='Somebody Has to Be Awake',repo='suryaradha/suryaradha.github.io';
 const kind=()=>{const c=R('kind').value;R('cl').hidden=c!=='Citation';R('cite').required=c==='Citation';R('tl').textContent=c==='Citation'?'How did you use or cite it?':c==='Used it'?'What did you use, and what changed?':'What is wrong, missing or useful?'};R('kind').onchange=kind;kind();
