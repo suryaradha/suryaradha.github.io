@@ -3,8 +3,7 @@ message: "If you use this work, please cite it as below. Cite the individual pag
 title: "Accountable AI Agents: research, framework and data"
 type: dataset
 authors:
-  - family-names: Radhakrishnan
-    given-names: Surya
+  - name: "Surya Radhakrishnan"
     orcid: "https://orcid.org/0009-0002-6638-6869"
 url: "https://suryaradha.github.io/"
 repository-code: "https://github.com/suryaradha/suryaradha.github.io"
