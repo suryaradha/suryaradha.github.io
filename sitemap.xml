@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://suryaradha.github.io/</loc></url>
-<url><loc>https://suryaradha.github.io/research.html</loc></url>
-<url><loc>https://suryaradha.github.io/framework.html</loc></url>
-<url><loc>https://suryaradha.github.io/soc.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://suryaradha.github.io/xdr.html</loc></url>
-<url><loc>https://suryaradha.github.io/siem.html</loc></url>
-<url><loc>https://suryaradha.github.io/contribute.html</loc></url>
-<url><loc>https://suryaradha.github.io/about.html</loc></url>
-<url><loc>https://suryaradha.github.io/publications.html</loc></url>
-<url><loc>https://suryaradha.github.io/evidence-1.html</loc></url>
-<url><loc>https://suryaradha.github.io/evidence-2.html</loc></url>
-<url><loc>https://suryaradha.github.io/pillar-101.html</loc></url>
-<url><loc>https://suryaradha.github.io/pillar-102.html</loc></url>
-<url><loc>https://suryaradha.github.io/pillar-106.html</loc></url>
-<url><loc>https://suryaradha.github.io/pillar-107.html</loc></url>
+<url><loc>https://suryaradha.github.io/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/research.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/framework.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/soc.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/xdr.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/siem.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/contribute.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/about.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/publications.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/evidence-1.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/evidence-2.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/pillar-101.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/pillar-102.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/pillar-106.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/pillar-107.html</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://suryaradha.github.io/framework.pdf</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://suryaradha.github.io/siem.pdf</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://suryaradha.github.io/xdr.pdf</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://suryaradha.github.io/soc.pdf</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

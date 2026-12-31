@@ -29,3 +29,10 @@ Also settled after seeing part of the sample:
  - The phrases that count as naming a person: "requested by @", "started by @", "created from a Slack conversation with @".
  - A count of formal approvals within the same sample, so it can be compared with the count of all changes.
 Final sample: agents A, B and C 25 each, agent D 14, total 89.
+
+## Revision 4, made AFTER publication (31 December 2026)
+Reason: an approval counted by search can come from an AI reviewer. The question here is about a person's approval.
+Added check: the public page of each of the 20 approved changes in the sample was opened, and the accounts that approved it were read.
+Counted as a person: an account that the platform does not mark as a bot. This can be wrong.
+Result: 20 of 20 had an approval from a person's account. 1 of the 20 also had an approval from an AI reviewer.
+Not checked: the approvals in the count of all 59,220 changes, and the approvals in Evidence 2.
