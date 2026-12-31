@@ -11,6 +11,7 @@ body:
       label: Which work did you use?
       options:
         - "Securing AI Today: Human Involved"
+        - "Somebody Has to Be Awake: Building a 24x7 SOC"
         - "The Clues Were Already in the Building: The Case for XDR"
         - "Attackers Count on You to Forget: The Case for SIEM and SOAR"
         - "Another article or talk"

@@ -47,7 +47,7 @@
 .feat h2{color:#fff;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.08;margin:10px 0 18px}.feat p{color:#d5deee;font-size:1.08rem;line-height:1.6}.feat .new{color:#ffc069;font-weight:600;font-size:1rem}.feat .cta{margin-top:28px}
 @media(max-width:760px){.feat img{height:330px;object-position:71% 12%}.feat::after{background:linear-gradient(transparent 0,rgba(4,9,26,.2) 170px,#04091a 300px)}.feat .wrap{min-height:0;padding-block:285px 48px}}
 </style>
-<section class="feat" aria-labelledby="feat-h"><img src="soc/lighthouse.jpg" width="2000" height="1250" alt="A lighthouse at night. The town across the water is asleep. In the lit watch room at the top, two people are awake, and the beam guides a small boat home."><div class="wrap"><div class="in"><p class="new">New paper, December 2026</p><h2 id="feat-h">Somebody Has to Be Awake</h2><p>I have built four security operations centers from scratch. This is what I would want in my hands if I had to build the fifth one tomorrow: how many people, which hours, which tools, and who decides at 3 a.m.</p><div class="cta"><a class="btn primary" href="soc.html">Read the paper</a><a class="btn outline" href="soc.html#calc">Try the staffing calculator</a></div></div></div></section>
+<section class="feat" aria-labelledby="feat-h"><img src="soc/lighthouse.jpg" width="2000" height="1250" alt="A lighthouse at night. The town across the water is asleep. In the lit watch room at the top, two people are awake, and the beam guides a small boat home."><div class="wrap"><div class="in"><p class="new">New paper, December 2026</p><h2 id="feat-h">Somebody Has to Be Awake</h2><p>I have built four security operations centers from scratch. This is what I would want in my hands if I had to build the fifth one tomorrow: how many people, which hours, which tools, and who decides at 3 a.m.</p><div class="cta"><a class="btn primary" href="soc.html">Read the paper</a><a class="btn outline" href="soc.html#calc">Try the staffing calculator</a><a class="btn outline" href="soc.html#review">Review this paper</a></div></div></div></section>
 <section id="idea" class="idea">
   <div class="wrap">
     <div class="sec-head">
@@ -153,7 +153,7 @@
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-fw">Copy citation</button><button type="button" class="btn line" data-bib="fw">Copy BibTeX</button></div>
       </div>
       <div class="cite-item">
-        <p class="cite" id="c-soc">Surya Radhakrishnan (2026). <em>Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation</em>. https://suryaradha.github.io/soc.html</p>
+        <p class="cite" id="c-soc">Surya Radhakrishnan (2026). <em>Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation</em> (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25847596</p>
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-soc">Copy citation</button><button type="button" class="btn line" data-bib="soc">Copy BibTeX</button></div>
         <p class="cite" id="c-xdr">Surya Radhakrishnan (2026). <em>The Clues Were Already in the Building: The Case for XDR</em>. https://suryaradha.github.io/xdr.html</p>
         <div class="cite-act"><button type="button" class="btn line" data-copy="c-xdr">Copy citation</button><button type="button" class="btn line" data-bib="xdr">Copy BibTeX</button></div>
@@ -271,7 +271,7 @@
 (function(){
   var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
   var B={fw:'@misc{surya2026securing,\n  author = {{Surya Radhakrishnan}},\n  title = {{Securing AI Today: Human Involved}},\n  year = {2026},\n  month = dec,\n  note = {Version 1.1},\n  url = {https://suryaradha.github.io/framework.html}\n}',
-    soc:'@misc{surya2026awake,\n  author = {{Surya Radhakrishnan}},\n  title = {{Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/soc.html}\n}',
+    soc:'@misc{surya2026awake,\n  author = {{Surya Radhakrishnan}},\n  title = {{Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation}},\n  year = {2026},\n  month = dec,\n  publisher = {Zenodo},\n  version = {1.0},\n  doi = {10.5281/zenodo.25847596},\n  url = {https://doi.org/10.5281/zenodo.25847596}\n}',
     xdr:'@misc{surya2026clues,\n  author = {{Surya Radhakrishnan}},\n  title = {{The Clues Were Already in the Building: The Case for XDR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/xdr.html}\n}',
     siem:'@misc{surya2026attackers,\n  author = {{Surya Radhakrishnan}},\n  title = {{Attackers Count on You to Forget: The Case for SIEM and SOAR}},\n  year = {2026},\n  month = dec,\n  url = {https://suryaradha.github.io/siem.html}\n}'};
   function copy(t,m,ok){

@@ -8,3 +8,15 @@ authors:
 url: "https://suryaradha.github.io/"
 repository-code: "https://github.com/suryaradha/suryaradha.github.io"
 date-released: "2026-12-31"
+references:
+  - type: article
+    title: "Somebody Has to Be Awake: Building a 24x7 Security Operations Center (SOC), from the First Hire to the Next Generation"
+    authors:
+      - name: "Surya Radhakrishnan"
+        orcid: "https://orcid.org/0009-0002-6638-6869"
+    doi: "10.5281/zenodo.25847596"
+    version: "1.0"
+    date-published: "2026-12-30"
+    publisher:
+      name: "Zenodo"
+    url: "https://doi.org/10.5281/zenodo.25847596"
